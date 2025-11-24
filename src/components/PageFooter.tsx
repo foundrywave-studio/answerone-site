@@ -18,7 +18,7 @@ export default function PageFooter() {
 
           <div className="text-center">
             <Image
-              src="https://ext.same-assets.com/2157481122/2363455563.webp"
+              src="/images/logo.webp"
               alt="AnswerOne logo"
               width={200}
               height={60}

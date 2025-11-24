@@ -33,7 +33,7 @@ export default function Home() {
             </div>
             <div className="flex justify-center lg:justify-end">
               <Image
-                src="https://ext.same-assets.com/2157481122/868151244.webp"
+                src="/images/hero-illustration.webp"
                 alt="Answering service illustration"
                 width={600}
                 height={600}
@@ -60,7 +60,7 @@ export default function Home() {
             {/* Card 1 */}
             <div className="bg-gray-50 p-8 rounded-lg">
               <Image
-                src="https://ext.same-assets.com/2157481122/300947065.svg"
+                src="/images/icon-revenue.svg"
                 alt="Increase Revenue"
                 width={80}
                 height={80}
@@ -104,7 +104,7 @@ export default function Home() {
             {/* Card 2 */}
             <div className="bg-gray-50 p-8 rounded-lg">
               <Image
-                src="https://ext.same-assets.com/2157481122/1573761655.svg"
+                src="/images/icon-money.svg"
                 alt="Save Money"
                 width={80}
                 height={80}
@@ -148,7 +148,7 @@ export default function Home() {
             {/* Card 3 */}
             <div className="bg-gray-50 p-8 rounded-lg">
               <Image
-                src="https://ext.same-assets.com/2157481122/2757793415.svg"
+                src="/images/icon-efficiency.svg"
                 alt="Enhance Efficiency"
                 width={80}
                 height={80}
@@ -192,7 +192,7 @@ export default function Home() {
             {/* Card 4 */}
             <div className="bg-gray-50 p-8 rounded-lg">
               <Image
-                src="https://ext.same-assets.com/2157481122/2137240950.svg"
+                src="/images/icon-protection.svg"
                 alt="Extra Protection"
                 width={80}
                 height={80}
@@ -242,7 +242,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="flex justify-center">
               <Image
-                src="https://ext.same-assets.com/2157481122/2539557248.webp"
+                src="/images/team-collaboration.webp"
                 alt="Team collaboration"
                 width={500}
                 height={500}
@@ -283,7 +283,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <Image
-                src="https://ext.same-assets.com/2157481122/2044326820.webp"
+                src="/images/nyc-skyline.webp"
                 alt="New York City skyline"
                 width={500}
                 height={400}
@@ -302,7 +302,7 @@ export default function Home() {
                 </p>
                 <div className="flex items-center gap-4">
                   <Image
-                    src="https://ext.same-assets.com/2157481122/858132337.webp"
+                    src="/images/testimonial-photo.webp"
                     alt="Debra Gillen"
                     width={60}
                     height={60}

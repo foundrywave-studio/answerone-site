@@ -86,7 +86,7 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
             <div>
               <Image
-                src="https://ext.same-assets.com/2157481122/2044326820.webp"
+                src="/images/nyc-skyline.webp"
                 alt="New York City"
                 width={600}
                 height={400}

@@ -8,7 +8,7 @@ export default function PageHeader() {
       <div className="container mx-auto px-4 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center">
           <Image
-            src="https://ext.same-assets.com/2157481122/2363455563.webp"
+            src="/images/logo.webp"
             alt="AnswerOne logo"
             width={180}
             height={50}
