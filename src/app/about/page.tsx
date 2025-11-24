@@ -42,7 +42,7 @@ export default function AboutPage() {
             <div>
               <div className="mb-6">
                 <Image
-                  src="/images/about-map.png"
+                  src="/images/about-map.webp"
                   alt="7014 13th Ave, Brooklyn, NY 11228"
                   width={500}
                   height={400}
