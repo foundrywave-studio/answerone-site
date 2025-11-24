@@ -1,0 +1,103 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { X, Menu } from 'lucide-react';
+
+export default function MobileMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => setIsOpen(!isOpen);
+  const closeMenu = () => setIsOpen(false);
+
+  return (
+    <>
+      {/* Hamburger Button */}
+      <button
+        onClick={toggleMenu}
+        className="lg:hidden text-white p-2 hover:bg-white/10 rounded transition"
+        aria-label="Toggle menu"
+      >
+        {isOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
+
+      {/* Mobile Menu Overlay */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          onClick={closeMenu}
+        />
+      )}
+
+      {/* Mobile Menu Panel */}
+      <div
+        className={`fixed top-0 right-0 h-full w-64 bg-brand-red text-white z-50 transform transition-transform duration-300 ease-in-out lg:hidden ${
+          isOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
+        <div className="flex justify-end p-4">
+          <button
+            onClick={closeMenu}
+            className="p-2 hover:bg-white/10 rounded transition"
+            aria-label="Close menu"
+          >
+            <X size={24} />
+          </button>
+        </div>
+
+        <nav className="flex flex-col px-4 space-y-4">
+          <Link
+            href="/features"
+            className="py-3 px-4 hover:bg-white/10 rounded transition"
+            onClick={closeMenu}
+          >
+            Features
+          </Link>
+          <Link
+            href="/services"
+            className="py-3 px-4 hover:bg-white/10 rounded transition"
+            onClick={closeMenu}
+          >
+            Plans
+          </Link>
+          <Link
+            href="/industry"
+            className="py-3 px-4 hover:bg-white/10 rounded transition"
+            onClick={closeMenu}
+          >
+            Industries
+          </Link>
+          <Link
+            href="/article"
+            className="py-3 px-4 hover:bg-white/10 rounded transition"
+            onClick={closeMenu}
+          >
+            Articles
+          </Link>
+          <Link
+            href="/about"
+            className="py-3 px-4 hover:bg-white/10 rounded transition"
+            onClick={closeMenu}
+          >
+            About
+          </Link>
+          <Link
+            href="/contact"
+            className="py-3 px-4 hover:bg-white/10 rounded transition"
+            onClick={closeMenu}
+          >
+            Contact
+          </Link>
+
+          <a
+            href="tel:17187488888"
+            className="bg-brand-black text-white px-6 py-3 font-bold hover:bg-opacity-90 transition text-center uppercase mt-4"
+            onClick={closeMenu}
+          >
+            CLICK TO CALL
+          </a>
+        </nav>
+      </div>
+    </>
+  );
+}
