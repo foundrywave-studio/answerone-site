@@ -1,0 +1,7 @@
+name = "answerone-site"
+compatibility_date = "2025-11-24"
+pages_build_output_dir = "out"
+
+# This configuration is for Cloudflare Pages static site deployment
+# The site is built with Next.js static export (output: 'export')
+# All static files are in the 'out' directory after running: bun run build
