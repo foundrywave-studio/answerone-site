@@ -3,6 +3,7 @@ import Link from "next/link";
 import Script from "next/script";
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
+import ContactButton from "@/components/ContactButton";
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -66,12 +67,7 @@ export default function Home() {
                 receptionists available 24/7 from our New York call center. Serving businesses for over
                 40 years, we're here to help your business thrive—call us today!
               </p>
-              <a
-                href="tel:17187488888"
-                className="inline-block bg-brand-black text-white px-8 py-4 font-bold hover:bg-opacity-90 transition uppercase"
-              >
-                CLICK TO CALL
-              </a>
+              <ContactButton variant="hero" />
             </div>
             <div className="flex justify-center lg:justify-end">
               <div className="w-full max-w-lg aspect-video">
@@ -313,12 +309,7 @@ export default function Home() {
                 Show your customers you care with AnswerOne. Unlike machines, our receptionists listen
                 and respond to client needs, ensuring professional and respectful treatment every day.
               </p>
-              <a
-                href="tel:17187488888"
-                className="inline-block bg-brand-black text-white px-8 py-4 font-bold hover:bg-opacity-90 transition text-center leading-tight"
-              >
-                Click to Call<br />(718) 748-8888
-              </a>
+              <ContactButton variant="cta" />
             </div>
           </div>
         </div>

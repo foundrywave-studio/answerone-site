@@ -1,6 +1,8 @@
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
+import ContactButton from "@/components/ContactButton";
+import PlanContactButton from "@/components/PlanContactButton";
 import { Check } from "lucide-react";
 
 export default function ServicesPage() {
@@ -137,16 +139,7 @@ export default function ServicesPage() {
                 </ul>
 
                 <div className="mt-auto">
-                  <a
-                    href="tel:17187488888"
-                    className={`block w-full py-3 px-6 font-bold text-center transition ${
-                      plan.popular
-                        ? 'bg-brand-black text-white hover:bg-opacity-90'
-                        : 'bg-brand-red text-white hover:bg-opacity-90'
-                    }`}
-                  >
-                    GET STARTED
-                  </a>
+                  <PlanContactButton isPopular={plan.popular} />
                 </div>
               </div>
             ))}
@@ -163,12 +156,7 @@ export default function ServicesPage() {
           <p className="text-xl mb-8 max-w-2xl mx-auto">
             Call us today to discuss your specific needs and get a custom quote.
           </p>
-          <a
-            href="tel:17187488888"
-            className="inline-block bg-brand-black text-white px-8 py-4 font-bold hover:bg-opacity-90 transition uppercase"
-          >
-            (718) 748-8888
-          </a>
+          <ContactButton variant="cta" />
         </div>
       </section>
       </main>

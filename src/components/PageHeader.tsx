@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import MobileMenu from "@/components/MobileMenu";
+import ContactButton from "@/components/ContactButton";
 
 export default function PageHeader() {
   return (
@@ -33,12 +34,7 @@ export default function PageHeader() {
           <Link href="/contact" className="hover:opacity-80 transition">Contact</Link>
         </nav>
 
-        <a
-          href="tel:17187488888"
-          className="bg-brand-black text-white px-6 py-3 font-bold hover:bg-opacity-90 transition hidden lg:block uppercase"
-        >
-          CLICK TO CALL
-        </a>
+        <ContactButton variant="header" />
 
           {/* Mobile menu */}
           <MobileMenu />
