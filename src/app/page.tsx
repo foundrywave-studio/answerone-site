@@ -1,11 +1,53 @@
 import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AnswerOne, Inc.",
+  "url": "https://answerone.net",
+  "logo": "https://2026.answerone.net/images/logo.webp",
+  "description": "AnswerOne brings the human touch back to customer service with friendly, professional receptionists available 24/7 from our New York call center. Serving businesses for over 40 years.",
+  "foundingDate": "1967",
+  "telephone": "+1-718-748-8888",
+  "email": "info@answerone.net",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "7014 13th Avenue",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "11228",
+    "addressCountry": "US"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-718-748-8888",
+    "contactType": "customer service",
+    "availableLanguage": ["English", "Spanish"],
+    "hoursAvailable": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  },
+  "sameAs": [
+    "https://www.facebook.com/AnswerOne.NY",
+    "https://www.linkedin.com/company/answerone"
+  ]
+};
 
 export default function Home() {
   return (
     <div className="min-h-screen font-sans">
+      <Script
+        id="organization-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
       <PageHeader />
       <main id="main-content">
 
