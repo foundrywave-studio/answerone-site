@@ -154,59 +154,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Additional Services */}
-      <section className="py-16 lg:py-24 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl lg:text-5xl font-bold text-center mb-12 text-brand-red">
-            Add-On Services
-          </h2>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            <div className="bg-white p-6 rounded-lg">
-              <h3 className="text-xl font-bold mb-3">Order Taking</h3>
-              <p className="text-gray-700">
-                We can process orders on your behalf, ensuring accuracy and customer satisfaction.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg">
-              <h3 className="text-xl font-bold mb-3">Lead Qualification</h3>
-              <p className="text-gray-700">
-                Pre-screen potential customers to ensure your sales team focuses on qualified leads.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg">
-              <h3 className="text-xl font-bold mb-3">Virtual Receptionist</h3>
-              <p className="text-gray-700">
-                A dedicated receptionist who becomes an extension of your team.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg">
-              <h3 className="text-xl font-bold mb-3">Call Recording</h3>
-              <p className="text-gray-700">
-                Record calls for quality assurance, training, and compliance purposes.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg">
-              <h3 className="text-xl font-bold mb-3">Web Chat Support</h3>
-              <p className="text-gray-700">
-                Extend our services to your website with live chat functionality.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg">
-              <h3 className="text-xl font-bold mb-3">Custom Reporting</h3>
-              <p className="text-gray-700">
-                Get detailed insights into your call patterns and customer interactions.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="py-16 lg:py-24 bg-brand-red text-white">
         <div className="container mx-auto px-4 text-center">
