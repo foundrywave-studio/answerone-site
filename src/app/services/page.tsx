@@ -1,3 +1,4 @@
+import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
 import { Check } from "lucide-react";
@@ -6,44 +7,54 @@ export default function ServicesPage() {
   const plans = [
     {
       name: "Basic",
-      description: "Perfect for small businesses and startups",
+      minutes: "65 MINUTES",
+      price: "$95",
+      perMinute: "$1.45",
+      icon: "/images/plans/basic-icon.png",
       features: [
-        "50 minutes per month",
-        "24/7 live answering",
-        "Message taking",
-        "Email/SMS notifications",
-        "Basic call screening",
-        "Professional greetings"
-      ]
+        "24 Hour Operator Availability",
+        "Answering in Your Name or Company",
+        "Message taking per your instructions",
+        "Message delivery by phone",
+        "Message delivery by SMS or email",
+        "Daily summary of messages by email"
+      ],
+      description: "Only need afterhours service with a moderate amount of calls per month."
     },
     {
-      name: "Professional",
-      description: "Ideal for growing businesses",
+      name: "Growth",
+      minutes: "120 MINUTES",
+      price: "$170",
+      perMinute: "$1.40",
+      icon: "/images/plans/growth-icon.png",
       popular: true,
       features: [
-        "150 minutes per month",
-        "24/7 live answering",
-        "Message taking & forwarding",
-        "Email/SMS/Fax notifications",
-        "Advanced call screening",
-        "Custom scripts",
-        "Appointment scheduling",
-        "Bilingual services"
-      ]
+        "24 Hour Operator Availability",
+        "Answering in Your Name or Company",
+        "Message taking per your instructions",
+        "Message delivery by phone",
+        "Message delivery by SMS or email",
+        "Daily summary of messages by email",
+        "Patching of Live Calls"
+      ],
+      description: "Add the option to have your important or emergency calls connected directly to you."
     },
     {
-      name: "Enterprise",
-      description: "For established businesses with high call volume",
+      name: "Pro",
+      minutes: "225 MINUTES",
+      price: "$295",
+      perMinute: "$1.35",
+      icon: "/images/plans/pro-icon.png",
       features: [
-        "Unlimited minutes",
-        "24/7 live answering",
-        "Dedicated account manager",
-        "All Professional features",
-        "Priority support",
-        "Custom integrations",
-        "Detailed analytics",
-        "Multi-location support"
-      ]
+        "24 Hour Operator Availability",
+        "Answering in Your Name or Company",
+        "Message taking per your instructions",
+        "Message delivery by phone",
+        "Message delivery by SMS or email",
+        "Daily summary of messages by email",
+        "Patching of Live Calls"
+      ],
+      description: "For the busier office that needs office overflow calls handled during the day."
     }
   ];
 
@@ -54,12 +65,11 @@ export default function ServicesPage() {
       {/* Hero Section */}
       <section className="bg-brand-red text-white py-16 lg:py-24">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl lg:text-6xl font-bold mb-6 animate-fade-in-up">
-            Our Plans
+          <h1 className="text-4xl lg:text-6xl font-bold mb-6">
+            Service Plans & Pricing
           </h1>
           <p className="text-xl max-w-3xl mx-auto leading-relaxed">
-            Choose the perfect plan for your business. All plans include professional
-            receptionists and 24/7 coverage.
+            Magnetically Attract Your Ideal Prospects, Convert Them Into Clients And Generate More Repeat Business And Referrals All On Auto Pilot!
           </p>
         </div>
       </section>
@@ -71,37 +81,48 @@ export default function ServicesPage() {
             {plans.map((plan, index) => (
               <div
                 key={index}
-                className={`rounded-lg p-8 ${
+                className={`rounded-lg p-8 flex flex-col ${
                   plan.popular
                     ? 'bg-brand-red text-white shadow-2xl scale-105'
                     : 'bg-gray-50'
                 }`}
               >
                 {plan.popular && (
-                  <div className="bg-brand-black text-white text-sm font-bold px-4 py-2 rounded-full inline-block mb-4">
+                  <div className="bg-brand-black text-white text-sm font-bold px-4 py-2 rounded-full inline-block mb-4 self-start">
                     MOST POPULAR
                   </div>
                 )}
 
+                <div className="flex justify-center mb-6">
+                  <Image
+                    src={plan.icon}
+                    alt={`${plan.name} plan icon`}
+                    width={120}
+                    height={120}
+                    className="object-contain"
+                  />
+                </div>
+
+                <div className={`text-sm font-bold mb-2 ${plan.popular ? 'text-white/80' : 'text-gray-500'}`}>
+                  {plan.minutes}
+                </div>
+
                 <h3 className="text-3xl font-bold mb-2">{plan.name}</h3>
+                
+                <div className="mb-2">
+                  <span className="text-4xl font-bold">{plan.price}</span>
+                  <span className={`text-lg ${plan.popular ? 'text-white/80' : 'text-gray-500'}`}>/month</span>
+                </div>
+
+                <p className={`text-sm mb-4 ${plan.popular ? 'text-white/80' : 'text-gray-500'}`}>
+                  {plan.perMinute} Additional Minutes
+                </p>
+
                 <p className={`mb-6 ${plan.popular ? 'text-white/90' : 'text-gray-600'}`}>
                   {plan.description}
                 </p>
 
-                <div className="mb-8">
-                  <a
-                    href="tel:17187488888"
-                    className={`block w-full py-3 px-6 font-bold text-center transition ${
-                      plan.popular
-                        ? 'bg-brand-black text-white hover:bg-opacity-90'
-                        : 'bg-brand-red text-white hover:bg-opacity-90'
-                    }`}
-                  >
-                    CALL FOR PRICING
-                  </a>
-                </div>
-
-                <ul className="space-y-3">
+                <ul className="space-y-3 mb-8 flex-grow">
                   {plan.features.map((feature, fIndex) => (
                     <li key={fIndex} className="flex items-start gap-3">
                       <Check
@@ -110,10 +131,23 @@ export default function ServicesPage() {
                         }`}
                         size={20}
                       />
-                      <span>{feature}</span>
+                      <span className="text-sm">{feature}</span>
                     </li>
                   ))}
                 </ul>
+
+                <div className="mt-auto">
+                  <a
+                    href="tel:17187488888"
+                    className={`block w-full py-3 px-6 font-bold text-center transition ${
+                      plan.popular
+                        ? 'bg-brand-black text-white hover:bg-opacity-90'
+                        : 'bg-brand-red text-white hover:bg-opacity-90'
+                    }`}
+                  >
+                    GET STARTED
+                  </a>
+                </div>
               </div>
             ))}
           </div>
