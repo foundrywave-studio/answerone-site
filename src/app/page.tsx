@@ -7,6 +7,7 @@ export default function Home() {
   return (
     <div className="min-h-screen font-sans">
       <PageHeader />
+      <main id="main-content">
 
       {/* Hero Section */}
       <section className="bg-brand-red text-white py-16 lg:py-24 overflow-hidden">
@@ -319,6 +320,7 @@ export default function Home() {
         </div>
       </section>
 
+      </main>
       <PageFooter />
     </div>
   );

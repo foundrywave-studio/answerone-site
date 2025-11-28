@@ -54,7 +54,7 @@ export default function FeaturesPage() {
   return (
     <div className="min-h-screen font-sans">
       <PageHeader />
-
+      <main id="main-content">
       <section className="bg-brand-red text-white py-16 lg:py-24">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-4xl lg:text-6xl font-bold mb-6 animate-fade-in-up">
@@ -139,7 +139,7 @@ export default function FeaturesPage() {
           </a>
         </div>
       </section>
-
+      </main>
       <PageFooter />
     </div>
   );

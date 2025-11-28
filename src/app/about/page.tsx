@@ -6,7 +6,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen font-sans">
       <PageHeader />
-
+      <main id="main-content">
       {/* Hero Section */}
       <section className="bg-brand-red text-white py-16 lg:py-24">
         <div className="container mx-auto px-4 text-center">
@@ -210,7 +210,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
+      </main>
       <PageFooter />
     </div>
   );
