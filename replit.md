@@ -23,10 +23,17 @@ src/
     privacy-policy/ - Privacy policy
     terms-conditions/ - Terms and conditions
   components/       - Reusable components
+    ContactButton.tsx  - Responsive contact button (modal on desktop, call on mobile)
+    ContactModal.tsx   - Contact form modal popup
     MobileMenu.tsx
     PageHeader.tsx
     PageFooter.tsx
+    PlanContactButton.tsx - Pricing plan contact button
+    ScrollToTop.tsx    - Floating scroll-to-top button
   lib/              - Utilities
+functions/
+  api/
+    contact.js      - Cloudflare Pages Function for form submission (uses Resend API)
 public/
   images/           - Static image assets
 ```
@@ -76,6 +83,26 @@ The site uses Next.js static export feature and outputs to the `/out` directory 
 - **Script Deferral**: Third-party same-runtime script loaded with defer attribute
 - **Font Loading**: Added font-display: swap to Google Fonts for faster text rendering
 - **Static Export**: Site builds to static HTML for optimal load times
+
+## Contact Form Setup
+The contact forms use **Resend API** via Cloudflare Pages Functions.
+
+### Email Recipients
+Form submissions are sent to:
+- admin@answerone.net
+- answerone@mindspring.com
+
+### Environment Variables (Cloudflare Pages)
+Set these in Cloudflare Pages Dashboard → Settings → Environment Variables:
+- `RESEND_API_KEY` - Your Resend API key
+
+### Verified Domain
+- From address: noreply@web.answerone.net
+
+### Forms Location
+- **ContactModal.tsx**: Popup form triggered by "Contact Us" buttons on desktop
+- **Contact page**: Full contact form at /contact
+- On mobile, buttons show "Click to Call" and dial (718) 748-8888 directly
 
 ## Known Warnings
 - Hydration mismatch warning: Intentional - the ClientBody component handles browser extension interference
