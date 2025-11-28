@@ -16,8 +16,7 @@ export default function Home() {
             <div>
               <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
                 AnswerOne:<br />
-                Where Calls Are<br />
-                Answered By People,<br />
+                Calls Answered By People,<br />
                 Not Machines
               </h1>
               <p className="text-lg mb-8 leading-relaxed">
