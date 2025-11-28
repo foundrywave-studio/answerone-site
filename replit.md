@@ -62,6 +62,21 @@ The site uses Next.js static export feature and outputs to the `/out` directory 
   - Configured static deployment
 - Installed all dependencies with Bun
 
+### Accessibility Improvements (WCAG Compliance)
+- **Skip Navigation Link**: Added "Skip to main content" link at the top of PageHeader for keyboard users
+- **Focus States**: Added visible focus-visible outlines to all interactive elements in globals.css
+- **Semantic HTML**: Wrapped all page content in `<main id="main-content">` landmark elements
+- **Mobile Menu Accessibility**:
+  - Escape key closes the menu
+  - Focus returns to hamburger button on close
+  - Conditional rendering removes links from tab order when menu is closed
+  - Added aria-expanded and aria-controls attributes to toggle button
+
+### Performance Improvements
+- **Script Deferral**: Third-party same-runtime script loaded with defer attribute
+- **Font Loading**: Added font-display: swap to Google Fonts for faster text rendering
+- **Static Export**: Site builds to static HTML for optimal load times
+
 ## Known Warnings
 - Hydration mismatch warning: Intentional - the ClientBody component handles browser extension interference
-- Image aspect ratio warnings: Non-critical suggestions for image optimization
+- Image aspect ratio warnings: Development-mode suggestions from Next.js that don't affect rendering
