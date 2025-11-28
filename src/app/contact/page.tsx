@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
+import ContactButton from "@/components/ContactButton";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 
 export default function ContactPage() {
@@ -141,12 +142,7 @@ export default function ContactPage() {
                 <p className="text-gray-700 mb-4">
                   Need immediate assistance? Our team is available 24/7 to help with any urgent matters.
                 </p>
-                <a
-                  href="tel:17187488888"
-                  className="inline-block bg-brand-red text-white px-6 py-3 font-bold hover:bg-opacity-90 transition uppercase"
-                >
-                  Call Now
-                </a>
+                <ContactButton variant="cta" />
               </div>
             </div>
 

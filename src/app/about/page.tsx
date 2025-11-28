@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
+import ContactButton from "@/components/ContactButton";
 import Image from "next/image";
 
 export default function AboutPage() {
@@ -30,12 +31,9 @@ export default function AboutPage() {
                   We are dedicated to delivering personalized and reliable support, ensuring every interaction reflects the professionalism and values of our clients. Our commitment to innovation, integrity, and excellence drives us to be the trusted partner businesses need to succeed in a dynamic marketplace.
                 </p>
               </div>
-              <a
-                href="tel:17187488888"
-                className="inline-block bg-brand-black text-white px-8 py-4 font-bold hover:bg-opacity-90 transition uppercase mt-8"
-              >
-                Click to Call<br />(718) 748-8888
-              </a>
+              <div className="mt-8">
+                <ContactButton variant="cta" />
+              </div>
             </div>
 
             {/* Map and Customer Testimonials */}
@@ -135,12 +133,7 @@ export default function AboutPage() {
           <h2 className="text-3xl lg:text-4xl font-bold mb-8">
             Are You Ready To Give Your Clients the AnswerOne Experience?
           </h2>
-          <a
-            href="tel:17187488888"
-            className="inline-block bg-brand-red text-white px-8 py-4 font-bold hover:bg-opacity-90 transition uppercase text-lg"
-          >
-            Click to Call<br />(718) 748-8888
-          </a>
+          <ContactButton variant="cta" />
         </div>
       </section>
 

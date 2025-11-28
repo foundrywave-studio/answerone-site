@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
+import ContactButton from "@/components/ContactButton";
 import Image from "next/image";
 
 export default function FeaturesPage() {
@@ -131,12 +132,7 @@ export default function FeaturesPage() {
           <h2 className="text-3xl lg:text-5xl font-bold mb-6 text-brand-red">
             Are You Ready To Give Your Clients the AnswerOne Experience?
           </h2>
-          <a 
-            href="tel:17187488888"
-            className="inline-block bg-brand-red text-white px-8 py-4 font-bold hover:bg-opacity-90 transition uppercase text-lg"
-          >
-            Click to Call<br />(718) 748-8888
-          </a>
+          <ContactButton variant="cta" />
         </div>
       </section>
       </main>

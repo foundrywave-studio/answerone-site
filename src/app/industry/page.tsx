@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
+import ContactButton from "@/components/ContactButton";
 import { Building2, Heart, Briefcase, Home, Wrench, Scale } from "lucide-react";
 
 export default function IndustryPage() {
@@ -193,12 +194,7 @@ export default function IndustryPage() {
           <p className="text-xl mb-8 max-w-2xl mx-auto">
             Let us show you how our industry-specific solutions can help your business grow.
           </p>
-          <a
-            href="tel:17187488888"
-            className="inline-block bg-brand-black text-white px-8 py-4 font-bold hover:bg-opacity-90 transition uppercase"
-          >
-            Call (718) 748-8888
-          </a>
+          <ContactButton variant="cta" />
         </div>
       </section>
       </main>

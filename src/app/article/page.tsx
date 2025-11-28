@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
+import ContactButton from "@/components/ContactButton";
 import { Calendar, ArrowRight } from "lucide-react";
 
 export default function ArticlePage() {
@@ -186,12 +187,7 @@ export default function ArticlePage() {
           <p className="text-xl mb-8 max-w-2xl mx-auto text-gray-700">
             Our team is here to help you find the right solution for your business.
           </p>
-          <a
-            href="tel:17187488888"
-            className="inline-block bg-brand-red text-white px-8 py-4 font-bold hover:bg-opacity-90 transition uppercase"
-          >
-            Call Us: (718) 748-8888
-          </a>
+          <ContactButton variant="cta" />
         </div>
       </section>
       </main>
