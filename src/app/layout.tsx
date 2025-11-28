@@ -3,6 +3,7 @@ import { Work_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import ClientBody from "./ClientBody";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const workSans = Work_Sans({
   variable: "--font-work-sans",
@@ -25,6 +26,7 @@ export default function RootLayout({
     <html lang="en" className={workSans.variable}>
       <body suppressHydrationWarning className="antialiased">
         <ClientBody>{children}</ClientBody>
+        <ScrollToTop />
         <Script
           src="//unpkg.com/same-runtime/dist/index.global.js"
           strategy="lazyOnload"
