@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  allowedDevOrigins: ["*.preview.same-app.com"],
+  allowedDevOrigins: ['*://localhost:*', '*://*.replit.dev', '*://*.repl.co'],
   images: {
     unoptimized: true,
     domains: [

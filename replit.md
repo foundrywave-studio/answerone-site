@@ -1,0 +1,67 @@
+# AnswerOne Website
+
+## Overview
+This is the AnswerOne company website - a professional telephone answering service based in New York. The site showcases their 24/7 receptionist services and has been serving businesses for over 40 years.
+
+## Tech Stack
+- **Framework**: Next.js 15.3.2 with App Router
+- **Package Manager**: Bun
+- **Styling**: Tailwind CSS
+- **Font**: Work Sans (Google Font)
+- **Build Mode**: Static export
+
+## Project Structure
+```
+src/
+  app/              - Next.js app router pages
+    about/          - About page
+    article/        - Articles page
+    contact/        - Contact page
+    features/       - Features page
+    industry/       - Industry page
+    services/       - Services page
+    privacy-policy/ - Privacy policy
+    terms-conditions/ - Terms and conditions
+  components/       - Reusable components
+    MobileMenu.tsx
+    PageHeader.tsx
+    PageFooter.tsx
+  lib/              - Utilities
+public/
+  images/           - Static image assets
+```
+
+## Development Setup
+The project is configured to run in the Replit environment:
+
+- **Dev Server**: Runs on port 5000 with host 0.0.0.0
+- **Hot Reload**: Enabled with Turbopack
+- **Cross-Origin**: Configured to allow Replit proxy requests
+
+### Scripts
+- `bun run dev` - Start development server on port 5000
+- `bun run build` - Build static export
+- `bun run start` - Start production server
+- `bun run lint` - Run TypeScript type checking and ESLint
+- `bun run format` - Format code with Biome
+
+## Deployment
+Configured for static site deployment:
+- **Type**: Static
+- **Build Command**: `bun run build`
+- **Output Directory**: `out`
+
+The site uses Next.js static export feature and outputs to the `/out` directory for hosting.
+
+## Recent Changes (Nov 28, 2025)
+- Initial import from GitHub
+- Configured for Replit environment:
+  - Updated dev server to run on port 5000
+  - Added `allowedDevOrigins` to support Replit proxy
+  - Set up workflow for Next.js dev server
+  - Configured static deployment
+- Installed all dependencies with Bun
+
+## Known Warnings
+- Hydration mismatch warning: Intentional - the ClientBody component handles browser extension interference
+- Image aspect ratio warnings: Non-critical suggestions for image optimization
