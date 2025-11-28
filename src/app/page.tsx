@@ -15,10 +15,10 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
-                Once Upon A Time...<br />
-                Calls Were Answered<br />
-                By People Not<br />
-                Machines
+                AnswerOne:<br />
+                Where Calls Are<br />
+                Answered By People,<br />
+                Not Machines
               </h1>
               <p className="text-lg mb-8 leading-relaxed">
                 AnswerOne brings the human touch back to customer service with friendly, professional
