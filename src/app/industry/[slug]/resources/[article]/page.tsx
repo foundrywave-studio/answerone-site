@@ -194,6 +194,37 @@ export default async function ArticlePage({ params }: Props) {
     },
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://www.answerone.net/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Industries',
+        item: 'https://www.answerone.net/industry/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: industryName,
+        item: `https://www.answerone.net/industry/${slug}/resources/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 4,
+        name: article.title,
+        item: `https://www.answerone.net/industry/${slug}/resources/${articleSlug}/`,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen font-sans">
       <PageHeader />
@@ -201,6 +232,10 @@ export default async function ArticlePage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       
       <main id="main-content">

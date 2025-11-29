@@ -440,11 +440,41 @@ export default async function ArticlePage({ params }: Props) {
     },
   };
 
+  // Breadcrumb Schema for search results
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://yoursite.com/',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: categoryData.name,
+        item: `https://yoursite.com/${category}/resources/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: article.frontmatter.title,
+        item: `https://yoursite.com/${category}/resources/${articleSlug}/`,
+      },
+    ],
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       
       <main className="max-w-4xl mx-auto px-4 py-12">
