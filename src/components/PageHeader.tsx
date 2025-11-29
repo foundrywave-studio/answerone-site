@@ -29,7 +29,6 @@ export default function PageHeader() {
           <Link href="/features" className="hover:opacity-80 transition">Features</Link>
           <Link href="/services" className="hover:opacity-80 transition">Plans</Link>
           <Link href="/industry" className="hover:opacity-80 transition">Industries</Link>
-          <Link href="/article" className="hover:opacity-80 transition">Articles</Link>
           <Link href="/about" className="hover:opacity-80 transition">About</Link>
           <Link href="/contact" className="hover:opacity-80 transition">Contact</Link>
         </nav>

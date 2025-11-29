@@ -95,13 +95,6 @@ export default function MobileMenu() {
               Industries
             </Link>
             <Link
-              href="/article"
-              className="py-3 px-4 hover:bg-white/10 rounded transition"
-              onClick={closeMenu}
-            >
-              Articles
-            </Link>
-            <Link
               href="/about"
               className="py-3 px-4 hover:bg-white/10 rounded transition"
               onClick={closeMenu}
