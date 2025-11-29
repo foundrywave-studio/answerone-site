@@ -165,26 +165,6 @@ export default function IndustryPage() {
         </div>
       </section>
 
-      {/* Testimonial */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto bg-brand-red text-white p-12 rounded-lg">
-            <div className="text-6xl mb-6 opacity-50">"</div>
-            <p className="text-xl mb-6 leading-relaxed">
-              AnswerOne has been our answering service for well over 15 years and they have always
-              been courteous, professional and competent. We have very specific detailed instructions
-              and AnswerOne executes them both efficiently and promptly.
-            </p>
-            <div className="flex items-center gap-4">
-              <div>
-                <p className="font-bold text-lg">Debra Gillen</p>
-                <p className="opacity-90">Rudin Management Co.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="py-16 lg:py-24 bg-brand-red text-white">
         <div className="container mx-auto px-4 text-center">
