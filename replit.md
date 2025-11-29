@@ -138,6 +138,9 @@ readTime: "5 min read"
 thumbnail: /images/articles/your-image.jpg  # optional
 featured: false
 ctaKeyword: "Your Custom Keyword"  # appears in the automatic CTA at bottom
+relatedArticles:  # optional - specify exact articles to show as related
+  - hipaa-compliant-phone-answering
+  - after-hours-medical-answering
 ---
 ```
 3. Write content in Markdown below the frontmatter

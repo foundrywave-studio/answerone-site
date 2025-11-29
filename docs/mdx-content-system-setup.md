@@ -89,6 +89,7 @@ export interface ArticleFrontmatter {
   thumbnail?: string;
   featured?: boolean;
   ctaKeyword?: string;  // Custom keyword for the auto-generated CTA at the end of articles
+  relatedArticles?: string[];  // Array of article slugs to show as related (falls back to same-category articles if not specified)
 }
 
 export interface Article {
@@ -545,6 +546,9 @@ author: "Your Name"
 readTime: "5 min read"
 featured: true
 ctaKeyword: "Professional"
+relatedArticles:
+  - after-hours-guide
+  - best-practices-article
 ---
 
 This is the introduction paragraph of your article. It will be rendered as regular Markdown.
@@ -592,8 +596,9 @@ Your conclusion paragraph here. The system automatically adds a CTA block at the
 of every article using your `ctaKeyword` from frontmatter.
 ```
 
-**Note:** The `CallToAction` component is automatically added at the end of each article. 
-You don't need to add it manually. The CTA uses your `ctaKeyword` frontmatter field.
+**Notes:**
+- The `CallToAction` component is automatically added at the end of each article. You don't need to add it manually. The CTA uses your `ctaKeyword` frontmatter field.
+- The `relatedArticles` field is optional. If specified, those exact articles will be shown in the "Related Resources" section. If not specified, the system automatically shows up to 3 other articles from the same category.
 
 ---
 

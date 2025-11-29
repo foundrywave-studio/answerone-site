@@ -5,7 +5,7 @@ import { MDXRemote } from 'next-mdx-remote-client/rsc';
 import PageHeader from '@/components/PageHeader';
 import PageFooter from '@/components/PageFooter';
 import ContactButton from '@/components/ContactButton';
-import { getArticle, getArticlesByIndustry, getAllIndustrySlugs, getIndustryName } from '@/lib/mdx';
+import { getArticle, getArticlesByIndustry, getAllIndustrySlugs, getIndustryName, getArticlesBySlugs } from '@/lib/mdx';
 import { ArrowLeft, Calendar, User, Clock, FileText, Video, Download, Phone } from 'lucide-react';
 
 interface Props {
@@ -162,9 +162,12 @@ export default async function ArticlePage({ params }: Props) {
   
   const industryName = getIndustryName(slug);
   const Icon = typeIcons[article.type];
-  const relatedArticles = getArticlesByIndustry(slug)
-    .filter((a) => a.slug !== articleSlug)
-    .slice(0, 3);
+  
+  const relatedArticles = article.relatedArticles && article.relatedArticles.length > 0
+    ? getArticlesBySlugs(article.relatedArticles).slice(0, 3)
+    : getArticlesByIndustry(slug)
+        .filter((a) => a.slug !== articleSlug)
+        .slice(0, 3);
 
   const articleSchema = {
     '@context': 'https://schema.org',

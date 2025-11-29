@@ -19,6 +19,7 @@ export interface ArticleMeta {
   author?: string;
   readTime?: string;
   ctaKeyword?: string;
+  relatedArticles?: string[];
 }
 
 export interface Article extends ArticleMeta {
@@ -76,6 +77,7 @@ export function getArticlesByIndustry(industrySlug: string): ArticleMeta[] {
       author: data.author,
       readTime: data.readTime,
       ctaKeyword: data.ctaKeyword,
+      relatedArticles: data.relatedArticles || [],
     } as ArticleMeta;
   });
   
@@ -111,6 +113,7 @@ export function getArticle(industrySlug: string, articleSlug: string): Article |
     author: data.author,
     readTime: data.readTime,
     ctaKeyword: data.ctaKeyword,
+    relatedArticles: data.relatedArticles || [],
     content,
   };
 }
@@ -161,4 +164,11 @@ export function getAllIndustrySlugs(): string[] {
 
 export function getIndustryName(slug: string): string {
   return industryMap[slug] || slug;
+}
+
+export function getArticlesBySlugs(slugs: string[]): ArticleMeta[] {
+  const allArticles = getAllArticles();
+  return slugs
+    .map(slug => allArticles.find(article => article.slug === slug))
+    .filter((article): article is ArticleMeta => article !== undefined);
 }
