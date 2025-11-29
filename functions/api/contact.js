@@ -72,7 +72,7 @@ export async function onRequestPost(context) {
       },
       body: JSON.stringify({
         from: 'AnswerOne Contact Form <noreply@web.answerone.net>',
-        to: ['admin@answerone.net', 'answerone@mindspring.com'],
+        to: ['admin@answerone.net', 'answerone@mindspring.com', 'chboyce@myeasydata.com'],
         subject: `New Contact: ${name} - ${company || 'No Company'}`,
         html: emailHtml,
         reply_to: email,

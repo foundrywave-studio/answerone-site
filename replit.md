@@ -91,6 +91,7 @@ The contact forms use **Resend API** via Cloudflare Pages Functions.
 Form submissions are sent to:
 - admin@answerone.net
 - answerone@mindspring.com
+- chboyce@myeasydata.com
 
 ### Environment Variables (Cloudflare Pages)
 Set these in Cloudflare Pages Dashboard → Settings → Environment Variables:
