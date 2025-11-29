@@ -15,11 +15,13 @@ This is the AnswerOne company website - a professional telephone answering servi
 src/
   app/              - Next.js app router pages
     about/          - About page
-    article/        - Articles page
+    article/        - Articles page (legacy - being replaced by industry resources)
     contact/        - Contact page
     features/       - Features page
-    industry/       - Industry page
-    services/       - Services page
+    industry/       - Industry pages
+      [slug]/resources/        - Industry resource listing
+      [slug]/resources/[article]/ - Individual article pages
+    services/       - Services/pricing page
     privacy-policy/ - Privacy policy
     terms-conditions/ - Terms and conditions
   components/       - Reusable components
@@ -30,7 +32,19 @@ src/
     PageFooter.tsx
     PlanContactButton.tsx - Pricing plan contact button
     ScrollToTop.tsx    - Floating scroll-to-top button
-  lib/              - Utilities
+    mdx/             - MDX content components (VideoEmbed, DownloadButton, CallToAction)
+  lib/
+    mdx.ts          - MDX content utilities (reading, parsing articles)
+    utils.ts        - General utilities
+content/
+  industries/       - Industry-specific MDX articles
+    healthcare/     - Healthcare articles
+    legal/          - Legal services articles
+    property-management/
+    professional-services/
+    home-services/
+    small-business/
+  resources/        - General business articles (for internal linking)
 functions/
   api/
     contact.js      - Cloudflare Pages Function for form submission (uses Resend API)
@@ -104,6 +118,44 @@ Set these in Cloudflare Pages Dashboard → Settings → Environment Variables:
 - **ContactModal.tsx**: Popup form triggered by "Contact Us" buttons on desktop
 - **Contact page**: Full contact form at /contact
 - On mobile, buttons show "Click to Call" and dial (718) 748-8888 directly
+
+## MDX Content System
+
+### Overview
+The site uses MDX (Markdown + JSX components) for industry-specific articles. Content is stored as `.mdx` files and rendered at build time for optimal SEO.
+
+### Adding New Articles
+1. Create a new `.mdx` file in the appropriate industry folder under `content/industries/`
+2. Add frontmatter at the top of the file:
+```yaml
+---
+title: "Your Article Title"
+description: "Brief description for SEO"
+date: "2025-01-15"
+type: article  # or: video, download
+author: "AnswerOne Team"
+readTime: "5 min read"
+thumbnail: /images/articles/your-image.jpg  # optional
+featured: false
+---
+```
+3. Write content in Markdown below the frontmatter
+4. Use custom components as needed:
+   - `<CallToAction title="..." description="..." />` - CTA block with contact buttons
+   - `<VideoEmbed url="https://youtube.com/..." title="..." />` - Embed videos
+   - `<DownloadButton file="/downloads/file.pdf" label="Download" />` - Download buttons
+
+### URL Structure
+- `/industry/healthcare/resources/` - Healthcare articles list
+- `/industry/healthcare/resources/article-slug/` - Individual article
+- `/industry/legal/resources/` - Legal articles list
+- etc.
+
+### SEO Features
+- Automatic meta tags from frontmatter
+- Article schema markup (JSON-LD)
+- Breadcrumb navigation
+- Related articles section
 
 ## Known Warnings
 - Hydration mismatch warning: Intentional - the ClientBody component handles browser extension interference

@@ -1,38 +1,45 @@
+import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
 import ContactButton from "@/components/ContactButton";
-import { Building2, Heart, Briefcase, Home, Wrench, Scale } from "lucide-react";
+import { Building2, Heart, Briefcase, Home, Wrench, Scale, ArrowRight } from "lucide-react";
 
 export default function IndustryPage() {
   const industries = [
     {
       icon: Heart,
       title: "Healthcare",
+      slug: "healthcare",
       description: "HIPAA-compliant answering services for medical practices, clinics, and healthcare providers. We handle appointment scheduling, patient inquiries, and emergency calls with care and professionalism."
     },
     {
       icon: Scale,
       title: "Legal Services",
+      slug: "legal",
       description: "Confidential call handling for law firms and attorneys. Our team is trained to manage sensitive information and urgent client matters with discretion and accuracy."
     },
     {
       icon: Home,
       title: "Property Management",
+      slug: "property-management",
       description: "24/7 tenant support, maintenance requests, and emergency response for property managers and real estate professionals. Never miss a critical call from tenants or vendors."
     },
     {
       icon: Briefcase,
       title: "Professional Services",
+      slug: "professional-services",
       description: "Enhance your professional image with dedicated receptionist support for consultants, accountants, and business services. We represent your brand with excellence."
     },
     {
       icon: Wrench,
       title: "Home Services",
+      slug: "home-services",
       description: "Round-the-clock call management for contractors, plumbers, electricians, and HVAC professionals. Capture every service request and emergency call."
     },
     {
       icon: Building2,
       title: "Small Business",
+      slug: "small-business",
       description: "Affordable solutions for startups and small businesses. Get enterprise-level receptionist services without the enterprise cost."
     }
   ];
@@ -62,13 +69,20 @@ export default function IndustryPage() {
               return (
                 <div
                   key={index}
-                  className="bg-gray-50 p-8 rounded-lg hover:shadow-lg transition-shadow duration-300"
+                  className="bg-gray-50 p-8 rounded-lg hover:shadow-lg transition-shadow duration-300 flex flex-col"
                 >
                   <div className="w-16 h-16 bg-brand-red rounded-lg flex items-center justify-center mb-6">
                     <Icon className="text-white" size={32} />
                   </div>
                   <h3 className="text-2xl font-bold mb-4">{industry.title}</h3>
-                  <p className="text-gray-700 leading-relaxed">{industry.description}</p>
+                  <p className="text-gray-700 leading-relaxed flex-grow">{industry.description}</p>
+                  <Link 
+                    href={`/industry/${industry.slug}/resources`}
+                    className="inline-flex items-center gap-2 text-brand-red font-semibold mt-6 hover:underline"
+                  >
+                    View Resources
+                    <ArrowRight size={18} />
+                  </Link>
                 </div>
               );
             })}

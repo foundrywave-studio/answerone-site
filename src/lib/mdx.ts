@@ -1,0 +1,161 @@
+import fs from 'fs';
+import path from 'path';
+import matter from 'gray-matter';
+
+const contentDirectory = path.join(process.cwd(), 'content');
+
+export interface ArticleMeta {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  type: 'article' | 'video' | 'download';
+  industry: string;
+  industrySlug: string;
+  thumbnail?: string;
+  videoUrl?: string;
+  downloadUrl?: string;
+  featured?: boolean;
+  author?: string;
+  readTime?: string;
+}
+
+export interface Article extends ArticleMeta {
+  content: string;
+}
+
+const industryMap: Record<string, string> = {
+  'healthcare': 'Healthcare',
+  'legal': 'Legal Services',
+  'property-management': 'Property Management',
+  'professional-services': 'Professional Services',
+  'home-services': 'Home Services',
+  'small-business': 'Small Business',
+};
+
+function getFilesRecursively(dir: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  
+  const files: string[] = [];
+  const items = fs.readdirSync(dir, { withFileTypes: true });
+  
+  for (const item of items) {
+    const fullPath = path.join(dir, item.name);
+    if (item.isDirectory()) {
+      files.push(...getFilesRecursively(fullPath));
+    } else if (item.name.endsWith('.mdx') || item.name.endsWith('.md')) {
+      files.push(fullPath);
+    }
+  }
+  
+  return files;
+}
+
+export function getArticlesByIndustry(industrySlug: string): ArticleMeta[] {
+  const industryPath = path.join(contentDirectory, 'industries', industrySlug);
+  const files = getFilesRecursively(industryPath);
+  
+  const articles = files.map((filePath) => {
+    const fileContents = fs.readFileSync(filePath, 'utf8');
+    const { data } = matter(fileContents);
+    const slug = path.basename(filePath).replace(/\.mdx?$/, '');
+    
+    return {
+      slug,
+      title: data.title || 'Untitled',
+      description: data.description || '',
+      date: data.date || new Date().toISOString(),
+      type: data.type || 'article',
+      industry: industryMap[industrySlug] || industrySlug,
+      industrySlug,
+      thumbnail: data.thumbnail,
+      videoUrl: data.videoUrl,
+      downloadUrl: data.downloadUrl,
+      featured: data.featured || false,
+      author: data.author,
+      readTime: data.readTime,
+    } as ArticleMeta;
+  });
+  
+  return articles.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
+export function getArticle(industrySlug: string, articleSlug: string): Article | null {
+  const industryPath = path.join(contentDirectory, 'industries', industrySlug);
+  const files = getFilesRecursively(industryPath);
+  
+  const filePath = files.find((f) => {
+    const fileName = path.basename(f).replace(/\.mdx?$/, '');
+    return fileName === articleSlug;
+  });
+  
+  if (!filePath) return null;
+  
+  const fileContents = fs.readFileSync(filePath, 'utf8');
+  const { data, content } = matter(fileContents);
+  
+  return {
+    slug: articleSlug,
+    title: data.title || 'Untitled',
+    description: data.description || '',
+    date: data.date || new Date().toISOString(),
+    type: data.type || 'article',
+    industry: industryMap[industrySlug] || industrySlug,
+    industrySlug,
+    thumbnail: data.thumbnail,
+    videoUrl: data.videoUrl,
+    downloadUrl: data.downloadUrl,
+    featured: data.featured || false,
+    author: data.author,
+    readTime: data.readTime,
+    content,
+  };
+}
+
+export function getAllArticles(): ArticleMeta[] {
+  const industries = Object.keys(industryMap);
+  const allArticles: ArticleMeta[] = [];
+  
+  for (const industry of industries) {
+    allArticles.push(...getArticlesByIndustry(industry));
+  }
+  
+  return allArticles.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
+export function getGeneralResources(): ArticleMeta[] {
+  const resourcesPath = path.join(contentDirectory, 'resources');
+  const files = getFilesRecursively(resourcesPath);
+  
+  const resources = files.map((filePath) => {
+    const fileContents = fs.readFileSync(filePath, 'utf8');
+    const { data } = matter(fileContents);
+    const slug = path.basename(filePath).replace(/\.mdx?$/, '');
+    
+    return {
+      slug,
+      title: data.title || 'Untitled',
+      description: data.description || '',
+      date: data.date || new Date().toISOString(),
+      type: data.type || 'article',
+      industry: 'General',
+      industrySlug: 'general',
+      thumbnail: data.thumbnail,
+      videoUrl: data.videoUrl,
+      downloadUrl: data.downloadUrl,
+      featured: data.featured || false,
+      author: data.author,
+      readTime: data.readTime,
+    } as ArticleMeta;
+  });
+  
+  return resources.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
+export function getAllIndustrySlugs(): string[] {
+  return Object.keys(industryMap);
+}
+
+export function getIndustryName(slug: string): string {
+  return industryMap[slug] || slug;
+}
