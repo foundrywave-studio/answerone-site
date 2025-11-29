@@ -18,6 +18,7 @@ export interface ArticleMeta {
   featured?: boolean;
   author?: string;
   readTime?: string;
+  ctaKeyword?: string;
 }
 
 export interface Article extends ArticleMeta {
@@ -74,6 +75,7 @@ export function getArticlesByIndustry(industrySlug: string): ArticleMeta[] {
       featured: data.featured || false,
       author: data.author,
       readTime: data.readTime,
+      ctaKeyword: data.ctaKeyword,
     } as ArticleMeta;
   });
   
@@ -108,6 +110,7 @@ export function getArticle(industrySlug: string, articleSlug: string): Article |
     featured: data.featured || false,
     author: data.author,
     readTime: data.readTime,
+    ctaKeyword: data.ctaKeyword,
     content,
   };
 }

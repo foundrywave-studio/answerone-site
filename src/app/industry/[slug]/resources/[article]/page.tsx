@@ -313,6 +313,30 @@ export default async function ArticlePage({ params }: Props) {
               <div className="prose prose-lg max-w-none">
                 <MDXRemote source={article.content} components={mdxComponents} />
               </div>
+
+              <div className="mt-12 bg-brand-red text-white rounded-lg p-8 text-center">
+                <h3 className="text-2xl font-bold mb-3">
+                  Need {article.ctaKeyword || industryName} Answering Services?
+                </h3>
+                <p className="mb-6 opacity-90">
+                  Let our trained receptionists handle your {(article.ctaKeyword || industryName).toLowerCase()} calls with expertise and care.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <a
+                    href="/contact"
+                    className="inline-flex items-center justify-center gap-2 bg-white text-brand-red px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                  >
+                    Get a Free Quote
+                  </a>
+                  <a
+                    href="tel:+17187488888"
+                    className="inline-flex items-center justify-center gap-2 border-2 border-white text-white px-6 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors"
+                  >
+                    <Phone size={18} />
+                    (718) 748-8888
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </article>
@@ -347,17 +371,6 @@ export default async function ArticlePage({ params }: Props) {
           </section>
         )}
 
-        <section className="py-16 lg:py-24 bg-brand-red text-white">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-              Need Professional Answering Services?
-            </h2>
-            <p className="text-xl mb-8 max-w-2xl mx-auto opacity-90">
-              Let our trained receptionists handle your {industryName.toLowerCase()} calls with expertise and care.
-            </p>
-            <ContactButton variant="cta" />
-          </div>
-        </section>
       </main>
       <PageFooter />
     </div>

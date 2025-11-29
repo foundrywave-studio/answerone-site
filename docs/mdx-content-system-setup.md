@@ -88,6 +88,7 @@ export interface ArticleFrontmatter {
   readTime?: string;
   thumbnail?: string;
   featured?: boolean;
+  ctaKeyword?: string;  // Custom keyword for the auto-generated CTA at the end of articles
 }
 
 export interface Article {
@@ -543,6 +544,7 @@ type: article
 author: "Your Name"
 readTime: "5 min read"
 featured: true
+ctaKeyword: "Professional"
 ---
 
 This is the introduction paragraph of your article. It will be rendered as regular Markdown.
