@@ -558,14 +558,19 @@ You can use all standard Markdown features:
 - *Italic text*
 - [Links](/contact)
 
+### Internal Linking (Important for SEO)
+
+Link to other articles using standard markdown links. This is the recommended approach for SEO:
+
+For related information, see our guide on 
+[handling after-hours calls](/category-one/resources/after-hours-guide/).
+
+You can also link to articles in other categories:
+[Legal client intake best practices](/category-two/resources/client-intake/).
+
 ### Subsection
 
-More content here. You can also use custom components:
-
-<CallToAction 
-  title="Ready to Get Started?" 
-  description="Contact us today to learn more about our services."
-/>
+More content here. You can also use custom components for special content:
 
 ## Embedding Videos
 
@@ -580,7 +585,15 @@ More content here. You can also use custom components:
   file="/downloads/guide.pdf" 
   label="Download the Complete Guide"
 />
+
+## Conclusion
+
+Your conclusion paragraph here. The system automatically adds a CTA block at the end 
+of every article using your `ctaKeyword` from frontmatter.
 ```
+
+**Note:** The `CallToAction` component is automatically added at the end of each article. 
+You don't need to add it manually. The CTA uses your `ctaKeyword` frontmatter field.
 
 ---
 
@@ -604,7 +617,62 @@ export default nextConfig;
 
 ---
 
-## Step 9: Test Your Setup
+## Step 9: Required CSS/Tailwind Configuration
+
+The MDX content system uses specific Tailwind CSS classes. Add these to your project:
+
+### Tailwind Config (`tailwind.config.ts`)
+
+Add a brand color to your theme:
+
+```typescript
+import type { Config } from "tailwindcss";
+
+export default {
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          red: '#cb2d2d',    // Primary brand color (adjust to your brand)
+          black: '#1b1d25',  // Secondary dark color
+        },
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;
+```
+
+### CSS Classes Used by the System
+
+The following Tailwind classes are used throughout the MDX components:
+
+**Brand Colors:**
+- `bg-brand-red` - Primary CTA background
+- `text-brand-red` - Links and accent text
+- `border-brand-red` - Blockquote borders
+- `hover:text-brand-red` - Link hover states
+
+**Typography (MDX Content):**
+- `text-gray-900` - Headings
+- `text-gray-700` - Body text
+- `text-gray-600` - Secondary text, blockquotes
+- `text-gray-500` - Metadata, breadcrumbs
+
+**Layout:**
+- `bg-gray-50` - Section backgrounds
+- `bg-gray-100` - Hover states
+- `bg-gray-200` - Video placeholder
+- `border-gray-200` - Borders
+
+**If using a different brand color**, do a find-and-replace:
+- Replace `brand-red` with your color name (e.g., `brand-blue`)
+- Update the hex value in tailwind.config.ts
+
+---
+
+## Step 10: Test Your Setup
 
 ```bash
 # Development
@@ -634,10 +702,29 @@ Visit:
 2. Add to `mdxComponents` object
 3. Use in MDX files with `<ComponentName prop="value" />`
 
+### Internal Linking Best Practices
+
+Use standard markdown links within your article content for SEO benefits:
+
+```markdown
+For more information, see our [complete HIPAA guide](/healthcare/resources/hipaa-guide/).
+
+Related: [After-hours call handling](/healthcare/resources/after-hours-calls/) 
+is also important for medical practices.
+```
+
+**Tips for internal linking:**
+- Include 2-3 internal links per article
+- Use descriptive anchor text (not "click here")
+- Link to related articles within the same category
+- Cross-link between categories when relevant
+- Links in content are more valuable for SEO than sidebar links
+
 ### SEO Enhancements
 
 - Add `thumbnail` to frontmatter for social sharing images
-- Add BreadcrumbList schema for better search results
+- BreadcrumbList schema is automatically generated for each article
+- Article schema (JSON-LD) is automatically generated from frontmatter
 - Create XML sitemap including all article URLs
 
 ---

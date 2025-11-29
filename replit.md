@@ -137,13 +137,19 @@ author: "AnswerOne Team"
 readTime: "5 min read"
 thumbnail: /images/articles/your-image.jpg  # optional
 featured: false
+ctaKeyword: "Your Custom Keyword"  # appears in the automatic CTA at bottom
 ---
 ```
 3. Write content in Markdown below the frontmatter
-4. Use custom components as needed:
-   - `<CallToAction title="..." description="..." />` - CTA block with contact buttons
+4. Include internal links to other articles (important for SEO):
+   ```markdown
+   See our [HIPAA compliance guide](/industry/healthcare/resources/hipaa-compliant-phone-answering/).
+   ```
+5. Optional components for special content:
    - `<VideoEmbed url="https://youtube.com/..." title="..." />` - Embed videos
    - `<DownloadButton file="/downloads/file.pdf" label="Download" />` - Download buttons
+
+**Note:** A CTA block is automatically added at the end of every article using your `ctaKeyword`.
 
 ### URL Structure
 - `/industry/healthcare/resources/` - Healthcare articles list
@@ -154,6 +160,7 @@ featured: false
 ### SEO Features
 - Automatic meta tags from frontmatter
 - Article schema markup (JSON-LD)
+- BreadcrumbList schema markup (JSON-LD) - auto-generated at build time
 - Breadcrumb navigation
 - Related articles section
 
