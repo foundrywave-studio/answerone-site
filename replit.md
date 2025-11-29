@@ -157,6 +157,11 @@ featured: false
 - Breadcrumb navigation
 - Related articles section
 
+## Documentation
+
+A setup guide for implementing this MDX content system on other projects is available at:
+- `docs/mdx-content-system-setup.md` - Complete step-by-step guide
+
 ## Known Warnings
 - Hydration mismatch warning: Intentional - the ClientBody component handles browser extension interference
 - Image aspect ratio warnings: Development-mode suggestions from Next.js that don't affect rendering
