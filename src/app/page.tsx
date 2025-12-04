@@ -70,18 +70,14 @@ export default function Home() {
               <ContactButton variant="hero" />
             </div>
             <div className="flex justify-center lg:justify-end">
-              <div className="w-full max-w-lg aspect-video">
-                <iframe
-                  width="100%"
-                  height="100%"
-                  src="https://app.heygen.com/embedded-player/ea963f26b6db4d9e9fca2aec3f2f5126?autoplay=1"
-                  title="AnswerOne video"
-                  frameBorder="0"
-                  allow="autoplay; encrypted-media; fullscreen;"
-                  allowFullScreen
-                  className="w-full h-full"
-                />
-              </div>
+              <Image
+                src="/images/hero-illustration.webp"
+                alt="Professional receptionist answering calls"
+                width={600}
+                height={500}
+                className="w-full max-w-lg h-auto"
+                priority
+              />
             </div>
           </div>
         </div>
