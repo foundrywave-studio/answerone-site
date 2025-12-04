@@ -107,15 +107,15 @@ export default function AboutPage() {
             <div className="bg-white p-8 rounded-lg">
               <div className="text-center mb-6">
                 <Image
-                  src="/images/camx-award.webp"
-                  alt="CAM-X Award of Excellence"
+                  src="/images/camx-award.png"
+                  alt="CAM-X 2025 Award of Excellence - Top Ten"
                   width={200}
                   height={200}
                   className="mx-auto"
                 />
               </div>
               <h3 className="text-2xl font-bold mb-2 text-center">CAM-X: Award of Excellence</h3>
-              <p className="text-center font-bold mb-4 text-gray-700">PLATINUM AWARD - FIFTEEN YEARS</p>
+              <p className="text-center font-bold mb-4 text-gray-700">TOP TEN - SIXTEEN YEARS</p>
               <p className="text-gray-700 leading-relaxed mb-4">
                 The Award of Excellence program is all about celebrating the best in the telephone answering service industry by ensuring the agents consider the caller first in each interaction. This makes the caller believe they are the most important person, and that their call will be handled successfully.
               </p>
