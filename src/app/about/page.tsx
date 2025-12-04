@@ -86,15 +86,15 @@ export default function AboutPage() {
             <div className="bg-white p-8 rounded-lg">
               <div className="text-center mb-6">
                 <Image
-                  src="/images/atsi-award.webp"
-                  alt="ATSI Award of Excellence"
+                  src="/images/atsi-award.png"
+                  alt="ATSI 2025 Award of Excellence - Eighteen Years"
                   width={200}
                   height={200}
                   className="mx-auto"
                 />
               </div>
               <h3 className="text-2xl font-bold mb-2 text-center">ATSI: Award of Excellence</h3>
-              <p className="text-center font-bold mb-4 text-gray-700">SEVENTEEN YEARS</p>
+              <p className="text-center font-bold mb-4 text-gray-700">EIGHTEEN YEARS</p>
               <p className="text-gray-700 leading-relaxed mb-4">
                 Every year, the Association of TeleServices International (ATSI) honors top providers of telecommunications, call center services, and telephone answering services in North America with the prestigious Award of Excellence.
               </p>
