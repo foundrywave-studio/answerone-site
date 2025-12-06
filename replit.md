@@ -1,5 +1,9 @@
 # AnswerOne Website
 
+## User Preferences
+- **Communication Style**: Simple, everyday language. Avoid technical jargon.
+- **Recent Changes Format**: Always include a client summary in italics that's suitable for invoices or status reports. Focus on results and benefits, not technical details.
+
 ## Overview
 This is the AnswerOne company website - a professional telephone answering service based in New York. The site showcases their 24/7 receptionist services and has been serving businesses for over 40 years.
 
