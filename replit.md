@@ -78,7 +78,16 @@ Configured for static site deployment:
 
 The site uses Next.js static export feature and outputs to the `/out` directory for hosting.
 
-## Recent Changes (Nov 28, 2025)
+## Recent Changes
+
+### December 6, 2025
+*Updated About page award logos to reflect 2025 achievements - CAM-X Top Ten (16 years) and ATSI Award of Excellence (18 years).*
+
+- Updated CAM-X award logo to 2025 Top Ten version
+- Updated ATSI award logo to 2025 version (18 years)
+- Added user preferences documentation
+
+### November 28, 2025
 - Initial import from GitHub
 - Configured for Replit environment:
   - Updated dev server to run on port 5000
