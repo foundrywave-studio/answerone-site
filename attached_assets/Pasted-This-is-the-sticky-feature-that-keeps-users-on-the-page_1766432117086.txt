@@ -1,0 +1,100 @@
+This is the "sticky" feature that keeps users on the page and provides them with a "lightbulb moment." By letting them input their own numbers, the loss becomes a personal reality rather than just a statistic.
+
+Below is a React/Tailwind component for the MissedCallCalculator. You can drop this into your project and call it directly in your MDX.
+
+1. The React Component (MissedCallCalculator.tsx)
+TypeScript
+
+import React, { useState } from 'react';
+
+export const MissedCallCalculator = () => {
+  const [calls, setCalls] = useState(10);
+  const [value, setValue] = useState(250);
+  const [conversion, setConversion] = useState(67);
+
+  const weeklyLoss = Math.round(calls * (conversion / 100) * value);
+  const annualLoss = weeklyLoss * 52;
+
+  return (
+    <div className="my-10 p-8 bg-slate-900 rounded-3xl text-white shadow-2xl border border-slate-700">
+      <h3 className="text-2xl font-bold mb-6 text-blue-400">The "Revenue Leak" Calculator</h3>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+        <div>
+          <label className="block text-sm font-medium text-slate-400 mb-2">
+            Missed Calls / Week
+          </label>
+          <input 
+            type="range" min="1" max="100" value={calls} 
+            onChange={(e) => setCalls(parseInt(e.target.value))}
+            className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500"
+          />
+          <div className="text-xl font-bold mt-2">{calls} calls</div>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-slate-400 mb-2">
+            Avg. Lead Value ($)
+          </label>
+          <input 
+            type="number" value={value} 
+            onChange={(e) => setValue(parseInt(e.target.value) || 0)}
+            className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xl font-bold focus:ring-2 focus:ring-blue-500 outline-none"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-slate-400 mb-2">
+            Machine Hang-up Rate (%)
+          </label>
+          <input 
+            type="range" min="1" max="100" value={conversion} 
+            onChange={(e) => setConversion(parseInt(e.target.value))}
+            className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-red-500"
+          />
+          <div className="text-xl font-bold mt-2 text-red-400">{conversion}% hang up</div>
+        </div>
+      </div>
+
+      <div className="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 flex flex-col md:flex-row justify-around items-center gap-6">
+        <div className="text-center">
+          <p className="text-slate-400 text-sm uppercase tracking-wider font-semibold">Weekly Revenue Leak</p>
+          <p className="text-4xl font-black text-red-500">${weeklyLoss.toLocaleString()}</p>
+        </div>
+        <div className="h-12 w-px bg-slate-700 hidden md:block"></div>
+        <div className="text-center">
+          <p className="text-slate-400 text-sm uppercase tracking-wider font-semibold">Annual Revenue Lost</p>
+          <p className="text-5xl font-black text-red-600">${annualLoss.toLocaleString()}</p>
+        </div>
+      </div>
+
+      <p className="mt-6 text-center text-slate-400 text-sm italic">
+        *Based on industry averages where 67% of callers hang up on voicemail or AI.
+      </p>
+    </div>
+  );
+};
+2. How to use it in the-cost-of-missed-calls.mdx
+Insert the calculator right after you mention the "Revenue Killer" statistic to reinforce the point:
+
+Code snippet
+
+# The Math of a Missed Call...
+
+<Callout type="warning">
+  67% of callers hang up when they reach a machine.
+</Callout>
+
+## See Your Practice's Potential Leak
+
+Use the tool below to estimate how much revenue is slipping through your current automated phone system.
+
+<MissedCallCalculator />
+
+## Calculating the Leak...
+3. Strategic Implementation Tips
+Defaults: I set the default "Lead Value" to $250 and "Missed Calls" to 10. This immediately shows an annual loss of $87,100, which is a shocking enough number to keep them scrolling.
+
+Visual Impact: The calculator uses a "Dark Mode" aesthetic (Slate 900). This makes it pop against your standard white/light-gray MDX background, ensuring it doesn't get missed.
+
+The "Machine Hang-up" Slider: This is the key. It reminds them that it doesn't matter how high their lead value is if the hang-up rate (which we've labeled "Machine Hang-up") remains high.
