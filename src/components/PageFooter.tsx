@@ -5,6 +5,23 @@ export default function PageFooter() {
   return (
     <footer className="bg-brand-black text-white py-12">
       <div className="container mx-auto px-4">
+        <div className="bg-gradient-to-r from-slate-800 to-slate-900 rounded-lg p-8 mb-12 border border-blue-500/30">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+              <h3 className="text-2xl font-bold mb-3">What's Your Revenue Really Costing You?</h3>
+              <p className="text-slate-300 mb-4">Use our missed call calculator to discover how much revenue you're losing every year to voicemail, busy signals, and unanswered calls.</p>
+              <Link href="/human-vs-ai/the-cost-of-missed-calls" className="inline-block bg-brand-red hover:bg-opacity-90 text-white font-bold px-6 py-3 rounded transition">
+                Try the Calculator →
+              </Link>
+            </div>
+            <div className="bg-slate-900/50 p-6 rounded-lg border border-slate-700 text-center">
+              <p className="text-slate-400 text-sm mb-2">Average Annual Loss</p>
+              <p className="text-4xl font-black text-red-500">$150K+</p>
+              <p className="text-xs text-slate-500 mt-2">for businesses missing just 10 calls/week</p>
+            </div>
+          </div>
+        </div>
+
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
             <p className="text-lg mb-4">

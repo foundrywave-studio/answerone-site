@@ -13,7 +13,8 @@ The AnswerOne website provides professional telephone answering services based i
 3. **FAQ Sections with AEO** - Added structured FAQ sections with JSON-LD FAQPage schemas to Healthcare and Legal industry pages to target featured snippets and Answer Engine Optimization (Gemini/SGE).
 4. **Complete Image Optimization** - Converted all images to WebP format (26 WebP files), removed 6 PNG files (atsi-award, camx-award, human-vs-ai-hero, and plan icons), improving mobile performance and page load times.
 5. **Cross-Silo Linking for E-E-A-T** - Added "Why Trust Us?" sections on all 6 industry pages that link to `/the-answerone-way/quality-assurance`, strengthening the trust signal and encouraging discovery of operational excellence content.
-6. **Production Ready** - All 33 pages now compile without errors, zero pre-render failures, 100% WebP image optimization, complete cross-silo linking architecture in place. Ready for Cloudflare Pages deployment.
+6. **Calculator in Footer for Dwell Time** - Added prominent "Missed Call Calculator" CTA to footer with revenue impact summary, driving traffic to interactive tool and increasing time-on-site engagement.
+7. **Production Ready** - All 33 pages now compile without errors, zero pre-render failures, 100% WebP image optimization, complete cross-silo linking architecture, and footer engagement optimization. Ready for Cloudflare Pages deployment.
 
 ## User Preferences
 - **Communication Style**: Simple, everyday language. Avoid technical jargon.
