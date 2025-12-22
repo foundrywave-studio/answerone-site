@@ -3,7 +3,9 @@ import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import PageFooter from '@/components/PageFooter';
 import ContactButton from '@/components/ContactButton';
-import { getArticlesByIndustry, getAllIndustrySlugs, getIndustryName } from '@/lib/mdx';
+import { getArticlesByIndustry, getAllIndustrySlugs, getIndustryName, getIndustryIndex } from '@/lib/mdx';
+import { mdxComponents } from '@/components/mdx';
+import { MDXRemote } from 'next-mdx-remote-client/rsc';
 import { FileText, Video, Download, ArrowLeft } from 'lucide-react';
 
 interface Props {
@@ -18,6 +20,18 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const industryName = getIndustryName(slug);
+  const indexArticle = getIndustryIndex(slug);
+  
+  if (indexArticle) {
+    return {
+      title: `${indexArticle.title} | AnswerOne`,
+      description: indexArticle.description,
+      openGraph: {
+        title: `${indexArticle.title} | AnswerOne`,
+        description: indexArticle.description,
+      },
+    };
+  }
   
   return {
     title: `${industryName} Resources | AnswerOne`,
@@ -45,6 +59,59 @@ export default async function IndustryResourcesPage({ params }: Props) {
   const { slug } = await params;
   const industryName = getIndustryName(slug);
   const articles = getArticlesByIndustry(slug);
+  const indexArticle = getIndustryIndex(slug);
+
+  if (indexArticle) {
+    return (
+      <div className="min-h-screen font-sans">
+        <PageHeader />
+        <main id="main-content">
+          <section className="bg-brand-red text-white py-16 lg:py-24">
+            <div className="container mx-auto px-4">
+              <Link 
+                href={`/industry`}
+                className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors"
+              >
+                <ArrowLeft size={18} />
+                Back to Industries
+              </Link>
+              <h1 className="text-4xl lg:text-6xl font-bold mb-6 animate-fade-in-up">
+                {indexArticle.title}
+              </h1>
+              <p className="text-xl max-w-3xl leading-relaxed">
+                {indexArticle.description}
+              </p>
+            </div>
+          </section>
+
+          <article className="py-16 lg:py-24 bg-white">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl mx-auto prose prose-lg prose-headings:text-gray-900 prose-headings:font-bold prose-p:text-gray-700 prose-a:text-brand-red prose-a:no-underline hover:prose-a:underline prose-strong:text-gray-900">
+                <MDXRemote 
+                  source={indexArticle.content} 
+                  components={mdxComponents}
+                />
+              </div>
+            </div>
+          </article>
+
+          <section className="py-16 lg:py-24 bg-brand-red text-white">
+            <div className="container mx-auto px-4 text-center">
+              <h2 className="text-3xl lg:text-5xl font-bold mb-6">
+                Ready to Improve Your {industryName} Call Handling?
+              </h2>
+              <p className="text-xl mb-8 max-w-2xl mx-auto">
+                Our professional receptionists are trained to handle {industryName.toLowerCase()} inquiries 
+                with care and expertise.
+              </p>
+              <ContactButton variant="cta" />
+            </div>
+          </section>
+        </main>
+        <PageFooter />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen font-sans">

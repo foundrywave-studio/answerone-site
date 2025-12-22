@@ -81,6 +81,14 @@ The site uses Next.js static export feature and outputs to the `/out` directory 
 
 ## Recent Changes
 
+### December 22, 2025 (Update 2)
+*Created enhanced Healthcare landing page with HIPAA compliance messaging, clinical triage features, and curated resource links. Improved search engine descriptions across the Human vs AI section.*
+
+- Created healthcare industry index page (`content/industries/healthcare/index.mdx`)
+- Added `getIndustryIndex()` function to mdx.ts for rendering industry landing pages
+- Updated resources page to render MDX index content when available
+- Optimized SEO meta descriptions for all Human vs AI articles with action-oriented copy
+
 ### December 22, 2025
 *Added 301 redirects to preserve search rankings when migrating from old site. Created dedicated HVAC and plumbing service pages. Built new "Human vs AI" content section with 4 articles comparing live operators to automated systems.*
 
@@ -147,6 +155,12 @@ Set these in Cloudflare Pages Dashboard → Settings → Environment Variables:
 
 ### Overview
 The site uses MDX (Markdown + JSX components) for industry-specific articles. Content is stored as `.mdx` files and rendered at build time for optimal SEO.
+
+### Industry Landing Pages
+Industries can have a custom landing page by creating an `index.mdx` file in their folder:
+- `content/industries/healthcare/index.mdx` - Custom healthcare landing page
+- The index content replaces the default article listing with rich MDX content
+- Use Callout, IconGrid, and LinkCard components to create engaging landing pages
 
 ### Adding New Articles
 1. Create a new `.mdx` file in the appropriate industry folder under `content/industries/`

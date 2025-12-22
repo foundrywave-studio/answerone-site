@@ -55,7 +55,7 @@ function getFilesRecursively(dir: string): string[] {
 
 export function getArticlesByIndustry(industrySlug: string): ArticleMeta[] {
   const industryPath = path.join(contentDirectory, 'industries', industrySlug);
-  const files = getFilesRecursively(industryPath);
+  const files = getFilesRecursively(industryPath).filter(f => !f.endsWith('index.mdx'));
   
   const articles = files.map((filePath) => {
     const fileContents = fs.readFileSync(filePath, 'utf8');
@@ -206,6 +206,34 @@ export function getHumanVsAiArticles(): ArticleMeta[] {
     if (b.slug === 'index') return 1;
     return new Date(b.date).getTime() - new Date(a.date).getTime();
   });
+}
+
+export function getIndustryIndex(industrySlug: string): Article | null {
+  const indexPath = path.join(contentDirectory, 'industries', industrySlug, 'index.mdx');
+  
+  if (!fs.existsSync(indexPath)) return null;
+  
+  const fileContents = fs.readFileSync(indexPath, 'utf8');
+  const { data, content } = matter(fileContents);
+  
+  return {
+    slug: 'index',
+    title: data.title || 'Untitled',
+    description: data.description || '',
+    date: data.date || new Date().toISOString(),
+    type: data.type || 'article',
+    industry: industryMap[industrySlug] || industrySlug,
+    industrySlug,
+    thumbnail: data.thumbnail,
+    videoUrl: data.videoUrl,
+    downloadUrl: data.downloadUrl,
+    featured: data.featured || false,
+    author: data.author,
+    readTime: data.readTime,
+    ctaKeyword: data.ctaKeyword,
+    relatedArticles: data.relatedArticles || [],
+    content,
+  };
 }
 
 export function getHumanVsAiArticle(articleSlug: string): Article | null {
