@@ -1,0 +1,48 @@
+import { Metadata } from 'next';
+import PageHeader from '@/components/PageHeader';
+import PageFooter from '@/components/PageFooter';
+import { MDXRemote } from 'next-mdx-remote-client/rsc';
+import { getLocationsHub } from '@/lib/mdx';
+import { mdxComponents } from '@/components/mdx';
+
+export const metadata: Metadata = {
+  title: 'NYC Answering Services by Borough | AnswerOne',
+  description: 'Local NYC answering service with borough-specific expertise. Manhattan to Staten Island—24/7 human-powered support for your neighborhood.',
+};
+
+export default function LocationsPage() {
+  const locationsHub = getLocationsHub();
+
+  if (!locationsHub) {
+    return (
+      <div className="min-h-screen font-sans">
+        <PageHeader />
+        <main id="main-content">
+          <section className="py-12 text-center">
+            <p className="text-gray-600">Locations page content not found.</p>
+          </section>
+        </main>
+        <PageFooter />
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen font-sans">
+      <PageHeader />
+      <main id="main-content">
+        <section className="py-12 lg:py-16 bg-white">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <div className="prose prose-lg max-w-none">
+              <MDXRemote
+                source={locationsHub.content}
+                components={mdxComponents}
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+      <PageFooter />
+    </div>
+  );
+}

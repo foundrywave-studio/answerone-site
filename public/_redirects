@@ -22,3 +22,10 @@
 # Additional industry convenience redirects
 /small-business-answering-service /industry/small-business 301
 /professional-services-answering /industry/professional-services 301
+
+# NYC location convenience redirects
+/manhattan-answering /locations/manhattan 301
+/brooklyn-answering /locations/brooklyn 301
+/queens-answering /locations/queens 301
+/bronx-answering /locations/the-bronx 301
+/staten-island-answering /locations/staten-island 301

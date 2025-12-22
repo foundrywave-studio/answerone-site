@@ -1,0 +1,63 @@
+import { Metadata } from 'next';
+import PageHeader from '@/components/PageHeader';
+import PageFooter from '@/components/PageFooter';
+import { MDXRemote } from 'next-mdx-remote-client/rsc';
+import { getLocationBorough, getAllLocationBoroughs } from '@/lib/mdx';
+import { mdxComponents } from '@/components/mdx';
+import { notFound } from 'next/navigation';
+
+interface Props {
+  params: Promise<{ borough: string }>;
+}
+
+export async function generateStaticParams() {
+  const boroughs = getAllLocationBoroughs();
+  return boroughs.map((borough) => ({ borough }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { borough } = await params;
+  const locationContent = getLocationBorough(borough);
+  
+  if (!locationContent) {
+    return { title: 'Location Not Found | AnswerOne' };
+  }
+
+  return {
+    title: locationContent.title,
+    description: locationContent.description,
+    openGraph: {
+      title: locationContent.title,
+      description: locationContent.description,
+      type: 'article',
+    },
+  };
+}
+
+export default async function LocationPage({ params }: Props) {
+  const { borough } = await params;
+  const locationContent = getLocationBorough(borough);
+
+  if (!locationContent) {
+    notFound();
+  }
+
+  return (
+    <div className="min-h-screen font-sans">
+      <PageHeader />
+      <main id="main-content">
+        <section className="py-12 lg:py-16 bg-white">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <div className="prose prose-lg max-w-none">
+              <MDXRemote
+                source={locationContent.content}
+                components={mdxComponents}
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+      <PageFooter />
+    </div>
+  );
+}

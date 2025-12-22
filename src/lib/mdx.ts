@@ -292,3 +292,60 @@ export function getIndustriesHub(): Article | null {
     content,
   };
 }
+
+export function getLocationsHub(): Article | null {
+  const hubPath = path.join(contentDirectory, 'locations', 'index.mdx');
+  
+  if (!fs.existsSync(hubPath)) return null;
+  
+  const fileContents = fs.readFileSync(hubPath, 'utf8');
+  const { data, content } = matter(fileContents);
+  
+  return {
+    slug: 'locations-hub',
+    title: data.title || 'NYC Locations',
+    description: data.description || '',
+    date: data.date || new Date().toISOString(),
+    type: data.type || 'article',
+    industry: 'Locations',
+    industrySlug: 'locations',
+    thumbnail: data.thumbnail,
+    featured: data.featured || false,
+    author: data.author,
+    content,
+  };
+}
+
+export function getAllLocationBoroughs(): string[] {
+  const locationsPath = path.join(contentDirectory, 'locations');
+  if (!fs.existsSync(locationsPath)) return [];
+  
+  const files = fs.readdirSync(locationsPath).filter(f => 
+    f.endsWith('.mdx') && f !== 'index.mdx'
+  );
+  
+  return files.map(f => f.replace(/\.mdx$/, ''));
+}
+
+export function getLocationBorough(borough: string): Article | null {
+  const filePath = path.join(contentDirectory, 'locations', `${borough}.mdx`);
+  
+  if (!fs.existsSync(filePath)) return null;
+  
+  const fileContents = fs.readFileSync(filePath, 'utf8');
+  const { data, content } = matter(fileContents);
+  
+  return {
+    slug: borough,
+    title: data.title || 'Untitled',
+    description: data.description || '',
+    date: data.date || new Date().toISOString(),
+    type: data.type || 'article',
+    industry: 'Location',
+    industrySlug: 'locations',
+    thumbnail: data.thumbnail,
+    featured: data.featured || false,
+    author: data.author,
+    content,
+  };
+}
