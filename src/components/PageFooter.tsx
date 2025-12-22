@@ -8,8 +8,8 @@ export default function PageFooter() {
         <div className="bg-gradient-to-r from-slate-800 to-slate-900 rounded-lg p-8 mb-12 border border-blue-500/30">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
-              <h3 className="text-2xl font-bold mb-3">What's Your Revenue Really Costing You?</h3>
-              <p className="text-slate-300 mb-4">Use our missed call calculator to discover how much revenue you're losing every year to voicemail, busy signals, and unanswered calls.</p>
+              <h3 className="text-2xl font-bold mb-3">What's a Missed Call Really Costing You?</h3>
+              <p className="text-slate-300 mb-4">Use our calculator to discover how much revenue you're losing every year to voicemail, busy signals, and unanswered calls.</p>
               <Link href="/human-vs-ai/the-cost-of-missed-calls" className="inline-block bg-brand-red hover:bg-opacity-90 text-white font-bold px-6 py-3 rounded transition">
                 Try the Calculator →
               </Link>
