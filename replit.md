@@ -98,10 +98,13 @@ The site uses Next.js static export feature and outputs to the `/out` directory 
 - Added getIndustriesHub() function to mdx.ts for hub content retrieval
 - Links to all 6 industry landing pages (Healthcare, Home Services, Legal, Property Management, Small Business, Professional Services)
 
-**Enhanced Industry Landing Pages:**
+**Enhanced Industry Landing Pages (All 6 Complete):**
 - **Healthcare**: Clinical triage focus, HIPAA compliance emphasis, AI vs. Human comparison table, 4-point resource grid
 - **Home Services**: 2-Minute Rule messaging, dispatch ROI, emergency triage logic, CRM integration details  
 - **Legal Services**: Case screening & conflict check workflows, professional intake best practices, legal-specific comparison table
+- **Small Business**: Virtual front desk ROI, scalability messaging, 83% customer expectation stat, cost-efficiency comparison
+- **Professional Services**: Discretion-first approach, conflict checking, expert intake specialists, high-ticket firm positioning
+- **Property Management**: Maintenance triage efficiency (60% noise reduction), vendor dispatch logic, tenant satisfaction focus
 
 **Component Ecosystem:**
 - IndustryCard: Responsive card component with image, title, description, and feature checkmarks

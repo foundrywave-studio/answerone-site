@@ -18,3 +18,7 @@
 
 # Page rename: features → capabilities
 /features /capabilities 301
+
+# Additional industry convenience redirects
+/small-business-answering-service /industry/small-business 301
+/professional-services-answering /industry/professional-services 301
