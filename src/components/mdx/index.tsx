@@ -7,6 +7,7 @@ import { IconGrid } from './IconGrid';
 import { LinkCard } from './LinkCard';
 import { Quote } from './Quote';
 import { MissedCallCalculator } from './MissedCallCalculator';
+import IndustryCard from '../IndustryCard';
 
 export const mdxComponents = {
   VideoEmbed,
@@ -18,6 +19,7 @@ export const mdxComponents = {
   LinkCard,
   Quote,
   MissedCallCalculator,
+  IndustryCard,
   h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1 className="text-3xl lg:text-4xl font-bold mt-8 mb-4 text-gray-900" {...props} />
   ),
@@ -50,4 +52,4 @@ export const mdxComponents = {
   ),
 };
 
-export { VideoEmbed, DownloadButton, CallToAction, ComparisonTable, Callout, IconGrid, LinkCard, Quote, MissedCallCalculator };
+export { VideoEmbed, DownloadButton, CallToAction, ComparisonTable, Callout, IconGrid, LinkCard, Quote, MissedCallCalculator, IndustryCard };

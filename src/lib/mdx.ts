@@ -269,3 +269,26 @@ export function getHumanVsAiArticle(articleSlug: string): Article | null {
     content,
   };
 }
+
+export function getIndustriesHub(): Article | null {
+  const hubPath = path.join(contentDirectory, 'industries', 'index.mdx');
+  
+  if (!fs.existsSync(hubPath)) return null;
+  
+  const fileContents = fs.readFileSync(hubPath, 'utf8');
+  const { data, content } = matter(fileContents);
+  
+  return {
+    slug: 'industries-hub',
+    title: data.title || 'Industry Solutions',
+    description: data.description || '',
+    date: data.date || new Date().toISOString(),
+    type: data.type || 'article',
+    industry: 'Industries',
+    industrySlug: 'industries',
+    thumbnail: data.thumbnail,
+    featured: data.featured || false,
+    author: data.author,
+    content,
+  };
+}

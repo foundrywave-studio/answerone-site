@@ -1,0 +1,49 @@
+import { IndustryCard, Callout } from '../components/SiteComponents';
+
+# Specialized Solutions for High-Stakes Industries
+
+Generic answering services use the same script for a pizza parlor as they do for a pediatric clinic. **AnswerOne is different.** We build custom human-powered workflows for industries where empathy, accuracy, and speed are non-negotiable.
+
+
+
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 my-12">
+  <IndustryCard 
+    title="Medical & Healthcare"
+    description="HIPAA-compliant answering that prioritizes patient safety and clinical accuracy."
+    href="/medical"
+    image="/images/ind-medical.jpg"
+    features={["Secure Triage", "EHR Scheduling", "BAA Coverage"]}
+  />
+  <IndustryCard 
+    title="Home Services"
+    description="24/7 emergency dispatching to help HVAC, plumbing, and roofing pros win the lead."
+    href="/home-services"
+    image="/images/ind-hvac.jpg"
+    features={["Live Dispatch", "Lead Capture", "CRM Integration"]}
+  />
+  <IndustryCard 
+    title="Legal & Professional"
+    description="Professional intake that acts as a seamless extension of your law firm's front desk."
+    href="/legal"
+    image="/images/ind-legal.jpg"
+    features={["Discreet Intake", "Case Screening", "24/7 Availability"]}
+  />
+  <IndustryCard 
+    title="Property Management"
+    description="Scalable support for portfolios of all sizes, from maintenance triage to tenant inquiries."
+    href="/property-management"
+    image="/images/ind-pm.jpg"
+    features={["Maintenance Triage", "Emergency Dispatch", "Tenant Support"]}
+  />
+  <IndustryCard 
+    title="Small Business"
+    description="Professional receptionist services that help you sound like a Fortune 500 company."
+    href="/small-business"
+    image="/images/ind-smb.jpg"
+    features={["Brand Extension", "Overflow Support", "Appointment Booking"]}
+  />
+</div>
+
+<Callout type="info">
+  **Don't see your vertical?** Our training protocols are highly adaptable. We provide specialized support for funeral homes, restoration companies, and high-growth startups. [Contact us for a custom workflow.](#contact)
+</Callout>
