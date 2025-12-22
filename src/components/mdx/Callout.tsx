@@ -7,9 +7,9 @@ interface CalloutProps {
 
 export const Callout = ({ children, type = 'info' }: CalloutProps) => {
   const styles = {
-    info: 'bg-gray-50 border-brand-red text-gray-800',
-    warning: 'bg-amber-50 border-amber-500 text-amber-800',
-    success: 'bg-emerald-50 border-emerald-500 text-emerald-800',
+    info: 'bg-brand-offwhite border-brand-red',
+    warning: 'bg-amber-50 border-amber-500',
+    success: 'bg-emerald-50 border-emerald-600',
   };
 
   const icons = {
@@ -19,10 +19,10 @@ export const Callout = ({ children, type = 'info' }: CalloutProps) => {
   };
 
   return (
-    <div className={`my-6 p-4 rounded-lg border-l-4 ${styles[type]} shadow-sm`}>
-      <div className="flex gap-3">
-        <span className="text-xl">{icons[type]}</span>
-        <div className="text-sm md:text-base font-medium">{children}</div>
+    <div className={`my-6 p-5 rounded-lg border-l-4 ${styles[type]}`}>
+      <div className="flex gap-3 items-start">
+        <span className="text-xl flex-shrink-0">{icons[type]}</span>
+        <div className="text-gray-700 leading-relaxed">{children}</div>
       </div>
     </div>
   );
