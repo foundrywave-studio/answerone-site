@@ -2,14 +2,14 @@
 # Old industry-specific landing pages → new industry pages
 
 /medical-answering-service /industry/healthcare 301
-/hvac-answering-service /industry/home-services 301
+/hvac-answering-service /industry/home-services/resources/hvac-answering-service 301
 /legal-answering-service /industry/legal 301
-/plumbing-answering-service /industry/home-services 301
+/plumbing-answering-service /industry/home-services/resources/plumbing-answering-service 301
 /property-management-answering-service /industry/property-management 301
 
 # Short URL aliases (optional convenience redirects)
 /medical /industry/healthcare 301
-/hvac /industry/home-services 301
+/hvac /industry/home-services/resources/hvac-answering-service 301
 /legal /industry/legal 301
-/plumbing /industry/home-services 301
+/plumbing /industry/home-services/resources/plumbing-answering-service 301
 /property-management /industry/property-management 301
