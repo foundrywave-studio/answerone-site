@@ -26,7 +26,7 @@ export default function PageHeader() {
         </Link>
 
         <nav className="hidden lg:flex items-center gap-8">
-          <Link href="/features" className="hover:opacity-80 transition">Features</Link>
+          <Link href="/capabilities" className="hover:opacity-80 transition">Capabilities</Link>
           <Link href="/services" className="hover:opacity-80 transition">Plans</Link>
           <Link href="/industry" className="hover:opacity-80 transition">Industries</Link>
           <Link href="/about" className="hover:opacity-80 transition">About</Link>

@@ -74,11 +74,11 @@ export default function MobileMenu() {
 
           <div className="flex flex-col px-4 space-y-4">
             <Link
-              href="/features"
+              href="/capabilities"
               className="py-3 px-4 hover:bg-white/10 rounded transition"
               onClick={closeMenu}
             >
-              Features
+              Capabilities
             </Link>
             <Link
               href="/services"

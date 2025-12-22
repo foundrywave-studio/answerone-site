@@ -1,0 +1,116 @@
+To reflect a "Capability-Based" approach, you should change the page name from /features to /capabilities or /solutions.
+
+In 2026, "Features" sounds like a list of parts; "Solutions" or "Capabilities" sounds like a partnership. I recommend Capabilities for this specific site as it feels professional yet active.
+
+1. The Industry Filter Component (IndustryFilter.tsx)
+This component allows users to filter the content dynamically.
+
+TypeScript
+
+import React from 'react';
+
+const industries = [
+  { id: 'all', label: 'All Services', icon: '🌐' },
+  { id: 'Medical', label: 'Medical', icon: '🩺' },
+  { id: 'Home Services', label: 'Home Services', icon: '🔧' },
+  { id: 'Legal', label: 'Legal', icon: '⚖️' },
+  { id: 'Small Biz', label: 'Small Business', icon: '🏢' }
+];
+
+export const IndustryFilter = ({ activeTab, setActiveTab }: any) => {
+  return (
+    <div className="flex flex-wrap gap-4 my-12 justify-center">
+      {industries.map((ind) => (
+        <button
+          key={ind.id}
+          onClick={() => setActiveTab(ind.id)}
+          className={`flex items-center gap-2 px-6 py-3 rounded-full font-bold transition-all border-2 ${
+            activeTab === ind.id 
+            ? 'bg-blue-600 border-blue-600 text-white shadow-lg scale-105' 
+            : 'bg-white border-gray-200 text-gray-600 hover:border-blue-300'
+          }`}
+        >
+          <span>{ind.icon}</span> {ind.label}
+        </button>
+      ))}
+    </div>
+  );
+};
+2. The Main Capabilities Page (capabilities.mdx)
+I have updated the copy for your nine core features to be benefit-driven rather than technical.
+
+Code snippet
+
+import { FeatureSection, IndustryFilter } from '../components/Features';
+import { useState } from 'react';
+
+export const CapabilitiesPage = () => {
+  const [activeTab, setActiveTab] = useState('all');
+
+  const features = [
+    {
+      title: "24/7 Live Receptionist",
+      capability: "Your Business is Always Open",
+      description: "Don't let your marketing dollars go to waste on a voicemail. Our human agents provide a professional first impression around the clock, ensuring you never miss a midnight lead or an early morning emergency.",
+      tags: ["Small Biz", "Home Services", "Legal"],
+      benefits: ["100% human-powered", "Bilingual support available", "Zero-latency call pick-up"],
+      image: "/images/feat-live.jpg"
+    },
+    {
+      title: "Urgent Call Patching",
+      capability: "Instant Connection to Your VIPs",
+      description: "We filter out the noise so you can focus on the work. Our agents identify high-priority callers and patch them directly to your mobile phone, briefing you on the situation before you ever say 'Hello.'",
+      tags: ["Medical", "Legal", "Property Management"],
+      benefits: ["Eliminate phone tag", "Discreet screening of solicitors", "Warm hand-offs for every call"],
+      image: "/images/feat-patching.jpg"
+    },
+    {
+      title: "On-Call Scheduling",
+      capability: "A Full Calendar Without the Admin",
+      description: "We bridge the gap between 'Interested' and 'Booked.' Our agents integrate with your existing scheduling software to secure appointments in real-time while the caller is still on the line.",
+      tags: ["Medical", "Home Services"],
+      benefits: ["Direct EHR/CRM integration", "Live calendar synchronization", "Immediate booking confirmations"],
+      image: "/images/feat-sched.jpg"
+    },
+    {
+      title: "HIPAA Compliant Messaging",
+      capability: "Secure Communication You Can Trust",
+      description: "For medical practices, security is non-negotiable. We ensure every message containing Protected Health Information (PHI) is delivered through secure, encrypted channels that meet 2026 HIPAA standards.",
+      tags: ["Medical"],
+      benefits: ["BAA agreement coverage", "End-to-end encryption", "Full audit trails for every message"],
+      image: "/images/feat-hipaa.jpg"
+    }
+  ];
+
+  const filteredFeatures = activeTab === 'all' 
+    ? features 
+    : features.filter(f => f.tags.includes(activeTab));
+
+  return (
+    <div className="max-w-7xl mx-auto px-4">
+      <header className="text-center py-16">
+        <h1 className="text-5xl font-black text-gray-900 mb-6">Irreplaceable Human Intelligence</h1>
+        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          Explore the capabilities that turn a standard answering service into a strategic growth partner for your business.
+        </p>
+        <IndustryFilter activeTab={activeTab} setActiveTab={setActiveTab} />
+      </header>
+
+      {filteredFeatures.map((f, i) => (
+        <FeatureSection 
+          key={f.title}
+          {...f}
+          isReversed={i % 2 !== 0} 
+        />
+      ))}
+    </div>
+  );
+}
+
+<CapabilitiesPage />
+3. Strategic Copy Changes Made
+Renamed "Message Taking" to "Live Receptionist": "Message taking" is a commodity; "Receptionist" is a professional service.
+
+Renamed "Emergency Triage" to "Urgent Call Patching": This emphasizes the speed and action rather than the problem.
+
+Added Industry Context: Each section now lists the specific industries it helps, which improves the "Personalization" of the user journey.
