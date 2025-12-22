@@ -5,6 +5,7 @@ import { ComparisonTable } from './ComparisonTable';
 import { Callout } from './Callout';
 import { IconGrid } from './IconGrid';
 import { LinkCard } from './LinkCard';
+import { Quote } from './Quote';
 
 export const mdxComponents = {
   VideoEmbed,
@@ -14,6 +15,7 @@ export const mdxComponents = {
   Callout,
   IconGrid,
   LinkCard,
+  Quote,
   h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1 className="text-3xl lg:text-4xl font-bold mt-8 mb-4 text-gray-900" {...props} />
   ),
@@ -46,4 +48,4 @@ export const mdxComponents = {
   ),
 };
 
-export { VideoEmbed, DownloadButton, CallToAction, ComparisonTable, Callout, IconGrid, LinkCard };
+export { VideoEmbed, DownloadButton, CallToAction, ComparisonTable, Callout, IconGrid, LinkCard, Quote };
