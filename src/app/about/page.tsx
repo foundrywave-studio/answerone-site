@@ -86,7 +86,7 @@ export default function AboutPage() {
             <div className="bg-white p-8 rounded-lg">
               <div className="text-center mb-6">
                 <Image
-                  src="/images/atsi-award.png"
+                  src="/images/atsi-award.webp"
                   alt="ATSI 2025 Award of Excellence - Eighteen Years"
                   width={200}
                   height={200}
@@ -107,7 +107,7 @@ export default function AboutPage() {
             <div className="bg-white p-8 rounded-lg">
               <div className="text-center mb-6">
                 <Image
-                  src="/images/camx-award.png"
+                  src="/images/camx-award.webp"
                   alt="CAM-X 2025 Award of Excellence - Top Ten"
                   width={200}
                   height={200}

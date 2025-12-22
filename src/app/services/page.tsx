@@ -12,7 +12,7 @@ export default function ServicesPage() {
       minutes: "65 MINUTES",
       price: "$95",
       perMinute: "$1.45",
-      icon: "/images/plans/basic-icon.png",
+      icon: "/images/plans/basic-icon.webp",
       features: [
         "24 Hour Operator Availability",
         "Answering in Your Name or Company",
@@ -28,7 +28,7 @@ export default function ServicesPage() {
       minutes: "120 MINUTES",
       price: "$170",
       perMinute: "$1.40",
-      icon: "/images/plans/growth-icon.png",
+      icon: "/images/plans/growth-icon.webp",
       popular: true,
       features: [
         "24 Hour Operator Availability",
@@ -46,7 +46,7 @@ export default function ServicesPage() {
       minutes: "225 MINUTES",
       price: "$295",
       perMinute: "$1.35",
-      icon: "/images/plans/pro-icon.png",
+      icon: "/images/plans/pro-icon.webp",
       features: [
         "24 Hour Operator Availability",
         "Answering in Your Name or Company",
