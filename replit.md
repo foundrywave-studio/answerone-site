@@ -81,6 +81,13 @@ The site uses Next.js static export feature and outputs to the `/out` directory 
 
 ## Recent Changes
 
+### December 22, 2025
+*Added 301 redirects to preserve search rankings when migrating from old site - old industry page URLs will automatically forward visitors to new locations.*
+
+- Created `_redirects` file for Cloudflare Pages
+- Added redirects from old industry URLs (e.g., /medical-answering-service) to new structure
+- Added short URL aliases (/medical, /legal, etc.) for convenience
+
 ### December 6, 2025
 *Updated About page award logos to reflect 2025 achievements - CAM-X Top Ten (16 years) and ATSI Award of Excellence (18 years).*
 
