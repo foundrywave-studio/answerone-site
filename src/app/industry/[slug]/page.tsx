@@ -1,0 +1,63 @@
+import { Metadata } from 'next';
+import PageHeader from '@/components/PageHeader';
+import PageFooter from '@/components/PageFooter';
+import { MDXRemote } from 'next-mdx-remote-client/rsc';
+import { getIndustryIndex, getIndustryName, getAllIndustrySlugs } from '@/lib/mdx';
+import { mdxComponents } from '@/components/mdx';
+import { notFound } from 'next/navigation';
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  const slugs = getAllIndustrySlugs();
+  return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const industryIndex = getIndustryIndex(slug);
+  
+  if (!industryIndex) {
+    return { title: 'Industry Not Found | AnswerOne' };
+  }
+
+  return {
+    title: industryIndex.title,
+    description: industryIndex.description,
+    openGraph: {
+      title: industryIndex.title,
+      description: industryIndex.description,
+      type: 'article',
+    },
+  };
+}
+
+export default async function IndustryLandingPage({ params }: Props) {
+  const { slug } = await params;
+  const industryIndex = getIndustryIndex(slug);
+
+  if (!industryIndex) {
+    notFound();
+  }
+
+  return (
+    <div className="min-h-screen font-sans">
+      <PageHeader />
+      <main id="main-content">
+        <section className="py-12 lg:py-16 bg-white">
+          <div className="container mx-auto px-4 max-w-4xl">
+            <div className="prose prose-lg max-w-none">
+              <MDXRemote
+                source={industryIndex.content}
+                components={mdxComponents}
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+      <PageFooter />
+    </div>
+  );
+}

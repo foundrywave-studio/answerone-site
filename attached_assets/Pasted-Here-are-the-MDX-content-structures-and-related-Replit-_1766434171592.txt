@@ -1,0 +1,175 @@
+Here are the MDX content structures and related Replit files for your final three industry silos: **Small Business**, **Professional Services**, and **Property Management**.
+
+### **Updated Replit File Structure**
+
+Ensure these files are added to your `/content/industries` directory (or wherever your industry sub-pages are stored).
+
+```text
+/content
+  /industries
+    ├── small-business.mdx
+    ├── professional-services.mdx
+    └── property-management.mdx
+
+```
+
+---
+
+### **1. Small Business Landing Page (`/industries/small-business.mdx`)**
+
+**Focus:** Brand extension, scaling presence, and cost-efficient virtual reception.
+
+```mdx
+import { Callout, ComparisonTable, IconGrid, LinkCard } from '../components/SiteComponents';
+
+# Small Business Answering: Scale Your Presence, Not Your Overhead
+
+For a growing business, your "front desk" is the heartbeat of your brand. You need to sound like a Fortune 500 company without the Fortune 500 overhead. [cite_start]We provide a professional, 100% human extension of your team that captures every lead and delights every caller. [cite: 13, 20]
+
+<Callout type="success">
+[cite_start]**The Virtual Receptionist Advantage:** 83% of customers expect an immediate response when they call. [cite: 13] [cite_start]We ensure you never lose a prospective client to a busy signal or a cold voicemail. [cite: 20]
+</Callout>
+
+## Look and Sound Like the Pro You Are
+Our agents are trained to act as a seamless extension of your local office. [cite_start]We don't just "take messages"; we build relationships. [cite: 9, 20]
+
+<IconGrid
+  items={[
+    { icon: '🏢', title: 'Virtual Front Desk', description: 'A polished, professional presence that reflects your unique brand standards.' },
+    { icon: '🚀', title: 'Infinite Scalability', description: 'Handle 1 call or 100 simultaneously without ever giving a busy signal.' },
+    { icon: '💰', title: 'Cost-Efficiency', description: '24/7 coverage for significantly less than the cost of a part-time receptionist.' }
+  ]}
+/>
+
+---
+
+## Why Human Reception Beats AI for Small Biz
+<ComparisonTable 
+  feature="Customer Experience"
+  ai="AI Bots / Voicemail"
+  human="AnswerOne Live Agents"
+  data={[
+    { f: "Brand Impact", ai: "Cold and automated.", human: "Warm, empathetic, and professional." },
+    { f: "Lead Qualification", ai: "Rigid form-filling.", human: "Nuanced, consultative intake." },
+    { f: "Retention", ai: "67% hang-up rate.", human: "100% connection rate." }
+  ]}
+/>
+
+---
+
+## Small Business Growth Resources
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <LinkCard title="ROI of a Human Voice" description="See how live agents drive 20% higher conversion." href="/human-vs-ai/business-growth" icon="📈" />
+  <LinkCard title="The Cost of Missed Leads" description="Calculate what one hang-up really costs your bottom line." href="/human-vs-ai/the-cost-of-missed-calls" icon="💸" />
+</div>
+
+```
+
+---
+
+### **2. Professional Services Landing Page (`/industries/professional-services.mdx`)**
+
+**Focus:** Discretion, intake quality for CPA/Financial firms, and appointment management.
+
+```mdx
+# Professional Services Support: Excellence on Every Call
+
+[cite_start]Whether you are a CPA firm, financial advisor, or consultant, your clients expect a level of discretion and competence that machines cannot provide. [cite: 10, 20] [cite_start]We act as your professional intake team, ensuring every high-stakes inquiry is handled with the care it deserves. [cite: 17, 20]
+
+<Callout type="info">
+[cite_start]**Expert Intake Specialists:** Our agents are trained in the terminology and etiquette required by professional service providers to maintain your firm's elite reputation. [cite: 17, 20]
+</Callout>
+
+## Sophisticated Solutions for Elite Firms
+* [cite_start]**Client Conflict Checks:** We verify parties before transferring calls to ensure ethical compliance. [cite: 10]
+* [cite_start]**Consultative Appointment Booking:** We secure appointments directly into your calendar while the lead is on the line. [cite: 20]
+* [cite_start]**Sensitive Information Handling:** Professional intake of sensitive data with 100% accuracy and total discretion. [cite: 20]
+
+<div className="my-10">
+  <LinkCard 
+    title="Human Advantage Report" 
+    description="Discover why high-ticket firms are choosing human intelligence over AI." 
+    href="/human-vs-ai" 
+    icon="👥" 
+  />
+</div>
+
+```
+
+---
+
+### **3. Property Management Landing Page (`/industries/property-management.mdx`)**
+
+**Focus:** Maintenance triage, tenant satisfaction, and vendor dispatch.
+
+```mdx
+# Property Management Support: Happy Tenants, Managed Portfolios
+
+[cite_start]Manage your properties without the constant interruption of maintenance calls. [cite: 14, 20] [cite_start]We triage tenant requests 24/7, escalating true emergencies to your vendors and logging routine items for your morning review. [cite: 14, 20]
+
+<Callout type="warning">
+[cite_start]**Reduce Triage Fatigue:** Our agents filter out up to 60% of non-emergency "noise," ensuring you only get the calls that actually require your immediate attention. [cite: 14, 20]
+</Callout>
+
+## Scalable Support for Any Portfolio
+<IconGrid
+  items={[
+    { icon: '🏠', title: 'Maintenance Triage', description: 'We follow your specific rules to distinguish between "clogged sink" and "burst pipe."' },
+    { icon: '🔧', title: 'Vendor Dispatch', description: 'Immediate connection to your on-call maintenance teams for after-hours crises.' },
+    { icon: '🤝', title: 'Tenant Retention', description: 'Prompt, professional responses to tenant inquiries that build long-term loyalty.' }
+  ]}
+/>
+
+
+---
+
+## The Economics of Managed Answering
+<ComparisonTable 
+  feature="Portfolio Ops"
+  ai="Automation / Voicemail"
+  human="AnswerOne Live Agents"
+  data={[
+    { f: "Tenant Satisfaction", ai: "High frustration with bots.", human: "High trust with human empathy." },
+    { f: "Emergency Response", ai: "Relies on caller to 'Press 1'.", human: "Proactive management of vendor dispatch." },
+    { f: "Staff Overhead", ai: "No reduction in triage admin.", human: "Eliminates 60% of maintenance noise." }
+  ]}
+/>
+
+<div className="my-10">
+  <LinkCard 
+    title="The Math of Missed Calls" 
+    description="Calculate the revenue leak from tenant churn caused by poor phone service." 
+    href="/human-vs-ai/the-cost-of-missed-calls" 
+    icon="💸" 
+  />
+</div>
+
+```
+
+---
+
+### **Replit Implementation: Updated Redirects**
+
+Add these to your `next.config.js` to finish the industry mapping:
+
+```javascript
+{
+  source: '/property-management-answering-service',
+  destination: '/industries/property-management',
+  permanent: true,
+},
+{
+  source: '/small-business-answering-service',
+  destination: '/industries/small-business',
+  permanent: true,
+}
+
+```
+
+### **Master Industry Card Data**
+
+Finally, ensure the "Teaser" features on your `/industries` hub match these tags:
+
+* **Small Business:** `Virtual Front Desk, Lead Capture, 24/7 Support`
+* **Professional Services:** `CPA/Advisor Intake, Conflict Checks, Scheduling`
+* **Property Management:** `Maintenance Triage, Vendor Dispatch, Tenant Support`
