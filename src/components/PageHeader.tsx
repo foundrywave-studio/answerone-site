@@ -34,7 +34,6 @@ export default function PageHeader() {
           <Link href="/capabilities" className="hover:opacity-80 transition">Capabilities</Link>
           <Link href="/services" className="hover:opacity-80 transition">Plans</Link>
           <Link href="/industry" className="hover:opacity-80 transition">Industries</Link>
-          <Link href="/locations" className="hover:opacity-80 transition">Areas We Serve</Link>
           
           {/* About dropdown */}
           <div 
@@ -50,6 +49,9 @@ export default function PageHeader() {
               <div className="absolute top-full left-0 mt-2 w-48 bg-brand-red border border-white rounded shadow-lg py-2 z-[100]">
                 <Link href="/the-answerone-way" className="block px-4 py-2 hover:opacity-80 transition">
                   Why AnswerOne
+                </Link>
+                <Link href="/locations" className="block px-4 py-2 hover:opacity-80 transition">
+                  Areas We Serve
                 </Link>
                 <Link href="/about" className="block px-4 py-2 hover:opacity-80 transition">
                   About AnswerOne

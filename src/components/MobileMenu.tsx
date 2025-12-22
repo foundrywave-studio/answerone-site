@@ -96,13 +96,6 @@ export default function MobileMenu() {
             >
               Industries
             </Link>
-            <Link
-              href="/locations"
-              className="py-3 px-4 hover:bg-white/10 rounded transition"
-              onClick={closeMenu}
-            >
-              Areas We Serve
-            </Link>
             
             {/* About dropdown */}
             <div>
@@ -121,6 +114,13 @@ export default function MobileMenu() {
                     onClick={closeMenu}
                   >
                     Why AnswerOne
+                  </Link>
+                  <Link
+                    href="/locations"
+                    className="block py-2 px-4 hover:bg-white/10 rounded transition"
+                    onClick={closeMenu}
+                  >
+                    Areas We Serve
                   </Link>
                   <Link
                     href="/about"
