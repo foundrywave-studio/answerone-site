@@ -5,7 +5,7 @@ The AnswerOne website provides professional telephone answering services based i
 
 ## Recent Changes (December 22, 2025)
 
-*Website refinements complete: Fixed MDX syntax errors preventing Cloudflare Pages deployment, removed broken industry resource links, and added Brooklyn headquarters Google Map embed to /locations hub to ground site in NYC geography. All 33 pages now building successfully with zero pre-render errors. Site is production-ready and fully optimized for deployment.*
+*Website refinements complete: Fixed MDX syntax errors preventing Cloudflare Pages deployment, removed broken industry resource links, added Brooklyn headquarters Google Map embed to /locations hub to ground site in NYC geography, implemented high-trust award badge on all industry pages, and added calculator to footer for engagement. All 33 pages now building successfully with zero pre-render errors. Site is production-ready and fully optimized for deployment.*
 
 ### Completed Today:
 1. **Fixed Cloudflare Pages Build Errors** - Resolved MDX apostrophe syntax errors in healthcare page by using double quotes for descriptions; deleted `/industry/[slug]/resources` route causing pre-render failures.
@@ -14,7 +14,8 @@ The AnswerOne website provides professional telephone answering services based i
 4. **Complete Image Optimization** - Converted all images to WebP format (26 WebP files), removed 6 PNG files (atsi-award, camx-award, human-vs-ai-hero, and plan icons), improving mobile performance and page load times.
 5. **Cross-Silo Linking for E-E-A-T** - Added "Why Trust Us?" sections on all 6 industry pages that link to `/the-answerone-way/quality-assurance`, strengthening the trust signal and encouraging discovery of operational excellence content.
 6. **Calculator in Footer for Dwell Time** - Added prominent "Missed Call Calculator" CTA to footer with revenue impact summary, driving traffic to interactive tool and increasing time-on-site engagement.
-7. **Production Ready** - All 33 pages now compile without errors, zero pre-render failures, 100% WebP image optimization, complete cross-silo linking architecture, and footer engagement optimization. Ready for Cloudflare Pages deployment.
+7. **High-Trust Award Badge** - Created TrustBadge component showcasing 17-year ATSI Award and 15-year CAM-X Award streaks, positioned directly under hero sections on all 6 industry pages for maximum visibility and credibility signaling.
+8. **Production Ready** - All 33 pages now compile without errors, zero pre-render failures, 100% WebP image optimization, complete cross-silo linking architecture, award credibility badges on all industry pages, and footer engagement optimization. Ready for Cloudflare Pages deployment.
 
 ## User Preferences
 - **Communication Style**: Simple, everyday language. Avoid technical jargon.
