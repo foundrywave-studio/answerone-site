@@ -81,6 +81,11 @@ The site uses Next.js static export feature and outputs to the `/out` directory 
 
 ## Recent Changes
 
+### December 22, 2025 (Update 4)
+*Created Legal Services landing page with case screening and conflict check messaging, linked to client intake and Human vs AI articles.*
+
+- Created legal services industry index page (`content/industries/legal/index.mdx`)
+
 ### December 22, 2025 (Update 3)
 *Created Home Services landing page highlighting the "2-Minute Rule" for contractor call answering with links to HVAC, plumbing, and revenue calculator resources.*
 
