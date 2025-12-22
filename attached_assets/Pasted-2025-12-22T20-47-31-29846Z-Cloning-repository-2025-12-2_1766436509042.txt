@@ -1,0 +1,77 @@
+2025-12-22T20:47:31.29846Z	Cloning repository...
+2025-12-22T20:47:32.154309Z	From https://github.com/chuckboyce/answerone-site
+2025-12-22T20:47:32.155075Z	 * branch            0a259f8bbbddb80fbe0310b047407e5d51759941 -> FETCH_HEAD
+2025-12-22T20:47:32.15519Z	
+2025-12-22T20:47:32.20109Z	HEAD is now at 0a259f8 Remove broken industry resource links and pages
+2025-12-22T20:47:32.201658Z	
+2025-12-22T20:47:32.275176Z	
+2025-12-22T20:47:32.27575Z	Using v2 root directory strategy
+2025-12-22T20:47:32.294926Z	Success: Finished cloning repository files
+2025-12-22T20:47:34.246375Z	Checking for configuration in a Wrangler configuration file (BETA)
+2025-12-22T20:47:34.246986Z	
+2025-12-22T20:47:34.248558Z	Found wrangler.toml file. Reading build configuration...
+2025-12-22T20:47:34.255022Z	pages_build_output_dir: out
+2025-12-22T20:47:34.255346Z	Build environment variables: (none found)
+2025-12-22T20:47:35.361449Z	Successfully read wrangler.toml file.
+2025-12-22T20:47:35.427708Z	Detected the following tools from environment: npm@10.9.2, nodejs@22.16.0
+2025-12-22T20:47:35.428416Z	Installing project dependencies: npm clean-install --progress=false
+2025-12-22T20:47:48.284775Z	
+2025-12-22T20:47:48.285027Z	added 496 packages, and audited 497 packages in 13s
+2025-12-22T20:47:48.285161Z	
+2025-12-22T20:47:48.285291Z	243 packages are looking for funding
+2025-12-22T20:47:48.285402Z	  run `npm fund` for details
+2025-12-22T20:47:48.334676Z	
+2025-12-22T20:47:48.33498Z	1 critical severity vulnerability
+2025-12-22T20:47:48.335135Z	
+2025-12-22T20:47:48.335265Z	To address all issues, run:
+2025-12-22T20:47:48.335453Z	  npm audit fix
+2025-12-22T20:47:48.335584Z	
+2025-12-22T20:47:48.335706Z	Run `npm audit` for details.
+2025-12-22T20:47:48.362396Z	Executing user command: bun install && bun run build
+2025-12-22T20:47:48.582587Z	bun install v1.2.15 (df017990)
+2025-12-22T20:47:48.60246Z	Resolving dependencies
+2025-12-22T20:47:48.98929Z	Resolved, downloaded and extracted [534]
+2025-12-22T20:47:51.023287Z	
+2025-12-22T20:47:51.023533Z	+ @eslint/eslintrc@3.3.1
+2025-12-22T20:47:51.023686Z	+ @types/node@20.17.50
+2025-12-22T20:47:51.023845Z	+ @types/react@18.3.22
+2025-12-22T20:47:51.023971Z	+ eslint@9.27.0
+2025-12-22T20:47:51.024049Z	+ postcss@8.5.3
+2025-12-22T20:47:51.024211Z	+ tailwindcss@3.4.17
+2025-12-22T20:47:51.024452Z	+ typescript@5.8.3
+2025-12-22T20:47:51.024581Z	+ @next/mdx@16.1.1
+2025-12-22T20:47:51.024801Z	+ next@15.3.2
+2025-12-22T20:47:51.024913Z	+ tailwind-merge@3.3.0
+2025-12-22T20:47:51.025033Z	
+2025-12-22T20:47:51.025128Z	127 packages installed [2.44s]
+2025-12-22T20:47:51.025224Z	Saved lockfile
+2025-12-22T20:47:51.227679Z	$ next build
+2025-12-22T20:47:52.176635Z	⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+2025-12-22T20:47:52.18105Z	Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2025-12-22T20:47:52.181527Z	This information is used to shape Next.js' roadmap and prioritize features.
+2025-12-22T20:47:52.181675Z	You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2025-12-22T20:47:52.181808Z	https://nextjs.org/telemetry
+2025-12-22T20:47:52.182253Z	
+2025-12-22T20:47:52.241241Z	   ▲ Next.js 15.3.2
+2025-12-22T20:47:52.241519Z	
+2025-12-22T20:47:52.300796Z	   Creating an optimized production build ...
+2025-12-22T20:48:03.902034Z	 ✓ Compiled successfully in 8.0s
+2025-12-22T20:48:03.906773Z	   Linting and checking validity of types ...
+2025-12-22T20:48:08.471484Z	   Collecting page data ...
+2025-12-22T20:48:10.75403Z	   Generating static pages (0/33) ...
+2025-12-22T20:48:11.58453Z	   Generating static pages (8/33) 
+2025-12-22T20:48:11.585131Z	Error occurred prerendering page "/industry/healthcare". Read more: https://nextjs.org/docs/messages/prerender-error
+2025-12-22T20:48:11.585313Z	Error: [next-mdx-remote-client] error compiling MDX:
+2025-12-22T20:48:11.585447Z	Could not parse expression with acorn
+2025-12-22T20:48:11.585514Z	
+2025-12-22T20:48:11.585569Z	More information: https://mdxjs.com/docs/troubleshooting-mdx
+2025-12-22T20:48:11.585625Z	    at uP (/opt/buildhome/repo/.next/server/chunks/937.js:25:344302)
+2025-12-22T20:48:11.585679Z	    at uB (/opt/buildhome/repo/.next/server/chunks/937.js:28:805)
+2025-12-22T20:48:11.585734Z	    at async uG (/opt/buildhome/repo/.next/server/chunks/937.js:28:2236)
+2025-12-22T20:48:11.585789Z	    at async uY (/opt/buildhome/repo/.next/server/chunks/937.js:28:2720)
+2025-12-22T20:48:11.585841Z	Export encountered an error on /industry/[slug]/page: /industry/healthcare, exiting the build.
+2025-12-22T20:48:11.594642Z	 ⨯ Next.js build worker exited with code: 1 and signal: null
+2025-12-22T20:48:11.626332Z	error: script "build" exited with code 1
+2025-12-22T20:48:11.628828Z	Failed: Error while executing user command. Exited with error code: 1
+2025-12-22T20:48:11.645337Z	Failed: build command exited with code: 1
+2025-12-22T20:48:13.238343Z	Failed: error occurred while running build command
