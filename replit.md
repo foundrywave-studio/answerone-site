@@ -81,6 +81,16 @@ The site uses Next.js static export feature and outputs to the `/out` directory 
 
 ## Recent Changes
 
+### December 22, 2025 (Update 7)
+*Created Professional Services landing page emphasizing brand image and client-first approach. All six industry landing pages now complete.*
+
+- Created professional services industry index page (`content/industries/professional-services/index.mdx`)
+
+### December 22, 2025 (Update 6)
+*Created Small Business landing page highlighting unlimited scalability and ROI benefits with links to service selection and efficiency guides.*
+
+- Created small business industry index page (`content/industries/small-business/index.mdx`)
+
 ### December 22, 2025 (Update 5)
 *Created Property Management landing page with triage efficiency messaging and links to after-hours best practices and revenue calculator.*
 
