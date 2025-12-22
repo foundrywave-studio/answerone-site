@@ -3,8 +3,10 @@ import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import PageFooter from '@/components/PageFooter';
 import ContactButton from '@/components/ContactButton';
-import { getHumanVsAiArticles } from '@/lib/mdx';
-import { FileText, ArrowRight } from 'lucide-react';
+import { getHumanVsAiArticle } from '@/lib/mdx';
+import { mdxComponents } from '@/components/mdx';
+import { MDXRemote } from 'next-mdx-remote-client/rsc';
+import { Calendar, User, Clock } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Human vs AI Answering Services | AnswerOne',
@@ -16,100 +18,107 @@ export const metadata: Metadata = {
 };
 
 export default function HumanVsAiPage() {
-  const articles = getHumanVsAiArticles();
-  const pillarArticle = articles.find(a => a.slug === 'index');
-  const childArticles = articles.filter(a => a.slug !== 'index');
+  const article = getHumanVsAiArticle('index');
+
+  if (!article) {
+    return (
+      <div className="min-h-screen font-sans">
+        <PageHeader />
+        <main id="main-content" className="py-24 text-center">
+          <h1 className="text-4xl font-bold">Content Coming Soon</h1>
+        </main>
+        <PageFooter />
+      </div>
+    );
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://answerone.net',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Human vs AI',
+        item: 'https://answerone.net/human-vs-ai',
+      },
+    ],
+  };
+
+  const ctaKeyword = article.ctaKeyword || 'answering service';
 
   return (
     <div className="min-h-screen font-sans">
       <PageHeader />
       <main id="main-content">
-        <section className="bg-brand-red text-white py-16 lg:py-24">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="text-4xl lg:text-6xl font-bold mb-6 animate-fade-in-up">
-              Human vs AI Answering
-            </h1>
-            <p className="text-xl max-w-3xl mx-auto leading-relaxed">
-              Why live operators still deliver better results for your business
-            </p>
-          </div>
-        </section>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
 
-        <section className="py-16 lg:py-24 bg-white">
+        <section className="bg-brand-red text-white py-12 lg:py-16">
           <div className="container mx-auto px-4">
-            {pillarArticle && (
-              <div className="mb-16">
-                <Link
-                  href="/human-vs-ai/index"
-                  className="block bg-gray-50 rounded-lg p-8 hover:shadow-lg transition-shadow duration-300 border-l-4 border-brand-red"
-                >
-                  <div className="flex items-center gap-2 text-sm text-brand-red mb-3">
-                    <FileText size={16} />
-                    <span>Featured Guide</span>
-                    {pillarArticle.readTime && (
-                      <>
-                        <span className="text-gray-400">•</span>
-                        <span className="text-gray-600">{pillarArticle.readTime}</span>
-                      </>
-                    )}
-                  </div>
-                  <h2 className="text-2xl lg:text-3xl font-bold mb-4 group-hover:text-brand-red transition-colors">
-                    {pillarArticle.title}
-                  </h2>
-                  <p className="text-gray-600 text-lg mb-4">{pillarArticle.description}</p>
-                  <span className="inline-flex items-center gap-2 text-brand-red font-semibold">
-                    Read the full guide
-                    <ArrowRight size={18} />
-                  </span>
-                </Link>
-              </div>
-            )}
-
-            {childArticles.length > 0 && (
-              <>
-                <h2 className="text-2xl font-bold mb-8">Explore the Topic</h2>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {childArticles.map((article) => (
-                    <Link
-                      key={article.slug}
-                      href={`/human-vs-ai/${article.slug}`}
-                      className="group bg-gray-50 rounded-lg overflow-hidden hover:shadow-lg transition-shadow duration-300"
-                    >
-                      <div className="p-6">
-                        <div className="flex items-center gap-2 text-sm text-brand-red mb-3">
-                          <FileText size={16} />
-                          <span>Article</span>
-                          {article.readTime && (
-                            <>
-                              <span className="text-gray-400">•</span>
-                              <span className="text-gray-600">{article.readTime}</span>
-                            </>
-                          )}
-                        </div>
-                        <h3 className="text-xl font-bold mb-2 group-hover:text-brand-red transition-colors">
-                          {article.title}
-                        </h3>
-                        <p className="text-gray-600 line-clamp-2">{article.description}</p>
-                      </div>
-                    </Link>
-                  ))}
+            <nav className="flex items-center gap-2 text-sm mb-6 text-white/80">
+              <Link href="/" className="hover:text-white">Home</Link>
+              <span>/</span>
+              <span className="text-white">Human vs AI</span>
+            </nav>
+            
+            <h1 className="text-3xl lg:text-5xl font-bold mb-6 animate-fade-in-up">
+              {article.title}
+            </h1>
+            
+            <div className="flex flex-wrap items-center gap-6 text-white/90">
+              {article.author && (
+                <div className="flex items-center gap-2">
+                  <User size={18} />
+                  <span>{article.author}</span>
                 </div>
-              </>
-            )}
+              )}
+              <div className="flex items-center gap-2">
+                <Calendar size={18} />
+                <span>
+                  {new Date(article.date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                  })}
+                </span>
+              </div>
+              {article.readTime && (
+                <div className="flex items-center gap-2">
+                  <Clock size={18} />
+                  <span>{article.readTime}</span>
+                </div>
+              )}
+            </div>
           </div>
         </section>
 
-        <section className="py-16 lg:py-24 bg-gray-100">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-6">
-              Experience the Difference
-            </h2>
-            <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              See why businesses trust live operators over AI for their customer calls.
-            </p>
-            <ContactButton />
+        <article className="py-12 lg:py-16 bg-white">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto prose prose-lg">
+              <MDXRemote source={article.content} components={mdxComponents} />
+              
+              <div className="mt-12 p-8 bg-gray-50 rounded-lg border-l-4 border-brand-red">
+                <h3 className="text-2xl font-bold mb-4 text-gray-900">
+                  Ready to Try a {ctaKeyword}?
+                </h3>
+                <p className="text-gray-700 mb-6">
+                  Experience the difference a live answering service can make for your business. 
+                  Contact us today for a free consultation.
+                </p>
+                <ContactButton />
+              </div>
+            </div>
           </div>
-        </section>
+        </article>
       </main>
       <PageFooter />
     </div>
