@@ -172,3 +172,72 @@ export function getArticlesBySlugs(slugs: string[]): ArticleMeta[] {
     .map(slug => allArticles.find(article => article.slug === slug))
     .filter((article): article is ArticleMeta => article !== undefined);
 }
+
+export function getHumanVsAiArticles(): ArticleMeta[] {
+  const sectionPath = path.join(contentDirectory, 'human-vs-ai');
+  const files = getFilesRecursively(sectionPath);
+  
+  const articles = files.map((filePath) => {
+    const fileContents = fs.readFileSync(filePath, 'utf8');
+    const { data } = matter(fileContents);
+    const slug = path.basename(filePath).replace(/\.mdx?$/, '');
+    
+    return {
+      slug,
+      title: data.title || 'Untitled',
+      description: data.description || '',
+      date: data.date || new Date().toISOString(),
+      type: data.type || 'article',
+      industry: 'Human vs AI',
+      industrySlug: 'human-vs-ai',
+      thumbnail: data.thumbnail,
+      videoUrl: data.videoUrl,
+      downloadUrl: data.downloadUrl,
+      featured: data.featured || false,
+      author: data.author,
+      readTime: data.readTime,
+      ctaKeyword: data.ctaKeyword,
+      relatedArticles: data.relatedArticles || [],
+    } as ArticleMeta;
+  });
+  
+  return articles.sort((a, b) => {
+    if (a.slug === 'index') return -1;
+    if (b.slug === 'index') return 1;
+    return new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
+}
+
+export function getHumanVsAiArticle(articleSlug: string): Article | null {
+  const sectionPath = path.join(contentDirectory, 'human-vs-ai');
+  const files = getFilesRecursively(sectionPath);
+  
+  const filePath = files.find((f) => {
+    const fileName = path.basename(f).replace(/\.mdx?$/, '');
+    return fileName === articleSlug;
+  });
+  
+  if (!filePath) return null;
+  
+  const fileContents = fs.readFileSync(filePath, 'utf8');
+  const { data, content } = matter(fileContents);
+  
+  return {
+    slug: articleSlug,
+    title: data.title || 'Untitled',
+    description: data.description || '',
+    date: data.date || new Date().toISOString(),
+    type: data.type || 'article',
+    industry: 'Human vs AI',
+    industrySlug: 'human-vs-ai',
+    thumbnail: data.thumbnail,
+    videoUrl: data.videoUrl,
+    downloadUrl: data.downloadUrl,
+    featured: data.featured || false,
+    author: data.author,
+    readTime: data.readTime,
+    ctaKeyword: data.ctaKeyword,
+    relatedArticles: data.relatedArticles || [],
+    content,
+  };
+}
