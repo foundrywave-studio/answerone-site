@@ -67,7 +67,12 @@ export default function Home() {
                 receptionists available 24/7 from our New York call center. Serving businesses for over
                 40 years, we're here to help your business thrive—call us today!
               </p>
-              <ContactButton variant="hero" />
+              <Link 
+                href="/human-vs-ai" 
+                className="inline-block bg-brand-black text-white px-8 py-4 font-bold hover:bg-opacity-90 transition uppercase"
+              >
+                WHY HUMAN BEATS AI
+              </Link>
             </div>
             <div className="flex justify-center lg:justify-end">
               <Image
