@@ -15,3 +15,6 @@
 /property-management /industry/property-management 301
 /business /industry/small-business 301
 /small-business /industry/small-business 301
+
+# Page rename: features → capabilities
+/features /capabilities 301
