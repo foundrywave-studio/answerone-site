@@ -51,6 +51,29 @@ export default function HumanVsAiPage() {
     ],
   };
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Why is a live answering service better than AI for medical practices?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Unlike AI, live agents can detect emotional nuance and triage urgent medical calls with human judgment, ensuring patient safety and HIPAA-compliant care that algorithms cannot replicate.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does using voicemail or AI cause businesses to lose leads?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Studies show that 67% of callers hang up when they reach a machine. A live human voice captures leads that automated systems often lose to competitors.',
+        },
+      },
+    ],
+  };
+
   const ctaKeyword = article.ctaKeyword || 'answering service';
 
   return (
@@ -60,6 +83,10 @@ export default function HumanVsAiPage() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
 
         <section className="bg-brand-red text-white py-12 lg:py-16">
