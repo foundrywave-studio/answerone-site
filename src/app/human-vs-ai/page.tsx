@@ -10,10 +10,10 @@ import { Calendar, User, Clock } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Human vs AI Answering Services | AnswerOne',
-  description: 'Compare AI-powered phone systems with live human operators. Discover why businesses choose real people for their answering service needs.',
+  description: "Human Voice vs. AI: Discover why 67% of callers hang up on machines and how AnswerOne's live agents capture the leads that automated systems lose.",
   openGraph: {
     title: 'Human vs AI Answering Services | AnswerOne',
-    description: 'Compare AI-powered phone systems with live human operators.',
+    description: "Human Voice vs. AI: Discover why 67% of callers hang up on machines and how AnswerOne's live agents capture the leads that automated systems lose.",
   },
 };
 
