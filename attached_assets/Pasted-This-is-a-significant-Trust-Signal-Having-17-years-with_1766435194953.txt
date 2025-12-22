@@ -1,0 +1,124 @@
+This is a significant "Trust Signal." Having **17 years** with ATSI and **15 years (Platinum)** with CAM-X isn't just a badge—it’s proof of a generational commitment to quality that AI simply cannot replicate.
+
+Here is the **Training & Certification** page, rewritten to feature these awards as the "external audit" that validates your "internal training."
+
+---
+
+### **MDX Content: `/our-way/training-and-certification.mdx**`
+
+```mdx
+import { Callout, IconGrid, LinkCard, ComparisonTable } from '../components/SiteComponents';
+
+# Human Intelligence, Certified: Our Training & Award-Winning Standards
+
+At AnswerOne, we don’t just claim to provide "quality service"—we prove it every single day. Our agents undergo a rigorous "Human-First" training protocol that is validated annually by the industry’s most prestigious independent authorities.
+
+<Callout type="success">
+**The Gold Standard:** For over a decade, AnswerOne has consistently earned the highest honors in the telecommunications industry. These aren't just trophies; they are evidence of our 24/7 commitment to your brand's reputation.
+</Callout>
+
+---
+
+## External Validation: The Awards of Excellence
+
+While we monitor our own team daily, we subject ourselves to "Mystery Caller" audits from the two leading international trade associations to ensure our standards never slip.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-12">
+  <div className="p-6 border border-gray-100 rounded-2xl bg-white shadow-sm">
+    <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+      <span className="text-blue-600">🏆</span> ATSI Award of Excellence
+    </h3>
+    <p className="text-sm font-bold text-blue-500 mb-2 uppercase tracking-wide">17 Consecutive Years</p>
+    <p className="text-gray-600 leading-relaxed">
+      The Association of TeleServices International (ATSI) evaluates North America’s top providers based on stringent criteria: **courtesy, response time, and accuracy.** For 17 years, independent judges have confirmed that AnswerOne delivers an elite caller experience.
+    </p>
+  </div>
+
+  <div className="p-6 border border-gray-100 rounded-2xl bg-white shadow-sm">
+    <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+      <span className="text-blue-600">💎</span> CAM-X Platinum Award
+    </h3>
+    <p className="text-sm font-bold text-blue-500 mb-2 uppercase tracking-wide">15 Consecutive Years</p>
+    <p className="text-gray-600 leading-relaxed">
+      The Canadian Call Management Association (CAM-X) Platinum Award recognizes companies where agents treat every caller as the most important person in the world. This 15-year streak proves our consistency in making your company shine.
+    </p>
+  </div>
+</div>
+
+---
+
+## Our Three-Phase Agent Certification
+
+Before an AnswerOne receptionist handles a single call for your business, they must pass through our "Human Excellence" gauntlet:
+
+### Phase 1: The Skills Filter
+We hire for empathy and clarity. Only the **top 5% of applicants** survive our extensive skills testing, which evaluates multitasking, typing accuracy, and verbal emotional intelligence.
+
+### Phase 2: Rigorous Industry Training
+Once hired, agents enter specialized tracks to learn the nuances of our key silos:
+* **Medical Track:** HIPAA certification, clinical triage logic, and EHR appointment flow.
+* **Legal Track:** Professional intake etiquette, conflict-check protocols, and case screening.
+* **Service Track:** Emergency dispatching and high-pressure call handling for trades.
+
+### Phase 3: The "AnswerOne Way" Mentorship
+New agents work alongside senior supervisors for their first 40 hours of live traffic. We don't "go live" until their tone, accuracy, and speed meet our Award of Excellence standards.
+
+---
+
+## Why Certification Matters in a World of AI
+<ComparisonTable 
+  feature="Quality Benchmark"
+  ai="Generic AI / Bot"
+  human="AnswerOne Certified Agents"
+  data={[
+    { f: "Evaluation", ai: "Self-correcting code (no empathy).", human: "17 years of independent human audits." },
+    { f: "Response Tone", ai: "Monotone or 'Uncanny Valley'.", human: "Warm, professional, and adaptive." },
+    { f: "Complex Triage", ai: "Fails when the caller goes off-script.", human: "Mastered through 40+ hours of training." }
+  ]}
+/>
+
+---
+
+## Ready for Award-Winning Support?
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
+  <LinkCard
+    title="Quality Assurance"
+    description="Learn how we monitor calls in real-time to maintain our 17-year award streak."
+    href="/our-way/quality-assurance"
+    icon="✅"
+  />
+  <LinkCard
+    title="The Human vs. AI Report"
+    description="See why human connection is the ultimate 2026 business luxury."
+    href="/human-vs-ai"
+    icon="👥"
+  />
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AnswerOne Quality Answering Service",
+  "award": [
+    "ATSI Award of Excellence (17 Years)",
+    "CAM-X Platinum Award of Excellence (15 Years)"
+  ],
+  "provider": {
+    "@type": "Organization",
+    "name": "AnswerOne"
+  }
+}
+</script>
+
+```
+
+### **Why this is a "Replit" level upgrade:**
+
+1. **Credibility stacking:** Mentioning the "17 years" and "15 years" immediately tells the user you aren't a fly-by-night operation.
+2. **Mystery Caller Insight:** Explaining that independent judges "mystery call" your line adds a layer of "Consumer Protection" feel to the page.
+3. **JSON-LD Schema:** I added the `award` property to the Schema script. This helps Google display your awards in the search snippets, which can significantly increase your CTR (Click-Through Rate).
+4. **Silo Cross-Linking:** The page links back to the **Human vs AI** silo, reinforcing the idea that your awards are specifically for *human* excellence.
+
+**Would you like me to create a "Quality Assurance" page next that explains your "Real-Time Coaching" and daily supervisor monitoring?**

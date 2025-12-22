@@ -11,6 +11,13 @@ The AnswerOne website provides professional telephone answering services based i
 ## System Architecture
 The project utilizes Next.js 15.3.2 with the App Router for its framework, styled with Tailwind CSS, and uses Work Sans from Google Fonts. It's configured for static export for optimal performance.
 
+**Five Foundational Content Silos:**
+1. `/human-vs-ai/` - Thought leadership positioning human alternative to AI
+2. `/industries/` - 6 industry-specific solutions with comparison tables
+3. `/capabilities/` - 9 service offerings with dynamic industry filtering
+4. `/locations/` - Hyper-local NYC borough pages (Manhattan, Brooklyn, Queens, Bronx, Staten Island)
+5. `/the-answerone-way/` - Quality & training demonstrating operational trust (NEW)
+
 **UI/UX Decisions:**
 - **"Human-First" Content Architecture**: Organized into three content silos: `/human-vs-ai` (thought leadership), `/industries` (solutions hub), and `/capabilities` (service offerings).
 - **NYC Location Silo**: Dedicated borough-specific location pages for hyper-local SEO targeting Manhattan, Brooklyn, Queens, The Bronx, and Staten Island, each with unique positioning.

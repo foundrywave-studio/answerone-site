@@ -349,3 +349,60 @@ export function getLocationBorough(borough: string): Article | null {
     content,
   };
 }
+
+export function getTheAnswerOneWayHub(): Article | null {
+  const hubPath = path.join(contentDirectory, 'the-answerone-way', 'index.mdx');
+  
+  if (!fs.existsSync(hubPath)) return null;
+  
+  const fileContents = fs.readFileSync(hubPath, 'utf8');
+  const { data, content } = matter(fileContents);
+  
+  return {
+    slug: 'the-answerone-way-hub',
+    title: data.title || 'The AnswerOne Way',
+    description: data.description || '',
+    date: data.date || new Date().toISOString(),
+    type: data.type || 'article',
+    industry: 'The AnswerOne Way',
+    industrySlug: 'the-answerone-way',
+    thumbnail: data.thumbnail,
+    featured: data.featured || false,
+    author: data.author,
+    content,
+  };
+}
+
+export function getAllTheAnswerOneWayPages(): string[] {
+  const waysPath = path.join(contentDirectory, 'the-answerone-way');
+  if (!fs.existsSync(waysPath)) return [];
+  
+  const files = fs.readdirSync(waysPath).filter(f => 
+    f.endsWith('.mdx') && f !== 'index.mdx'
+  );
+  
+  return files.map(f => f.replace(/\.mdx$/, ''));
+}
+
+export function getTheAnswerOneWayPage(page: string): Article | null {
+  const filePath = path.join(contentDirectory, 'the-answerone-way', `${page}.mdx`);
+  
+  if (!fs.existsSync(filePath)) return null;
+  
+  const fileContents = fs.readFileSync(filePath, 'utf8');
+  const { data, content } = matter(fileContents);
+  
+  return {
+    slug: page,
+    title: data.title || 'Untitled',
+    description: data.description || '',
+    date: data.date || new Date().toISOString(),
+    type: data.type || 'article',
+    industry: 'The AnswerOne Way',
+    industrySlug: 'the-answerone-way',
+    thumbnail: data.thumbnail,
+    featured: data.featured || false,
+    author: data.author,
+    content,
+  };
+}

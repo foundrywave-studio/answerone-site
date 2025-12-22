@@ -102,6 +102,13 @@ export default function MobileMenu() {
               Areas We Serve
             </Link>
             <Link
+              href="/the-answerone-way"
+              className="py-3 px-4 hover:bg-white/10 rounded transition"
+              onClick={closeMenu}
+            >
+              Why AnswerOne
+            </Link>
+            <Link
               href="/about"
               className="py-3 px-4 hover:bg-white/10 rounded transition"
               onClick={closeMenu}

@@ -1,0 +1,115 @@
+This page is crucial because it addresses the "set it and forget it" fear. It proves that your service is a living, breathing operation with active management. By highlighting **weekly performance reviews**, you show that your 17-year award streak is the result of a deliberate, disciplined process.
+
+---
+
+### **MDX Content: `/our-way/quality-assurance.mdx**`
+
+```mdx
+import { Callout, IconGrid, LinkCard, ComparisonTable } from '../components/SiteComponents';
+
+# Precision & Accountability: Our Quality Assurance Ecosystem
+
+A professional answering service is only as good as its last call. While AI systems rely on static algorithms, the AnswerOne standard is maintained through active, high-touch human oversight. We don't just hope for quality; we engineer it through continuous monitoring and weekly performance coaching.
+
+<Callout type="info">
+**The Supervisor Advantage:** At AnswerOne, we maintain one of the highest supervisor-to-agent ratios in the industry. This ensures that every call handled on your behalf is backed by decades of management expertise.
+</Callout>
+
+---
+
+## The Feedback Loop: How We Maintain Excellence
+
+Our Quality Assurance (QA) protocol is a 360-degree loop designed to catch errors before they happen and refine agent performance in real-time.
+
+### 1. Continuous Live Monitoring
+Supervisors regularly perform "Silent Monitoring" on live calls. This allows us to assess an agent’s tone, empathy, and adherence to your specific instructions in a real-world environment. 
+
+### 2. Weekly Performance Scoring
+Every agent at AnswerOne has a dedicated Training Supervisor. Once a week, they meet to review:
+* **Accuracy:** Did the agent capture the correct information?
+* **Protocol Adherence:** Were industry-specific rules (like HIPAA or Legal conflict checks) followed?
+* **The "Human" Element:** Did the agent provide the warm, professional experience that earns our ATSI and CAM-X awards?
+
+### 3. Voice Recording for Your Protection
+Transparency is a core value. We record all calls on your line. This not only serves as a training tool but also protects your business from misunderstandings and provides a verifiable record of every client interaction.
+
+---
+
+## Active Oversight vs. Automated Silence
+
+<ComparisonTable 
+  feature="Management Style"
+  ai="Automation / AI Bots"
+  human="AnswerOne Managed Support"
+  data={[
+    { f: "Error Correction", ai: "Fixed only when code is updated.", human: "Near real-time coaching and adjustments." },
+    { f: "Brand Alignment", ai: "One-size-fits-all logic.", human: "Weekly reviews to match your specific office tone." },
+    { f: "Accountability", ai: "The 'Black Box'—no way to audit.", human: "Full transparency with recorded, monitored calls." }
+  ]}
+/>
+
+---
+
+## Our Commitment to Continuous Improvement
+
+We believe that even the best agents can get better. Our weekly reviews aren't just about catching mistakes; they are about **evolution**. As your business grows and your needs change, our training supervisors update your scripts and retrain our team to ensure our service scales with you.
+
+<IconGrid
+  items={[
+    { icon: '🎧', title: '100% Recording', description: 'Every call is recorded for quality, training, and your legal protection.' },
+    { icon: '📊', title: 'Weekly Scores', description: 'Agents are scored against industry-leading benchmarks every 7 days.' },
+    { icon: '👩‍🏫', title: 'Supervisor Access', description: 'A supervisor is always on duty to handle escalations and maintain standards.' }
+  ]}
+/>
+
+---
+
+## Complete the Quality Story
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-10">
+  <LinkCard
+    title="Training & Certification"
+    description="See the 17-year award-winning foundation our QA team builds upon."
+    href="/our-way/training-and-certification"
+    icon="🎓"
+  />
+  <LinkCard
+    title="The Cost of Missed Calls"
+    description="Now that you see our quality, calculate the value of every call we save."
+    href="/human-vs-ai/the-cost-of-missed-calls"
+    icon="💸"
+  />
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "AnswerOne Quality Assurance Process",
+  "description": "How AnswerOne maintains award-winning call quality through monitoring and weekly supervisor reviews.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Regular silent monitoring of live calls by senior supervisors."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Weekly performance scoring and coaching sessions for every agent."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Continuous script refinement based on client feedback and call data."
+    }
+  ]
+}
+</script>
+
+```
+
+### **Strategic Value of this Page:**
+
+* **Weekly Cadence:** Explicitly mentioning "weekly reviews" tells the prospect that you are an active manager of their brand.
+* **Protection:** Framing call recording as a "protection" for the client (from misunderstandings) turns a standard feature into a benefit.
+* **The "HowTo" Schema:** I used `HowTo` schema for the QA process. This can lead to your "steps" appearing directly in Google search results, making you look highly organized and professional compared to competitors.
+
+**With this, your "Our Way" silo is complete. Would you like me to create the final "Reliability & Redundancy" page to explain how your human team stays online during NYC emergencies?**
