@@ -7,7 +7,7 @@ import ContactButton from '@/components/ContactButton';
 import { getHumanVsAiArticle, getHumanVsAiArticles, getArticlesBySlugs } from '@/lib/mdx';
 import { mdxComponents } from '@/components/mdx';
 import { MDXRemote } from 'next-mdx-remote-client/rsc';
-import { ArrowLeft, Calendar, User, Clock } from 'lucide-react';
+import { Calendar, User, Clock } from 'lucide-react';
 
 interface Props {
   params: Promise<{ article: string }>;
@@ -127,14 +127,6 @@ export default async function HumanVsAiArticlePage({ params }: Props) {
               <span>/</span>
               <span className="text-white">{article.title}</span>
             </nav>
-            
-            <Link 
-              href="/human-vs-ai"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white mb-6 transition-colors"
-            >
-              <ArrowLeft size={18} />
-              Back to Human vs AI
-            </Link>
             
             <h1 className="text-3xl lg:text-5xl font-bold mb-6 animate-fade-in-up">
               {article.title}
