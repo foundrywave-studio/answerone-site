@@ -12,7 +12,8 @@ The AnswerOne website provides professional telephone answering services based i
 2. **Google Map Integration** - Added interactive Google Maps embed to /locations hub showcasing Brooklyn headquarters (7014 13th Avenue, Brooklyn, NY 11228) to ground site in NYC geography.
 3. **FAQ Sections with AEO** - Added structured FAQ sections with JSON-LD FAQPage schemas to Healthcare and Legal industry pages to target featured snippets and Answer Engine Optimization (Gemini/SGE).
 4. **Complete Image Optimization** - Converted all images to WebP format (26 WebP files), removed 6 PNG files (atsi-award, camx-award, human-vs-ai-hero, and plan icons), improving mobile performance and page load times.
-5. **Production Ready** - All 33 pages now compile without errors, zero pre-render failures, 100% WebP image optimization, ready for Cloudflare Pages deployment.
+5. **Cross-Silo Linking for E-E-A-T** - Added "Why Trust Us?" sections on all 6 industry pages that link to `/the-answerone-way/quality-assurance`, strengthening the trust signal and encouraging discovery of operational excellence content.
+6. **Production Ready** - All 33 pages now compile without errors, zero pre-render failures, 100% WebP image optimization, complete cross-silo linking architecture in place. Ready for Cloudflare Pages deployment.
 
 ## User Preferences
 - **Communication Style**: Simple, everyday language. Avoid technical jargon.
