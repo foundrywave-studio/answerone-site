@@ -2,15 +2,17 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
-import { X, Menu } from 'lucide-react';
+import { X, Menu, ChevronDown } from 'lucide-react';
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = useCallback(() => {
     setIsOpen(false);
+    setAboutOpen(false);
     toggleButtonRef.current?.focus();
   }, []);
 
@@ -101,20 +103,36 @@ export default function MobileMenu() {
             >
               Areas We Serve
             </Link>
-            <Link
-              href="/the-answerone-way"
-              className="py-3 px-4 hover:bg-white/10 rounded transition"
-              onClick={closeMenu}
-            >
-              Why AnswerOne
-            </Link>
-            <Link
-              href="/about"
-              className="py-3 px-4 hover:bg-white/10 rounded transition"
-              onClick={closeMenu}
-            >
-              About
-            </Link>
+            
+            {/* About dropdown */}
+            <div>
+              <button
+                onClick={() => setAboutOpen(!aboutOpen)}
+                className="w-full text-left py-3 px-4 hover:bg-white/10 rounded transition flex items-center justify-between"
+              >
+                About
+                <ChevronDown size={18} className={`transition-transform ${aboutOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {aboutOpen && (
+                <div className="pl-4 space-y-2">
+                  <Link
+                    href="/the-answerone-way"
+                    className="block py-2 px-4 hover:bg-white/10 rounded transition"
+                    onClick={closeMenu}
+                  >
+                    Why AnswerOne
+                  </Link>
+                  <Link
+                    href="/about"
+                    className="block py-2 px-4 hover:bg-white/10 rounded transition"
+                    onClick={closeMenu}
+                  >
+                    About AnswerOne
+                  </Link>
+                </div>
+              )}
+            </div>
+            
             <Link
               href="/contact"
               className="py-3 px-4 hover:bg-white/10 rounded transition"
