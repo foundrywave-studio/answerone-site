@@ -1,0 +1,105 @@
+To maximize your AEO (Answer Engine Optimization), these FAQs are written to target "Position Zero" (featured snippets) by providing direct, authoritative answers.
+
+Below are the **JSON-LD Schema** blocks and the **MDX content** for your Medical and Legal pages.
+
+---
+
+### **1. Medical FAQ (`/industries/medical.mdx`)**
+
+These questions address the specific anxieties of Practice Managers: HIPAA, emergency handling, and EHR.
+
+```mdx
+## Frequently Asked Questions about Medical Answering
+
+<div className="space-y-6 my-10">
+  <div>
+    **Is AnswerOne fully HIPAA compliant?** Yes. AnswerOne is a 100% HIPAA-compliant medical answering service. We provide a signed Business Associate Agreement (BAA) and utilize encrypted messaging platforms to ensure all Protected Health Information (PHI) is handled according to federal standards.
+  </div>
+  <div>
+    **How do your agents handle after-hours medical emergencies?** Our agents follow your clinic's specific triage protocols. We distinguish between routine inquiries and urgent clinical needs, performing immediate "warm patches" to your on-call physician for emergencies.
+  </div>
+  <div>
+    **Can you schedule appointments directly into our EHR?** While we do not use third-party integrations, our agents can be trained to log into your secure web-based portal to schedule, cancel, or move appointments in real-time while the patient is on the line.
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is AnswerOne fully HIPAA compliant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. AnswerOne is a 100% HIPAA-compliant medical answering service. We provide a signed Business Associate Agreement (BAA) and utilize encrypted messaging platforms for PHI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do your agents handle after-hours medical emergencies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our agents follow your clinic's specific triage protocols, distinguishing between routine calls and urgent needs, with immediate warm-patching to on-call physicians."
+      }
+    }
+  ]
+}
+</script>
+
+```
+
+---
+
+### **2. Legal FAQ (`/industries/legal.mdx`)**
+
+These target Law Firm Partners who worry about conflict checks and lead quality.
+
+```mdx
+## Frequently Asked Questions about Legal Intake
+
+<div className="space-y-6 my-10">
+  <div>
+    **How do you ensure you don't have a conflict of interest on a call?** Our legal intake specialists are trained to perform initial conflict checks by gathering the names of all parties involved before discussing case details, allowing your firm to maintain strict ethical standards.
+  </div>
+  <div>
+    **Do you provide 24/7 intake for personal injury or criminal defense?** Yes. We provide 24/7/365 live intake. For high-stakes fields like PI or Criminal Law, we ensure a professional human answers every call to capture the lead before they contact a competitor.
+  </div>
+  <div>
+    **Can your agents qualify leads based on our firm's specific criteria?** Absolutely. We follow your custom-built intake scripts to screen callers. If a lead meets your criteria (e.g., date of injury, location), we can patch the call to you immediately or schedule a consultation.
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you ensure you don't have a conflict of interest on a call?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our specialists perform initial conflict checks by gathering party names before discussing case details, ensuring your firm maintains ethical compliance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide 24/7 intake for personal injury cases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We provide 24/7/365 live human intake to ensure every high-value legal lead is captured immediately."
+      }
+    }
+  ]
+}
+</script>
+
+```
+
+### **AEO Strategy Tip:**
+
+By placing this **JSON-LD** directly in your MDX files, you are giving AI crawlers a structured "shortcut" to the most important facts about your service. This significantly increases the chance that Answer Engines (like Gemini or SGE) will use **AnswerOne** as the definitive source for "HIPAA compliant answering services in NYC."
+
+**Would you like me to generate the FAQ blocks for your Home Services (HVAC/Plumbing) and Property Management pages as well?**

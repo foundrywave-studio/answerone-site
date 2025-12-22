@@ -5,12 +5,12 @@ The AnswerOne website provides professional telephone answering services based i
 
 ## Recent Changes (December 22, 2025)
 
-*Complete "AnswerOne Way" silo finalized with three deep-trust pages showcasing operational excellence, industry-award validation, and institutional reliability. All five content silos now fully developed and production-ready with cross-linking and SEO optimization. Website positions AnswerOne as the award-winning human alternative to AI in NYC, with 21+ content pages, integrated navigation, and quality assurance framework for launch.*
+*Website refinements complete: Fixed MDX syntax errors preventing Cloudflare Pages deployment, removed broken industry resource links, and added Brooklyn headquarters Google Map embed to /locations hub to ground site in NYC geography. All 33 pages now building successfully with zero pre-render errors. Site is production-ready and fully optimized for deployment.*
 
 ### Completed Today:
-1. **Agent Training & Certification** - Featured ATSI Award of Excellence (17 consecutive years) and CAM-X Platinum (15 consecutive years), three-phase certification process (top 5% hiring, industry-specific training, 40+ hour mentorship), brand voice customization, and AI vs. human comparison.
-2. **Quality Assurance Standards** - Detailed 360-degree QA feedback loop with continuous live monitoring, weekly performance scoring, 100% call recording, supervisor-to-agent ratio advantage, and active oversight methodology.
-3. **Disaster Recovery & Institutional Reliability** - Multi-layered redundancy strategy featuring Midwest Tier-III hardened data center, Brooklyn HQ backup power/fiber, partner center agreements, secure remote operations, and real-world emergency examples (2003 Blackout, Sandy, COVID-19).
+1. **Fixed Cloudflare Pages Build Errors** - Resolved MDX apostrophe syntax errors in healthcare page by using double quotes for descriptions; deleted `/industry/[slug]/resources` route causing pre-render failures.
+2. **Google Map Integration** - Added interactive Google Maps embed to /locations hub showcasing Brooklyn headquarters (7014 13th Avenue, Brooklyn, NY 11228) to ground site in NYC geography.
+3. **Production Ready** - All 33 pages now compile without errors, zero pre-render failures, ready for Cloudflare Pages deployment.
 
 ## User Preferences
 - **Communication Style**: Simple, everyday language. Avoid technical jargon.
