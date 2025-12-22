@@ -81,6 +81,11 @@ The site uses Next.js static export feature and outputs to the `/out` directory 
 
 ## Recent Changes
 
+### December 22, 2025 (Update 5)
+*Created Property Management landing page with triage efficiency messaging and links to after-hours best practices and revenue calculator.*
+
+- Created property management industry index page (`content/industries/property-management/index.mdx`)
+
 ### December 22, 2025 (Update 4)
 *Created Legal Services landing page with case screening and conflict check messaging, linked to client intake and Human vs AI articles.*
 
