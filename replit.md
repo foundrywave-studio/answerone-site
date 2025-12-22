@@ -81,6 +81,11 @@ The site uses Next.js static export feature and outputs to the `/out` directory 
 
 ## Recent Changes
 
+### December 22, 2025 (Update 3)
+*Created Home Services landing page highlighting the "2-Minute Rule" for contractor call answering with links to HVAC, plumbing, and revenue calculator resources.*
+
+- Created home services industry index page (`content/industries/home-services/index.mdx`)
+
 ### December 22, 2025 (Update 2)
 *Created enhanced Healthcare landing page with HIPAA compliance messaging, clinical triage features, and curated resource links. Improved search engine descriptions across the Human vs AI section.*
 
