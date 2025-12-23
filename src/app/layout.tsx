@@ -15,6 +15,27 @@ const workSans = Work_Sans({
 export const metadata: Metadata = {
   title: "AnswerOne: 24/7 Live Answering Service & Virtual Receptionists",
   description: "Boost efficiency, save money, and add protection with AnswerOne's 24/7 telephone answering service. Trusted by businesses for over 40 years. Call us today!",
+  openGraph: {
+    title: "AnswerOne: Calls Answered By People, Not Machines",
+    description: "Professional 24/7 answering service & virtual receptionists. Award-winning since 1967. HIPAA-compliant solutions for healthcare, legal, contractors & small business.",
+    url: "https://answerone.net",
+    type: "website",
+    images: [
+      {
+        url: "https://answerone.net/images/og-image.webp",
+        width: 1200,
+        height: 630,
+        alt: "AnswerOne - Professional Answering Service",
+      },
+    ],
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AnswerOne: Calls Answered By People, Not Machines",
+    description: "Professional 24/7 answering service & virtual receptionists. Award-winning since 1967.",
+    images: ["https://answerone.net/images/og-image.webp"],
+  },
 };
 
 export default function RootLayout({

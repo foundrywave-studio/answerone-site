@@ -7,10 +7,10 @@ import ContactButton from "@/components/ContactButton";
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "LocalBusiness"],
   "name": "AnswerOne, Inc.",
   "url": "https://answerone.net",
-  "logo": "https://2026.answerone.net/images/logo.webp",
+  "logo": "https://answerone.net/images/logo.webp",
   "description": "AnswerOne brings the human touch back to customer service with friendly, professional receptionists available 24/7 from our New York call center. Serving businesses for over 40 years.",
   "foundingDate": "1967",
   "telephone": "+1-718-748-8888",
@@ -23,6 +23,10 @@ const organizationSchema = {
     "postalCode": "11228",
     "addressCountry": "US"
   },
+  "areaServed": [
+    "Brooklyn", "Manhattan", "Queens", "Bronx", "Staten Island", "New York City", "New York State"
+  ],
+  "priceRange": "$$",
   "contactPoint": {
     "@type": "ContactPoint",
     "telephone": "+1-718-748-8888",

@@ -48,9 +48,11 @@ The project utilizes Next.js 15.3.2 with the App Router for its framework, style
 - **MDX Content System**: Rich content with JSX components, frontmatter metadata, processed at build time for SEO.
 - **Dynamic Content**: Index.mdx files for custom landing pages using components like `Callout`, `IconGrid`, `LinkCard`, `ComparisonTable`.
 - **Component Ecosystem**: `ContactButton`, `ContactModal`, `MobileMenu`, `PageHeader`, `PageFooter`, `PlanContactButton`, `ScrollToTop`, `IndustryCard`, `IndustryFilter`, `ComparisonTable`, and more.
-- **SEO Features**: Meta tags from MDX frontmatter, JSON-LD Article/BreadcrumbList schema, breadcrumb navigation, related articles sections.
+- **SEO Features**: Meta tags from MDX frontmatter, JSON-LD Article/BreadcrumbList/FAQPage/Organization/LocalBusiness schema, breadcrumb navigation, related articles sections.
+- **AEO Features**: Open Graph tags (og:title, og:description, og:image) for AI training and social sharing, Twitter/X Card tags for platform amplification.
 - **Navigation**: Updated PageHeader and MobileMenu with "Why AnswerOne" and "Areas We Serve" cross-silo links.
 - **Contact Forms**: Cloudflare Pages Functions with Resend API integration.
+- **Local SEO**: LocalBusiness schema with areaServed (Brooklyn, Manhattan, Queens, Bronx, Staten Island, NYC).
 
 **System Design Choices:**
 - **Project Structure**: Separation of `app/` (routes), `components/` (UI), `lib/` (utilities), `content/` (MDX), `functions/` (API), `public/` (assets).
