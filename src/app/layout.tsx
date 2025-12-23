@@ -45,6 +45,26 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={workSans.variable}>
+      <head>
+        {/* Google Tag Manager */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-5SJ1YK0EEV"
+          strategy="afterInteractive"
+          async
+        />
+        <Script
+          id="gtag-init"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-5SJ1YK0EEV');
+            `,
+          }}
+        />
+      </head>
       <body suppressHydrationWarning className="antialiased">
         <ClientBody>{children}</ClientBody>
         <ScrollToTop />
