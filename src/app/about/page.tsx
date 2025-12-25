@@ -32,7 +32,7 @@ export default function AboutPage() {
               <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-brand-red uppercase">Our Mission</h2>
               <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
                 <p>
-                  At <a href="http://AnswerOne.net" className="text-brand-red hover:underline">AnswerOne.net</a>, our mission is to empower businesses by providing exceptional answering and virtual receptionist services that enhance customer engagement, improve communication efficiency, and foster growth.
+                  At <a href="https://answerone.net" className="text-brand-red hover:underline">AnswerOne.net</a>, our mission is to empower businesses by providing exceptional answering and virtual receptionist services that enhance customer engagement, improve communication efficiency, and foster growth.
                 </p>
                 <p>
                   We are dedicated to delivering personalized and reliable support, ensuring every interaction reflects the professionalism and values of our clients. Our commitment to innovation, integrity, and excellence drives us to be the trusted partner businesses need to succeed in a dynamic marketplace.
