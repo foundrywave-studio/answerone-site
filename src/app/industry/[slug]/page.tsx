@@ -26,6 +26,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: industryIndex.title,
     description: industryIndex.description,
+    alternates: {
+      canonical: `https://answerone.net/industry/${slug}`,
+    },
     openGraph: {
       title: industryIndex.title,
       description: industryIndex.description,

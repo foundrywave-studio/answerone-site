@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
 import ContactButton from "@/components/ContactButton";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://answerone.net",
+  },
+};
 
 const organizationSchema = {
   "@context": "https://schema.org",

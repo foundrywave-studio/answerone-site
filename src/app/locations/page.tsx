@@ -8,6 +8,9 @@ import { mdxComponents } from '@/components/mdx';
 export const metadata: Metadata = {
   title: 'NYC Answering Services by Borough | AnswerOne',
   description: 'Local NYC answering service with borough-specific expertise. Manhattan to Staten Island—24/7 human-powered support for your neighborhood.',
+  alternates: {
+    canonical: "https://answerone.net/locations",
+  },
 };
 
 export default function LocationsPage() {

@@ -15,6 +15,9 @@ const workSans = Work_Sans({
 export const metadata: Metadata = {
   title: "AnswerOne: 24/7 Live Answering Service & Virtual Receptionists",
   description: "Boost efficiency, save money, and add protection with AnswerOne's 24/7 telephone answering service. Trusted by businesses for over 40 years. Call us today!",
+  alternates: {
+    canonical: "https://answerone.net",
+  },
   openGraph: {
     title: "AnswerOne: Calls Answered By People, Not Machines",
     description: "Professional 24/7 answering service & virtual receptionists. Award-winning since 1967. HIPAA-compliant solutions for healthcare, legal, contractors & small business.",

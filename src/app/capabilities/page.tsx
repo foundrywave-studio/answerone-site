@@ -7,6 +7,9 @@ import IndustryFilterClient from '@/components/IndustryFilterClient';
 export const metadata: Metadata = {
   title: 'Human-Powered Answering Capabilities | AnswerOne',
   description: 'Explore 100% human-powered answering capabilities. From HIPAA-compliant triage to real-time dispatch, see why 24/7 live reception beats AI for your business.',
+  alternates: {
+    canonical: "https://answerone.net/capabilities",
+  },
   openGraph: {
     title: 'Better Than AI: Discover AnswerOne\'s Human Answering Capabilities',
     description: 'Stop losing leads to bots. Explore our 24/7 live reception, secure medical triage, and real-time scheduling solutions.',

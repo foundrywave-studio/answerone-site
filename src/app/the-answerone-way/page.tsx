@@ -8,6 +8,9 @@ import { mdxComponents } from '@/components/mdx';
 export const metadata: Metadata = {
   title: 'The AnswerOne Way: Human Standards & Quality Excellence',
   description: 'Discover our rigorous training, quality assurance, and disaster recovery systems that ensure operational trust.',
+  alternates: {
+    canonical: "https://answerone.net/the-answerone-way",
+  },
 };
 
 export default function TheAnswerOneWayPage() {

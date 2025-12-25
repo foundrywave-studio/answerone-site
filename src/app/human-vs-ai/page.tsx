@@ -11,6 +11,9 @@ import { Calendar, User, Clock } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Human vs AI Answering Services | AnswerOne',
   description: "Human Voice vs. AI: Discover why 67% of callers hang up on machines and how AnswerOne's live agents capture the leads that automated systems lose.",
+  alternates: {
+    canonical: "https://answerone.net/human-vs-ai",
+  },
   openGraph: {
     title: 'Human vs AI Answering Services | AnswerOne',
     description: "Human Voice vs. AI: Discover why 67% of callers hang up on machines and how AnswerOne's live agents capture the leads that automated systems lose.",

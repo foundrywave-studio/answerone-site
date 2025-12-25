@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import PageFooter from "@/components/PageFooter";
 import ContactButton from "@/components/ContactButton";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://answerone.net/about",
+  },
+};
 
 export default function AboutPage() {
   return (

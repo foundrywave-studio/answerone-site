@@ -8,6 +8,9 @@ import { mdxComponents } from '@/components/mdx';
 export const metadata: Metadata = {
   title: 'Industry-Specific Answering Solutions | AnswerOne',
   description: 'Human-powered answering services tailored for healthcare, legal, home services, and small businesses. Discover your solution.',
+  alternates: {
+    canonical: "https://answerone.net/industry",
+  },
 };
 
 export default async function IndustryPage() {
