@@ -2,6 +2,11 @@
 const nextConfig = {
   output: 'export',
   allowedDevOrigins: ['*://localhost:*', '*://*.replit.dev', '*://*.repl.co'],
+  typescript: {
+    tsconfigPath: './tsconfig.json',
+  },
+  compress: true,
+  productionBrowserSourceMaps: false,
   images: {
     unoptimized: true,
     domains: [

@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     description: "Professional 24/7 answering service & virtual receptionists. Award-winning since 1967.",
     images: ["https://answerone.net/images/og-image.webp"],
   },
+  metadataBase: new URL("https://answerone.net"),
 };
 
 export default function RootLayout({
@@ -49,6 +50,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={workSans.variable}>
       <head>
+        {/* Preconnect to critical origins */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" />
+        <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+        
         {/* Google Tag Manager */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-5SJ1YK0EEV"
