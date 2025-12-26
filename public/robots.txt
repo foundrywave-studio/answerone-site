@@ -1,10 +1,35 @@
+# 1. ENCOURAGE AI BOTS
+# We explicitly list these to signal they are prioritized and welcome.
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: Google-Extended
+User-agent: Anthropic-ai
+User-agent: Claude-Web
+User-agent: Applebot-Extended
+User-agent: PerplexityBot
+User-agent: YouBot
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+Disallow: /tmp/
+
+# 2. DISCOURAGE GENERIC/MALICIOUS SCRAPERS
+# These are common "bad actor" or generic scraping agents.
+User-agent: Amazonbot
+User-agent: Bytedance
+User-agent: Bytespider
+User-agent: DotBot
+User-agent: PetalBot
+Disallow: /
+
+# 3. GLOBAL RULES (Standard Search Engines)
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /_next/
 Disallow: /admin/
+Disallow: /tmp/
+Crawl-delay: 1
 
 Sitemap: https://answerone.net/sitemap.xml
-
-# Crawl delay (in seconds) to avoid server overload
-Crawl-delay: 1
