@@ -51,7 +51,7 @@ export default function PageFooter() {
 
           <div className="md:text-right">
             <p className="mb-2">AnswerOne™ is a registered trademark of AnswerOne Inc.</p>
-            <p>© Copyright 2025. AnswerOne Inc.<br />All rights reserved.</p>
+            <p>© Copyright 2026. AnswerOne Inc.<br />All rights reserved.</p>
           </div>
         </div>
       </div>
