@@ -75,6 +75,13 @@ export default function RootLayout({
             `,
           }}
         />
+        
+        {/* SmallBiz Tracking */}
+        <Script
+          src="https://app.smallbiz.com/js/external-tracking.js"
+          data-tracking-id="tk_7be47e69d9f14285816a3c70c5926f80"
+          strategy="afterInteractive"
+        />
       </head>
       <body suppressHydrationWarning className="antialiased">
         <ClientBody>{children}</ClientBody>
