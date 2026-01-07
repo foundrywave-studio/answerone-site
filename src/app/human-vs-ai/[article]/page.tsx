@@ -106,6 +106,10 @@ export default async function HumanVsAiArticlePage({ params }: Props) {
         url: 'https://answerone.net/images/logo.png',
       },
     },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.speakable-headline', '.speakable-summary'],
+    },
   };
 
   return (
@@ -131,9 +135,12 @@ export default async function HumanVsAiArticlePage({ params }: Props) {
               <span className="text-white">{article.title}</span>
             </nav>
             
-            <h1 className="text-3xl lg:text-5xl font-bold mb-6 animate-fade-in-up">
+            <h1 className="speakable-headline text-3xl lg:text-5xl font-bold mb-6 animate-fade-in-up">
               {article.title}
             </h1>
+            <p className="speakable-summary text-lg text-white/90 max-w-3xl">
+              {article.description}
+            </p>
             
             <div className="flex flex-wrap items-center gap-6 text-white/90">
               {article.author && (

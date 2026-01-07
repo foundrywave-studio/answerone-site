@@ -52,6 +52,17 @@ const organizationSchema = {
   ]
 };
 
+const speakableSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "AnswerOne: 24/7 Live Answering Service & Virtual Receptionists",
+  "url": "https://answerone.net",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [".speakable-headline", ".speakable-summary"]
+  }
+};
+
 export default function Home() {
   return (
     <div className="min-h-screen font-sans">
@@ -59,6 +70,11 @@ export default function Home() {
         id="organization-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <Script
+        id="speakable-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
       />
       <PageHeader />
       <main id="main-content">
@@ -68,12 +84,12 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
+              <h1 className="speakable-headline text-4xl lg:text-6xl font-bold mb-6 leading-tight">
                 AnswerOne:<br />
                 Calls Answered By People,<br />
                 Not Machines
               </h1>
-              <p className="text-lg mb-8 leading-relaxed">
+              <p className="speakable-summary text-lg mb-8 leading-relaxed">
                 AnswerOne brings the human touch back to customer service with friendly, professional
                 receptionists available 24/7 from our New York call center. Serving businesses for over
                 40 years, we're here to help your business thrive—call us today!

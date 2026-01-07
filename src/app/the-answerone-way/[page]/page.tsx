@@ -45,10 +45,25 @@ export default async function TheAnswerOneWaySubPage({ params }: Props) {
     notFound();
   }
 
+  const speakableSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: content.title,
+    url: `https://answerone.net/the-answerone-way/${page}`,
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['.prose h1', '.prose > p:first-of-type'],
+    },
+  };
+
   return (
     <div className="min-h-screen font-sans">
       <PageHeader />
       <main id="main-content">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
+        />
         <section className="py-12 lg:py-16 bg-white">
           <div className="container mx-auto px-4 max-w-4xl">
             <div className="prose prose-lg max-w-none">
