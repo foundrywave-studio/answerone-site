@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  allowedDevOrigins: ['*://localhost:*', '*://*.replit.dev', '*://*.repl.co'],
   typescript: {
     tsconfigPath: './tsconfig.json',
   },

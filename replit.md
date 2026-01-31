@@ -3,7 +3,11 @@
 ## Overview
 The AnswerOne website provides professional telephone answering services based in New York, showcasing 24/7 receptionist services with over 40 years of experience. The project's business vision is to dominate local SEO for answering services in NYC boroughs and establish a "Human-First" content architecture to differentiate from AI-driven competitors, targeting specific industries with tailored solutions and demonstrating market leadership.
 
-## Recent Changes (December 26, 2025)
+## Recent Changes (January 31, 2026)
+
+*Security dependency update: Updated Next.js from 15.3.2 to 15.0.8 to address security vulnerabilities. Removed unsupported `allowedDevOrigins` config option for compatibility. App tested and verified working.*
+
+## Previous Changes (December 26, 2025)
 
 *Website production-optimized for mobile performance: Improved Lighthouse mobile score with preconnect hints to Google services, aggressive browser caching for static assets (1-year immutable), gzip compression enabled, source maps disabled in production, and metadataBase configured. Previous achievements: site-wide canonical tags on all 33 pages, Google Tag Manager analytics (GA4: G-5SJ1YK0EEV), 301 redirects for home aliases, comprehensive security headers (CSP, Permissions-Policy), WCAG 2.1 Level AA accessibility, and domain consolidation (www → non-www via Cloudflare Page Rule). Ready for deployment to Cloudflare Pages.*
 
@@ -25,7 +29,7 @@ The AnswerOne website provides professional telephone answering services based i
 - **Documentation Updates**: Update the Recent Changes section in this file at each checkpoint.
 
 ## System Architecture
-The project utilizes Next.js 15.3.2 with the App Router for its framework, styled with Tailwind CSS, and uses Work Sans from Google Fonts. It's configured for static export for optimal performance.
+The project utilizes Next.js 15.0.8 with the App Router for its framework, styled with Tailwind CSS, and uses Work Sans from Google Fonts. It's configured for static export for optimal performance.
 
 **Five Foundational Content Silos (Complete):**
 1. `/human-vs-ai/` - Thought leadership positioning human alternative to AI (4 articles + ROI calculator)
