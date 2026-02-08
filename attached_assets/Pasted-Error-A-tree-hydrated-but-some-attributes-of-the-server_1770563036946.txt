@@ -1,0 +1,49 @@
+Error: A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload assetPrefix="">
+      <ReactDevOverlay state={{nextId:1, ...}} dispatcher={{...}}>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <link>
+                  <script>
+                  <script>
+                  <script>
+                  <RootLayout>
+                    <html lang="en" className="work_sans_..." data-react-source="[project]/...">
+                      <head
++                       data-react-source="[project]/src/app/layout.tsx:52:7"
+-                       data-react-source={null}
+                      >
+                      ...
+                  ...
+        ...
+
+    at createUnhandledError (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_client_523921._.js:689:49)
+    at handleClientError (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_client_523921._.js:856:56)
+    at console.error (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_client_523921._.js:991:56)
+    at Proxy.<anonymous> (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/__replco/static/devtools/injected.js:37:27)
+    at emitPendingHydrationWarnings (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:2768:103)
+    at completeWork (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:7238:102)
+    at runWithFiberInDEV (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:631:20)
+    at completeUnitOfWork (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:8020:23)
+    at performUnitOfWork (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:7957:28)
+    at workLoopConcurrent (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:7951:58)
+    at renderRootConcurrent (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:7933:71)
+    at performWorkOnRoot (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:7565:175)
+    at performWorkOnRootViaSchedulerTask (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:8394:9)
+    at MessagePort.performWorkUntilDeadline (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_107ce8._.js:2353:64)
