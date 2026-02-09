@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from "next/image";
 import Link from "next/link";
-import { Facebook, Linkedin } from 'lucide-react';
+import { Facebook, Linkedin, MapPin } from 'lucide-react';
 import MobileMenu from "@/components/MobileMenu";
 import ContactButton from "@/components/ContactButton";
 
@@ -71,6 +71,9 @@ export default function PageHeader() {
             </a>
             <a href="https://www.linkedin.com/company/answerone" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="LinkedIn">
               <Linkedin size={20} />
+            </a>
+            <a href="https://share.google/Xl6RGeBDy6iRNtLWa" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="Google Business Profile">
+              <MapPin size={20} />
             </a>
           </div>
         </nav>
