@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
-import { X, Menu, ChevronDown } from 'lucide-react';
+import { X, Menu, ChevronDown, Facebook, Linkedin } from 'lucide-react';
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -148,6 +148,15 @@ export default function MobileMenu() {
             >
               CLICK TO CALL
             </a>
+
+            <div className="flex justify-center gap-6 pt-4 border-t border-white/10">
+              <a href="https://www.facebook.com/AnswerOne.NY" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="Facebook">
+                <Facebook size={24} />
+              </a>
+              <a href="https://www.linkedin.com/company/answerone" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="LinkedIn">
+                <Linkedin size={24} />
+              </a>
+            </div>
           </div>
         </nav>
       )}
