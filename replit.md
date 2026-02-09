@@ -3,11 +3,21 @@
 ## Overview
 The AnswerOne website provides professional telephone answering services based in New York, showcasing 24/7 receptionist services with over 40 years of experience. The project's business vision is to dominate local SEO for answering services in NYC boroughs and establish a "Human-First" content architecture to differentiate from AI-driven competitors, targeting specific industries with tailored solutions and demonstrating market leadership.
 
-## Recent Changes (January 31, 2026)
+## Recent Changes (February 09, 2026)
 
-*Security dependency update: Updated Next.js from 15.3.2 to 15.0.8 to address security vulnerabilities. Removed unsupported `allowedDevOrigins` config option for compatibility. App tested and verified working.*
+*Security and Identity Optimization: Patched a critical security vulnerability by upgrading Next.js to 15.1.11 and reinforced brand identity by updating trademark symbols and integrating professional business listings. Website is now faster, more secure, and professionally aligned with official registrations.*
 
-## Previous Changes (December 26, 2025)
+### Completed (Feb 08-09):
+1. **Critical Security Patch** - Upgraded Next.js from 15.1.8 to 15.1.11 to resolve CVSS 10.0 vulnerability (React2Shell).
+2. **Social Media Integration** - Added Facebook, LinkedIn, and Google Business Profile links to both desktop header and mobile menu.
+3. **Professional Listings** - Integrated ShowMeLocal membership icon in the footer for SEO and credibility.
+4. **Footer Layout Refactoring** - Moved trademark and copyright statements to a dedicated, centered row at the bottom for a cleaner design.
+5. **Trademark Compliance** - Updated "AnswerOne™" to the registered mark "AnswerOne®" across the footer.
+6. **CSP & Tracking Fix** - Updated Content Security Policy (CSP) in `_headers` to allow LeadConnector/SmallBiz tracking services.
+7. **Performance Optimization** - Removed unused preconnect hints for Google Fonts and fixed hydration mismatch errors.
+8. **Hydration Reliability** - Added `suppressHydrationWarning` and converted footer to a Client Component to handle dynamic browser-side logic.
+
+## Previous Changes (January 31, 2026)
 
 *Website production-optimized for mobile performance: Improved Lighthouse mobile score with preconnect hints to Google services, aggressive browser caching for static assets (1-year immutable), gzip compression enabled, source maps disabled in production, and metadataBase configured. Previous achievements: site-wide canonical tags on all 33 pages, Google Tag Manager analytics (GA4: G-5SJ1YK0EEV), 301 redirects for home aliases, comprehensive security headers (CSP, Permissions-Policy), WCAG 2.1 Level AA accessibility, and domain consolidation (www → non-www via Cloudflare Page Rule). Ready for deployment to Cloudflare Pages.*
 
@@ -29,7 +39,7 @@ The AnswerOne website provides professional telephone answering services based i
 - **Documentation Updates**: Update the Recent Changes section in this file at each checkpoint.
 
 ## System Architecture
-The project utilizes Next.js 15.0.8 with the App Router for its framework, styled with Tailwind CSS, and uses Work Sans from Google Fonts. It's configured for static export for optimal performance.
+The project utilizes Next.js 15.1.11 with the App Router for its framework, styled with Tailwind CSS, and uses Work Sans from Google Fonts. It's configured for static export for optimal performance.
 
 **Five Foundational Content Silos (Complete):**
 1. `/human-vs-ai/` - Thought leadership positioning human alternative to AI (4 articles + ROI calculator)
