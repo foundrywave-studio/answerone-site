@@ -60,16 +60,6 @@ export default function PageFooter() {
                   alt="AnswerOne, Inc.,Telephone Answering Service,Brooklyn,NY" 
                 />
               </a>
-              <a href="https://www.bbb.org/us/ny/brooklyn/profile/answering-service/answer-one-0121-2371" target="_blank" rel="noopener noreferrer">
-                <img 
-                  src="https://seal-brooklyn.bbb.org/logo/ruhzawm/answer-one-2371-bbb-seal-200-42.png" 
-                  style={{ width: '150px' }} 
-                  alt="AnswerOne Inc. BBB Business Review" 
-                  onError={(e) => {
-                    e.currentTarget.src = "https://seal-brooklyn.bbb.org/seals/blue-seal-200-42-bbb-2371.png";
-                  }}
-                />
-              </a>
             </div>
             <p className="mb-2">AnswerOne™ is a registered trademark of AnswerOne Inc.</p>
             <p>© Copyright 2026. AnswerOne Inc.<br />All rights reserved.</p>
