@@ -50,6 +50,15 @@ export default function PageFooter() {
           </div>
 
           <div className="md:text-right">
+            <div className="mb-4 inline-block">
+              <a href="https://www.showmelocal.com/profile.aspx?bid=15328719" target="_blank" rel="noopener noreferrer">
+                <img 
+                  src="https://www.showmelocal.com/showmelocal-member-15328719" 
+                  style={{ width: '150px' }} 
+                  alt="AnswerOne, Inc.,Telephone Answering Service,Brooklyn,NY" 
+                />
+              </a>
+            </div>
             <p className="mb-2">AnswerOne™ is a registered trademark of AnswerOne Inc.</p>
             <p>© Copyright 2026. AnswerOne Inc.<br />All rights reserved.</p>
           </div>
