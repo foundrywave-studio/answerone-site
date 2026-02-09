@@ -50,12 +50,19 @@ export default function PageFooter() {
           </div>
 
           <div className="md:text-right">
-            <div className="mb-4 inline-block">
+            <div className="mb-4 flex flex-col items-center md:items-end gap-4">
               <a href="https://www.showmelocal.com/profile.aspx?bid=15328719" target="_blank" rel="noopener noreferrer">
                 <img 
                   src="https://www.showmelocal.com/showmelocal-member-15328719" 
                   style={{ width: '150px' }} 
                   alt="AnswerOne, Inc.,Telephone Answering Service,Brooklyn,NY" 
+                />
+              </a>
+              <a href="https://www.bbb.org/us/ny/brooklyn/profile/answering-service/answer-one-0121-2371" target="_blank" rel="noopener noreferrer">
+                <img 
+                  src="https://seal-brooklyn.bbb.org/seals/blue-seal-200-42-bbb-2371.png" 
+                  style={{ width: '150px' }} 
+                  alt="AnswerOne Inc. BBB Business Review" 
                 />
               </a>
             </div>

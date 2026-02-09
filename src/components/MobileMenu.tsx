@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
-import { X, Menu, ChevronDown, Facebook, Linkedin, MapPin } from 'lucide-react';
+import { X, Menu, ChevronDown, Facebook, Linkedin, MapPin, Award } from 'lucide-react';
 
 export default function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -158,6 +158,9 @@ export default function MobileMenu() {
               </a>
               <a href="https://share.google/Xl6RGeBDy6iRNtLWa" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="Google Business Profile">
                 <MapPin size={24} />
+              </a>
+              <a href="https://www.bbb.org/us/ny/brooklyn/profile/answering-service/answer-one-0121-2371" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="BBB Profile">
+                <Award size={24} />
               </a>
             </div>
           </div>
