@@ -56,6 +56,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
+        <link rel="preload" href="/globals.css" as="style" />
+        <link rel="stylesheet" href="/globals.css" />
         
         {/* Google Tag Manager */}
         <Script
