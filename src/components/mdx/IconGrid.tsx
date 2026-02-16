@@ -16,7 +16,7 @@ export const IconGrid = ({ items }: { items: GridItem[] }) => {
         >
           <div className="text-3xl mb-3">{item.icon}</div>
           <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
-          <p className="text-gray-600 leading-relaxed">{item.description}</p>
+          <div className="text-gray-600 leading-relaxed">{item.description}</div>
         </div>
       ))}
     </div>
