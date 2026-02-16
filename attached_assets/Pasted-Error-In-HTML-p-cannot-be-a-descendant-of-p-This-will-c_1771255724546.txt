@@ -1,0 +1,53 @@
+Error: In HTML, <p> cannot be a descendant of <p>.
+This will cause a hydration error.
+
+  ...
+    <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+      <LoadingBoundary loading={null}>
+        <HTTPAccessFallbackBoundary notFound={undefined} forbidden={undefined} unauthorized={undefined}>
+          <RedirectBoundary>
+            <RedirectErrorBoundary router={{...}}>
+              <InnerLayoutRouter parallelRouterKey="children" url="/the-answe..." tree={[...]} childNodes={Map} ...>
+                <TheAnswerOneWaySubPage>
+                  <div className="min-h-scre..." data-react-source="[project]/...">
+                    <PageHeader>
+                    <main id="main-content" data-react-source="[project]/...">
+                      <script>
+                      <section className="py-12 lg:p..." data-react-source="[project]/...">
+                        <div className="container ..." data-react-source="[project]/...">
+                          <div className="prose pros..." data-react-source="[project]/...">
+                            <h1>
+                            <p>
+                            <div>
+                            <h2>
+                            <p>
+                            <MDXRemote>
+                              <MDXContent>
+                                <div className="grid grid-...">
+                                  <div className="p-6 border...">
+                                    <h3>
+                                    <p>
+>                                   <p className="text-gray-600 leading-relaxed">
+                                      <p>
+>                                       <p
+>                                         className="text-gray-700 leading-relaxed mb-4"
+>                                         data-react-source="[project]/src/components/mdx/index.tsx:35:5"
+>                                       >
+                                  ...
+                            ...
+                    ...
+                ...
+
+    at createUnhandledError (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_client_523921._.js:689:49)
+    at handleClientError (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_client_523921._.js:856:56)
+    at console.error (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_client_523921._.js:991:56)
+    at Proxy.<anonymous> (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/__replco/static/devtools/injected.js:37:27)
+    at validateDOMNesting (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:1804:356)
+    at beginWork (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:5413:104)
+    at runWithFiberInDEV (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:631:20)
+    at performUnitOfWork (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:7955:97)
+    at workLoopConcurrent (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:7951:58)
+    at renderRootConcurrent (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:7933:71)
+    at performWorkOnRoot (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:7565:175)
+    at performWorkOnRootViaSchedulerTask (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_react-dom_1f56dc._.js:8394:9)
+    at MessagePort.performWorkUntilDeadline (https://b8461ce4-1fbf-4cb6-b2a0-80ab8575e097-00-3obhtw8jo96x2.worf.replit.dev/_next/static/chunks/node_modules_next_dist_compiled_107ce8._.js:2353:64)

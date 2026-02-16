@@ -66,7 +66,7 @@ export default function RootLayout({
           data-cmp-host="a.delivery.consentmanager.net"
           data-cmp-cdn="cdn.consentmanager.net"
           data-cmp-codesrc="16"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-5SJ1YK0EEV"
