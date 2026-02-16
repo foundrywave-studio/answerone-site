@@ -6,8 +6,13 @@ const nextConfig = {
   },
   compress: true,
   productionBrowserSourceMaps: false,
+  experimental: {
+    optimizeCss: false,
+    optimizePackageImports: ['lucide-react'],
+  },
   images: {
-    unoptimized: true,
+    unoptimized: true, // Required for static export (output: 'export') — Next.js image optimization needs a server
+
     domains: [
       "source.unsplash.com",
       "images.unsplash.com",

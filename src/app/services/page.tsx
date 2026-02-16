@@ -102,6 +102,7 @@ export default function ServicesPage() {
                     width={120}
                     height={120}
                     className="object-contain"
+                    loading="lazy"
                   />
                 </div>
 

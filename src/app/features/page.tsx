@@ -74,6 +74,7 @@ export default function FeaturesPage() {
                 width={400}
                 height={300}
                 className="rounded-lg shadow-lg w-full"
+                loading="lazy"
               />
             </div>
             <div>
@@ -109,6 +110,7 @@ export default function FeaturesPage() {
                     width={80}
                     height={80}
                     className="bg-white rounded-full p-3"
+                    loading="lazy"
                   />
                 </div>
                 <h3 className="text-2xl font-bold mb-4">{feature.title}</h3>
@@ -126,6 +128,7 @@ export default function FeaturesPage() {
             alt="Background"
             fill
             className="object-cover"
+            loading="lazy"
           />
         </div>
         <div className="container mx-auto px-4 relative z-10 text-center">

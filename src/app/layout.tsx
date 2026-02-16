@@ -8,7 +8,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 const workSans = Work_Sans({
   variable: "--font-work-sans",
   subsets: ["latin"],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '600', '700', '800'],
   display: 'swap',
 });
 
@@ -50,20 +50,22 @@ export default function RootLayout({
   return (
     <html lang="en" className={workSans.variable}>
       <head suppressHydrationWarning>
-        {/* Preconnect to critical origins */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://www.google-analytics.com" />
+        <link rel="preconnect" href="https://backend.leadconnectorhq.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
-        
-        {/* Google Tag Manager */}
+        <link rel="dns-prefetch" href="https://app.smallbiz.com" />
+      </head>
+      <body suppressHydrationWarning className="antialiased">
+        <ClientBody>{children}</ClientBody>
+        <ScrollToTop />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-5SJ1YK0EEV"
-          strategy="afterInteractive"
-          async
+          strategy="lazyOnload"
         />
         <Script
           id="gtag-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -73,17 +75,11 @@ export default function RootLayout({
             `,
           }}
         />
-        
-        {/* SmallBiz Tracking */}
         <Script
           src="https://app.smallbiz.com/js/external-tracking.js"
           data-tracking-id="tk_7be47e69d9f14285816a3c70c5926f80"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-      </head>
-      <body suppressHydrationWarning className="antialiased">
-        <ClientBody>{children}</ClientBody>
-        <ScrollToTop />
         <Script
           src="//unpkg.com/same-runtime/dist/index.global.js"
           strategy="lazyOnload"

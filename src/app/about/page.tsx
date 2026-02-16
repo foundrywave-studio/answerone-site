@@ -52,6 +52,7 @@ export default function AboutPage() {
                   width={500}
                   height={400}
                   className="rounded-lg w-full"
+                  loading="lazy"
                 />
               </div>
 
@@ -98,6 +99,7 @@ export default function AboutPage() {
                   width={200}
                   height={200}
                   className="mx-auto"
+                  loading="lazy"
                 />
               </div>
               <h3 className="text-2xl font-bold mb-2 text-center">ATSI: Award of Excellence</h3>
@@ -119,6 +121,7 @@ export default function AboutPage() {
                   width={200}
                   height={200}
                   className="mx-auto"
+                  loading="lazy"
                 />
               </div>
               <h3 className="text-2xl font-bold mb-2 text-center">CAM-X: Award of Excellence</h3>
@@ -158,6 +161,7 @@ export default function AboutPage() {
                 width={400}
                 height={400}
                 className="rounded-full w-full max-w-md"
+                loading="lazy"
               />
             </div>
             <div>
@@ -205,6 +209,7 @@ export default function AboutPage() {
                 width={500}
                 height={500}
                 className="rounded-full w-full max-w-md"
+                loading="lazy"
               />
             </div>
           </div>

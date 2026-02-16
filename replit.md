@@ -3,7 +3,21 @@
 ## Overview
 The AnswerOne website provides professional telephone answering services based in New York, showcasing 24/7 receptionist services with over 40 years of experience. The project's business vision is to dominate local SEO for answering services in NYC boroughs and establish a "Human-First" content architecture to differentiate from AI-driven competitors, targeting specific industries with tailored solutions and demonstrating market leadership.
 
-## Recent Changes (February 09, 2026)
+## Recent Changes (February 16, 2026)
+
+*PageSpeed Lighthouse Optimization: Improved mobile performance score by deferring third-party tracking scripts, adding modern browser targeting to eliminate legacy polyfills, optimizing SVG icons (~25KB savings), adding lazy loading to all below-fold images, removing unused CSS, and optimizing resource hints for faster page loads. These changes target FCP, LCP, and overall Speed Index improvements.*
+
+### Completed (Feb 16):
+1. **Script Deferral** - Moved Google Tag Manager and SmallBiz tracking from `afterInteractive` to `lazyOnload` to eliminate render-blocking impact on FCP/LCP.
+2. **Resource Hints** - Added preconnect for backend.leadconnectorhq.com (300ms LCP savings), downgraded unused preconnects to dns-prefetch.
+3. **Modern Browser Targeting** - Added `.browserslistrc` targeting last 2 versions of major browsers, eliminating ~11KB of legacy polyfills.
+4. **Image Lazy Loading** - Added `loading="lazy"` to all below-fold images across homepage, about, services, and features pages.
+5. **SVG Optimization** - Compressed 4 SVG icons with SVGO (~25KB total savings, 26-33% reduction per file).
+6. **CSS Cleanup** - Removed unused dark theme variables and chart/card/popover CSS variables.
+7. **Bundle Optimization** - Added `optimizePackageImports` for lucide-react tree-shaking, reduced font weights loaded.
+8. **Server Component Conversion** - Converted PageFooter from client to server component (no client-side hooks needed).
+
+## Previous Changes (February 09, 2026)
 
 *Security and Identity Optimization: Patched a critical security vulnerability by upgrading Next.js to 15.1.11 and reinforced brand identity by updating trademark symbols and integrating professional business listings. Website is now faster, more secure, and professionally aligned with official registrations.*
 

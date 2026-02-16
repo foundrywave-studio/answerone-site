@@ -1,5 +1,3 @@
-'use client';
-
 import Image from "next/image";
 import Link from "next/link";
 
@@ -42,6 +40,7 @@ export default function PageFooter() {
               width={200}
               height={60}
               className="mx-auto mb-4"
+              loading="lazy"
             />
             <p className="mb-2">7014 13th Avenue, Brooklyn NY 11228</p>
             <p className="mb-4">+1 (718) 748-8888 phone</p>
@@ -57,7 +56,10 @@ export default function PageFooter() {
                 <img 
                   src="https://www.showmelocal.com/showmelocal-member-15328719" 
                   style={{ width: '150px' }} 
-                  alt="AnswerOne, Inc.,Telephone Answering Service,Brooklyn,NY" 
+                  alt="AnswerOne, Inc.,Telephone Answering Service,Brooklyn,NY"
+                  loading="lazy"
+                  width={150}
+                  height={50}
                 />
               </a>
             </div>

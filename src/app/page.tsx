@@ -109,6 +109,7 @@ export default function Home() {
                 height={500}
                 className="w-full max-w-lg h-auto"
                 priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
           </div>
@@ -136,6 +137,7 @@ export default function Home() {
                 width={80}
                 height={80}
                 className="mb-6"
+                loading="lazy"
               />
               <h3 className="text-2xl font-bold mb-4">
                 INCREASE<br />REVENUE
@@ -180,6 +182,7 @@ export default function Home() {
                 width={80}
                 height={80}
                 className="mb-6"
+                loading="lazy"
               />
               <h3 className="text-2xl font-bold mb-4">
                 SAVE<br />MONEY
@@ -224,6 +227,7 @@ export default function Home() {
                 width={80}
                 height={80}
                 className="mb-6"
+                loading="lazy"
               />
               <h3 className="text-2xl font-bold mb-4">
                 ENHANCE<br />EFFICIENCY
@@ -268,6 +272,7 @@ export default function Home() {
                 width={80}
                 height={80}
                 className="mb-6"
+                loading="lazy"
               />
               <h3 className="text-2xl font-bold mb-4">
                 EXTRA<br />PROTECTION
@@ -318,6 +323,7 @@ export default function Home() {
                 width={500}
                 height={500}
                 className="w-full max-w-md"
+                loading="lazy"
               />
             </div>
             <div>
@@ -354,6 +360,7 @@ export default function Home() {
                 width={500}
                 height={400}
                 className="rounded-lg w-full"
+                loading="lazy"
               />
             </div>
             <div>
@@ -373,6 +380,7 @@ export default function Home() {
                     width={60}
                     height={60}
                     className="rounded-full"
+                    loading="lazy"
                   />
                   <div>
                     <p className="font-bold text-lg">Debra Gillen</p>

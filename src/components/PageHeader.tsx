@@ -28,6 +28,7 @@ export default function PageHeader() {
             height={50}
             style={{ width: 'auto', height: '48px' }}
             priority
+            sizes="180px"
           />
         </Link>
 
