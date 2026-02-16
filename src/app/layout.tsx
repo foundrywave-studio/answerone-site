@@ -15,6 +15,14 @@ const workSans = Work_Sans({
 export const metadata: Metadata = {
   title: "AnswerOne: 24/7 Live Answering Service & Virtual Receptionists",
   description: "Boost efficiency, save money, and add protection with AnswerOne's 24/7 telephone answering service. Trusted by businesses for over 40 years. Call us today!",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   alternates: {
     canonical: "https://answerone.net",
   },
@@ -25,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://answerone.net/images/og-image.webp",
+        url: "https://answerone.net/images/og-image.png",
         width: 1200,
         height: 630,
         alt: "AnswerOne - Professional Answering Service",
@@ -37,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AnswerOne: Calls Answered By People, Not Machines",
     description: "Professional 24/7 answering service & virtual receptionists. Award-winning since 1967.",
-    images: ["https://answerone.net/images/og-image.webp"],
+    images: ["https://answerone.net/images/og-image.png"],
   },
   metadataBase: new URL("https://answerone.net"),
 };
