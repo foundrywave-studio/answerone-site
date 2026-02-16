@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import PageHeader from '@/components/PageHeader';
 import PageFooter from '@/components/PageFooter';
 import { MDXRemote } from 'next-mdx-remote-client/rsc';
@@ -64,6 +65,19 @@ export default async function TheAnswerOneWaySubPage({ params }: Props) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
         />
+        {page === 'quality-assurance' && (
+          <section className="relative w-full h-64 md:h-80 lg:h-96 overflow-hidden">
+            <Image
+              src="/images/qa-awards-wall.webp"
+              alt="AnswerOne's wall of ATSI and CAM-X Award of Excellence plaques earned over decades of outstanding service"
+              fill
+              className="object-cover"
+              priority
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          </section>
+        )}
         <section className="py-12 lg:py-16 bg-white">
           <div className="container mx-auto px-4 max-w-4xl">
             <div className="prose prose-lg max-w-none">
