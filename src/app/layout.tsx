@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://answerone.net/images/og-image.png",
+        url: "https://answerone.net/images/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "AnswerOne - Professional Answering Service",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AnswerOne: Calls Answered By People, Not Machines",
     description: "Professional 24/7 answering service & virtual receptionists. Award-winning since 1967.",
-    images: ["https://answerone.net/images/og-image.png"],
+    images: ["https://answerone.net/images/og-image.jpg"],
   },
   metadataBase: new URL("https://answerone.net"),
 };
