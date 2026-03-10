@@ -59,7 +59,7 @@ export default function RootLayout({
     <html lang="en" className={workSans.variable}>
       <head suppressHydrationWarning>
         <link rel="preconnect" href="https://backend.leadconnectorhq.com" />
-        <link rel="dns-prefetch" href="https://cdn.consentmanager.net" />
+
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
@@ -68,14 +68,7 @@ export default function RootLayout({
       <body suppressHydrationWarning className="antialiased">
         <ClientBody>{children}</ClientBody>
         <ScrollToTop />
-        <Script
-          src="https://cdn.consentmanager.net/delivery/autoblocking/0154a9cad2c72.js"
-          data-cmp-ab="1"
-          data-cmp-host="a.delivery.consentmanager.net"
-          data-cmp-cdn="cdn.consentmanager.net"
-          data-cmp-codesrc="16"
-          strategy="lazyOnload"
-        />
+
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-5SJ1YK0EEV"
           strategy="lazyOnload"
