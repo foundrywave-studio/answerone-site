@@ -1,0 +1,167 @@
+'use client';
+
+import { useState } from 'react';
+
+interface LeadCaptureFormProps {
+  idPrefix?: string;
+}
+
+export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProps) {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    phone: '',
+    callVolume: '',
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setError('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          company: formData.company,
+          phone: formData.phone,
+          message: `Spring Offer Lead\nEst. Monthly Call Volume: ${formData.callVolume}`,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Failed to send');
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError('Something went wrong. Please call us directly at (718) 748-8888.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  if (submitted) {
+    return (
+      <div className="bg-white rounded-lg shadow-2xl p-8 text-center">
+        <div className="text-green-600 text-5xl mb-4">✓</div>
+        <h3 className="text-2xl font-bold text-gray-900 mb-2">You&apos;re All Set!</h3>
+        <p className="text-gray-600 mb-4">
+          A member of our team will reach out within 1 business hour to get your free week started.
+        </p>
+        <p className="text-sm text-gray-500">
+          Can&apos;t wait? Call us now at{' '}
+          <a href="tel:17187488888" className="text-brand-red font-bold">(718) 748-8888</a>
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-white rounded-lg shadow-2xl p-8">
+      <h3 className="text-2xl font-bold text-gray-900 mb-1">Start Your Free Week in 60 Seconds.</h3>
+      <p className="text-gray-500 text-sm mb-6">No credit card required for your free trial week.</p>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {error && (
+          <div className="p-3 bg-red-100 text-red-700 rounded text-sm">{error}</div>
+        )}
+
+        <div>
+          <label htmlFor={`${idPrefix}-name`} className="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+          <input
+            type="text"
+            id={`${idPrefix}-name`}
+            name="name"
+            required
+            value={formData.name}
+            onChange={handleChange}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition"
+            placeholder="Your name"
+          />
+        </div>
+
+        <div>
+          <label htmlFor={`${idPrefix}-email`} className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+          <input
+            type="email"
+            id={`${idPrefix}-email`}
+            name="email"
+            required
+            value={formData.email}
+            onChange={handleChange}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition"
+            placeholder="you@company.com"
+          />
+        </div>
+
+        <div>
+          <label htmlFor={`${idPrefix}-company`} className="block text-sm font-medium text-gray-700 mb-1">Company Name & Industry *</label>
+          <input
+            type="text"
+            id={`${idPrefix}-company`}
+            name="company"
+            required
+            value={formData.company}
+            onChange={handleChange}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition"
+            placeholder="Acme Law Firm"
+          />
+        </div>
+
+        <div>
+          <label htmlFor={`${idPrefix}-phone`} className="block text-sm font-medium text-gray-700 mb-1">Best Phone Number *</label>
+          <input
+            type="tel"
+            id={`${idPrefix}-phone`}
+            name="phone"
+            required
+            value={formData.phone}
+            onChange={handleChange}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition"
+            placeholder="(555) 555-5555"
+          />
+        </div>
+
+        <div>
+          <label htmlFor={`${idPrefix}-volume`} className="block text-sm font-medium text-gray-700 mb-1">Estimated Monthly Call Volume</label>
+          <select
+            id={`${idPrefix}-volume`}
+            name="callVolume"
+            value={formData.callVolume}
+            onChange={handleChange}
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition bg-white"
+          >
+            <option value="">Select range</option>
+            <option value="Under 100">Under 100 calls</option>
+            <option value="100-300">100–300 calls</option>
+            <option value="300-500">300–500 calls</option>
+            <option value="500-1000">500–1,000 calls</option>
+            <option value="1000+">1,000+ calls</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full bg-brand-red text-white py-4 px-6 rounded-lg font-bold text-lg hover:bg-opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wide"
+        >
+          {isSubmitting ? 'Submitting...' : 'Get Started Now'}
+        </button>
+      </form>
+    </div>
+  );
+}

@@ -3,7 +3,19 @@
 ## Overview
 The AnswerOne website provides professional telephone answering services based in New York, showcasing 24/7 receptionist services with over 40 years of experience. The project's business vision is to dominate local SEO for answering services in NYC boroughs and establish a "Human-First" content architecture to differentiate from AI-driven competitors, targeting specific industries with tailored solutions and demonstrating market leadership.
 
-## Recent Changes (February 16, 2026)
+## Recent Changes (March 10, 2026)
+
+*Spring Offer Landing Page & Brand Assets: Built a high-converting B2B landing page for the Brooklyn Spring 2026 campaign with dedicated lead capture form, industry-specific messaging, trust signals, and LocalBusiness schema. Also created a complete favicon/icon set and optimized OG social sharing image for improved brand visibility across search and social platforms.*
+
+### Completed (Mar 10):
+1. **Spring Offer Landing Page** - Built `/lp/brooklyn-answering-service-spring-offer` with hero section, lead capture form, Human Advantage section, industry tabs, trust signals (ATSI/CAM-X awards), Google Maps embed, and dual CTA conversion flow.
+2. **Lead Capture Form Component** - Created reusable `LeadCaptureForm` with name, company/industry, phone, and call volume dropdown fields. Submits to existing `/api/contact` endpoint with Spring Offer context.
+3. **Favicon & Icon Set** - Created favicon.ico (16+32px), icon-192.png, icon-512.png, and apple-touch-icon.png (180px) from brand logo. All referenced in site metadata.
+4. **OG Image Optimization** - Professional branded social sharing image (1200x630) optimized from 538KB to 120KB JPEG (77% reduction).
+5. **CSP Updates** - Added consent manager domains to Content Security Policy headers.
+6. **Sitemap Update** - Added landing page to sitemap.xml with high priority.
+
+## Previous Changes (February 16, 2026)
 
 *PageSpeed Lighthouse Optimization: Improved mobile performance score by deferring third-party tracking scripts, adding modern browser targeting to eliminate legacy polyfills, optimizing SVG icons (~25KB savings), adding lazy loading to all below-fold images, removing unused CSS, and optimizing resource hints for faster page loads. These changes target FCP, LCP, and overall Speed Index improvements.*
 
