@@ -32,7 +32,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: industryIndex.title,
       description: industryIndex.description,
-      type: 'article',
+      type: 'website',
+      images: [
+        {
+          url: 'https://answerone.net/images/og-image.jpg',
+          width: 1200,
+          height: 630,
+          alt: 'AnswerOne - Professional Answering Service',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: industryIndex.title,
+      description: industryIndex.description,
+      images: ['https://answerone.net/images/og-image.jpg'],
     },
   };
 }

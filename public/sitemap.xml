@@ -3,7 +3,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://answerone.net/</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -54,7 +54,7 @@
 
   <url>
     <loc>https://answerone.net/human-vs-ai/medical-priority</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -83,14 +83,14 @@
 
   <url>
     <loc>https://answerone.net/industry/legal</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://answerone.net/industry/home-services</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -133,21 +133,21 @@
 
   <url>
     <loc>https://answerone.net/locations/brooklyn</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://answerone.net/locations/queens</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://answerone.net/locations/the-bronx</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -169,21 +169,21 @@
 
   <url>
     <loc>https://answerone.net/the-answerone-way/agent-training</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://answerone.net/the-answerone-way/quality-assurance</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
 
   <url>
     <loc>https://answerone.net/the-answerone-way/disaster-recovery</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -206,7 +206,7 @@
 
   <url>
     <loc>https://answerone.net/terms-conditions</loc>
-    <lastmod>2026-01-31</lastmod>
+    <lastmod>2026-04-13</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
