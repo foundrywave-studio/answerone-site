@@ -7,7 +7,7 @@ const SESSION_KEY = 'exitModalShown';
 
 export default function ExitIntentModal() {
   const [isOpen, setIsOpen] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
+  const [formData, setFormData] = useState({ name: '', company: '', phone: '', email: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
@@ -57,8 +57,9 @@ export default function ExitIntentModal() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: formData.name,
-          email: formData.email,
+          company: formData.company,
           phone: formData.phone,
+          email: formData.email,
           message: 'Exit Intent — 30-Day Free Trial Request',
         }),
       });
@@ -164,12 +165,12 @@ export default function ExitIntentModal() {
                 />
 
                 <input
-                  type="email"
-                  name="email"
+                  type="text"
+                  name="company"
                   required
-                  value={formData.email}
+                  value={formData.company}
                   onChange={handleChange}
-                  placeholder="Work email address"
+                  placeholder="Company name"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition text-sm"
                 />
 
@@ -179,7 +180,16 @@ export default function ExitIntentModal() {
                   required
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="Best phone number"
+                  placeholder="Telephone number"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition text-sm"
+                />
+
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Email address (optional)"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition text-sm"
                 />
 
