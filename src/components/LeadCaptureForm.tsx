@@ -32,7 +32,7 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
           email: formData.email,
           company: formData.company,
           phone: formData.phone,
-          message: `Spring Offer Lead\nEst. Monthly Call Volume: ${formData.callVolume}`,
+          message: `30-Day Free Trial Lead\nEst. Monthly Call Volume: ${formData.callVolume}`,
         }),
       });
 
@@ -60,7 +60,7 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
         <div className="text-green-600 text-5xl mb-4">✓</div>
         <h3 className="text-2xl font-bold text-gray-900 mb-2">You&apos;re All Set!</h3>
         <p className="text-gray-600 mb-4">
-          A member of our team will reach out within 1 business hour to get your free week started.
+          A member of our team will reach out within 1 business hour to get your free 30 days started.
         </p>
         <p className="text-sm text-gray-500">
           Can&apos;t wait? Call us now at{' '}
@@ -72,8 +72,8 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
 
   return (
     <div className="bg-white rounded-lg shadow-2xl p-8">
-      <h3 className="text-2xl font-bold text-gray-900 mb-1">Start Your Free Week in 60 Seconds.</h3>
-      <p className="text-gray-500 text-sm mb-6">No credit card required for your free trial week.</p>
+      <h3 className="text-2xl font-bold text-gray-900 mb-1">Start Your Free 30 Days in 60 Seconds.</h3>
+      <p className="text-gray-500 text-sm mb-6">No credit card required for your free 30-day trial.</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (

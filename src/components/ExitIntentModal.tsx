@@ -59,7 +59,7 @@ export default function ExitIntentModal() {
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
-          message: 'Exit Intent — 7-Day Free Trial Request',
+          message: 'Exit Intent — 30-Day Free Trial Request',
         }),
       });
 
@@ -108,7 +108,7 @@ export default function ExitIntentModal() {
 
           <h2 id="exit-modal-title" className="text-3xl font-extrabold leading-tight mb-2">
             Wait — Don't Miss Your<br />
-            <span className="text-yellow-300">7-Day Free Trial</span>
+            <span className="text-yellow-300">30-Day Free Trial</span>
           </h2>
 
           <p className="text-white/90 text-sm">
@@ -123,7 +123,7 @@ export default function ExitIntentModal() {
               <CheckCircle className="mx-auto text-green-500 mb-3" size={52} />
               <h3 className="text-xl font-bold text-gray-900 mb-2">You're In!</h3>
               <p className="text-gray-600 text-sm mb-4">
-                A team member will reach out within 1 business hour to get your free week started.
+                A team member will reach out within 1 business hour to get your free 30 days started.
               </p>
               <a
                 href="tel:17187488888"
@@ -188,7 +188,7 @@ export default function ExitIntentModal() {
                   disabled={isSubmitting}
                   className="w-full bg-brand-red text-white py-4 rounded-lg font-bold text-base uppercase tracking-wide hover:bg-opacity-90 transition disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {isSubmitting ? 'Claiming...' : 'Claim My Free 7-Day Trial'}
+                  {isSubmitting ? 'Claiming...' : 'Claim My Free 30-Day Trial'}
                 </button>
               </form>
 
