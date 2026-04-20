@@ -124,7 +124,7 @@ export default function ExitIntentModal() {
               <CheckCircle className="mx-auto text-green-500 mb-3" size={52} />
               <h3 className="text-xl font-bold text-gray-900 mb-2">You're In!</h3>
               <p className="text-gray-600 text-sm mb-4">
-                A team member will reach out within 1 business hour to get your free 30 days started.
+                A team member will reach out within 1 business day to get your free 30 days started.
               </p>
               <a
                 href="tel:17187488888"
