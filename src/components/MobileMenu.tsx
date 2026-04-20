@@ -146,7 +146,7 @@ export default function MobileMenu() {
               className="bg-brand-black text-white px-6 py-3 font-bold hover:bg-opacity-90 transition text-center uppercase mt-4"
               onClick={closeMenu}
             >
-              CLICK TO CALL
+              CALL (718) 748-8888
             </a>
 
             <div className="flex justify-center gap-6 pt-4 border-t border-white/10">

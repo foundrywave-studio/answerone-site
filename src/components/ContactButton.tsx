@@ -24,7 +24,7 @@ export default function ContactButton({ className = '', variant = 'header' }: Co
         href="tel:17187488888"
         className={`lg:hidden ${baseStyles[variant]} ${className}`}
       >
-        CLICK TO CALL
+        CALL (718) 748-8888
       </a>
 
       {/* Desktop/Tablet: Contact Us button */}
