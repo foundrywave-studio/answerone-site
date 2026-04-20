@@ -9,7 +9,7 @@ export async function onRequestPost(context) {
     const body = await context.request.json();
     const { name, email, phone, company, message } = body;
 
-    if (!name || !email || !message) {
+    if (!name || !message) {
       return new Response(
         JSON.stringify({ success: false, error: 'Missing required fields' }),
         { status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders } }
@@ -75,7 +75,7 @@ export async function onRequestPost(context) {
         to: ['admin@answerone.net', 'answerone@mindspring.com', 'chboyce@myeasydata.com'],
         subject: `New Contact: ${name} - ${company || 'No Company'}`,
         html: emailHtml,
-        reply_to: email,
+        reply_to: email || 'admin@answerone.net',
       }),
     });
 
