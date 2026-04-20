@@ -187,9 +187,10 @@ export default function ExitIntentModal() {
                 <input
                   type="email"
                   name="email"
+                  required
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="Email address (optional)"
+                  placeholder="Email address"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-red focus:border-transparent outline-none transition text-sm"
                 />
 
