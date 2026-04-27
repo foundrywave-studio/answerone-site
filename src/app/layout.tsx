@@ -36,6 +36,12 @@ export const metadata: Metadata = {
         url: "https://answerone.net/images/og-image.jpg",
         width: 1200,
         height: 630,
+        alt: "AnswerOne - Calls Answered By People, Not Machines",
+      },
+      {
+        url: "https://answerone.net/images/og-image-square.jpg",
+        width: 1200,
+        height: 1200,
         alt: "AnswerOne - Professional Answering Service",
       },
     ],
