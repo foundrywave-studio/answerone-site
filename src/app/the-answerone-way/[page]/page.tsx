@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'website',
       images: [
         {
-          url: 'https://answerone.net/images/og-image.jpg',
+          url: 'https://answerone.net/images/og-image-v2.jpg',
           width: 1200,
           height: 630,
           alt: 'AnswerOne - Professional Answering Service',
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: content.title,
       description: content.description,
-      images: ['https://answerone.net/images/og-image.jpg'],
+      images: ['https://answerone.net/images/og-image-v2.jpg'],
     },
   };
 }

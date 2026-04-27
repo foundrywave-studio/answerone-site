@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://answerone.net/images/og-image.jpg",
+        url: "https://answerone.net/images/og-image-v2.jpg",
         width: 1200,
         height: 630,
         alt: "AnswerOne - Professional Answering Service",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Spring Into Growth: Get 1 Week of Live Answering—Free",
     description: "Don't let your busiest season die on voicemail. 24/7, US-based human receptionists since 1967.",
-    images: ["https://answerone.net/images/og-image.jpg"],
+    images: ["https://answerone.net/images/og-image-v2.jpg"],
   },
   robots: {
     index: true,

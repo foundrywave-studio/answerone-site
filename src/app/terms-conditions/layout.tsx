@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://answerone.net/images/og-image.jpg",
+        url: "https://answerone.net/images/og-image-v2.jpg",
         width: 1200,
         height: 630,
         alt: "AnswerOne - Professional Answering Service",

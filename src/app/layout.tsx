@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://answerone.net/images/og-image.jpg",
+        url: "https://answerone.net/images/og-image-v2.jpg",
         width: 1200,
         height: 630,
         alt: "AnswerOne - Calls Answered By People, Not Machines",
       },
       {
-        url: "https://answerone.net/images/og-image-square.jpg",
+        url: "https://answerone.net/images/og-image-square-v2.jpg",
         width: 1200,
         height: 1200,
         alt: "AnswerOne - Professional Answering Service",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AnswerOne: Calls Answered By People, Not Machines",
     description: "Professional 24/7 answering service & virtual receptionists. Award-winning since 1967.",
-    images: ["https://answerone.net/images/og-image.jpg"],
+    images: ["https://answerone.net/images/og-image-v2.jpg"],
   },
   metadataBase: new URL("https://answerone.net"),
 };
