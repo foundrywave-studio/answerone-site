@@ -94,8 +94,8 @@ export default function AboutPage() {
             <div className="bg-white p-8 rounded-lg">
               <div className="text-center mb-6">
                 <Image
-                  src="/images/atsi-award.webp"
-                  alt="ATSI 2025 Award of Excellence - Eighteen Years"
+                  src="/images/atsi-2026-nineteen-years.webp"
+                  alt="ATSI 2026 Award of Excellence - Nineteen Years"
                   width={200}
                   height={200}
                   className="mx-auto"
@@ -103,7 +103,7 @@ export default function AboutPage() {
                 />
               </div>
               <h3 className="text-2xl font-bold mb-2 text-center">ATSI: Award of Excellence</h3>
-              <p className="text-center font-bold mb-4 text-gray-700">EIGHTEEN YEARS</p>
+              <p className="text-center font-bold mb-4 text-gray-700">NINETEEN YEARS</p>
               <p className="text-gray-700 leading-relaxed mb-4">
                 Every year, the Association of TeleServices International (ATSI) honors top providers of telecommunications, call center services, and telephone answering services in North America with the prestigious Award of Excellence.
               </p>
@@ -168,7 +168,7 @@ export default function AboutPage() {
               <h3 className="text-3xl lg:text-4xl font-bold mb-6 text-brand-red">Bill Smith, CEO</h3>
               <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
                 <p>
-                  Long before voicemail, pagers, and cell phones, businesses relied on humans to answer their phones. Fast forward 40 years, and this basic need has evolved into a revolutionary idea.
+                  Long before voicemail, pagers, and cell phones, businesses relied on humans to answer their phones. Fast forward 50 years, and this basic need has evolved into a revolutionary idea.
                 </p>
                 <p>
                   In the digital age, where everyone is virtually connected, there's a growing craving for human contact. Smart businesses know that having a warm, friendly, and professional receptionist available 24/7 keeps customers happy and businesses thriving. It's a pioneering movement of the future that's here now.

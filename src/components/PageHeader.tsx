@@ -24,8 +24,8 @@ export default function PageHeader() {
           <Image
             src="/images/logo.webp"
             alt="AnswerOne logo"
-            width={180}
-            height={50}
+            width={295}
+            height={38}
             style={{ width: 'auto', height: '48px' }}
             priority
             sizes="180px"

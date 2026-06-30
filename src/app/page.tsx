@@ -18,7 +18,7 @@ const organizationSchema = {
   "name": "AnswerOne, Inc.",
   "url": "https://answerone.net",
   "logo": "https://answerone.net/images/logo.webp",
-  "description": "AnswerOne brings the human touch back to customer service with friendly, professional receptionists available 24/7 from our New York call center. Serving businesses for over 40 years.",
+  "description": "AnswerOne brings the human touch back to customer service with friendly, professional receptionists available 24/7 from our New York call center. Serving businesses for over 50 years.",
   "foundingDate": "1967",
   "telephone": "+1-718-748-8888",
   "email": "info@answerone.net",
@@ -92,7 +92,7 @@ export default function Home() {
               <p className="speakable-summary text-lg mb-8 leading-relaxed">
                 AnswerOne brings the human touch back to customer service with friendly, professional
                 receptionists available 24/7 from our New York call center. Serving businesses for over
-                40 years, we're here to help your business thrive—call us today!
+                50 years, we're here to help your business thrive—call us today!
               </p>
               <Link 
                 href="/human-vs-ai" 
@@ -295,7 +295,7 @@ export default function Home() {
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
                   <div>
-                    <strong>Emergency Handling:</strong> With 40 years of experience you can feel confident your calls will be handled promptly.
+                    <strong>Emergency Handling:</strong> With 50 years of experience you can feel confident your calls will be handled promptly.
                   </div>
                 </li>
                 <li className="flex items-start gap-2">

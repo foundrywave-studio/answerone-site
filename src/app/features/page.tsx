@@ -18,7 +18,7 @@ export default function FeaturesPage() {
     {
       image: "/images/icon-emergency.webp",
       title: "Emergency Response",
-      description: "Your clients can connect with a live receptionist 24/7. With 40+ years of experience, we handle medical and urgent calls with care. Our staff stay calm, follow set protocols, and provide the info you need quickly."
+      description: "Your clients can connect with a live receptionist 24/7. With 50+ years of experience, we handle medical and urgent calls with care. Our staff stay calm, follow set protocols, and provide the info you need quickly."
     },
     {
       image: "/images/icon-messages.webp",

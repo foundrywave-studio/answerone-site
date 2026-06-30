@@ -92,8 +92,8 @@ export default function SpringOfferLandingPage() {
             <Image
               src="/images/logo.webp"
               alt="AnswerOne"
-              width={200}
-              height={50}
+              width={295}
+              height={38}
               className="h-10 w-auto"
               priority
             />
@@ -248,14 +248,14 @@ export default function SpringOfferLandingPage() {
                 <div className="flex flex-wrap gap-6 items-center">
                   <div className="text-center">
                     <Image
-                      src="/images/award-atsi.webp"
-                      alt="ATSI Award of Excellence - 18 Consecutive Years"
+                      src="/images/atsi-2026-nineteen-years.webp"
+                      alt="ATSI Award of Excellence - 19 Consecutive Years"
                       width={100}
                       height={100}
                       className="mx-auto mb-2 h-auto w-auto"
                       loading="lazy"
                     />
-                    <p className="text-xs text-gray-500 font-medium">18 Years</p>
+                    <p className="text-xs text-gray-500 font-medium">19 Years</p>
                   </div>
                   <div className="text-center">
                     <Image

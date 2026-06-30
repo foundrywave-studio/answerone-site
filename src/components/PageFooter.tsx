@@ -37,9 +37,9 @@ export default function PageFooter() {
             <Image
               src="/images/logo.webp"
               alt="AnswerOne logo"
-              width={200}
-              height={60}
-              className="mx-auto mb-4"
+              width={295}
+              height={38}
+              className="mx-auto mb-4 h-12 w-auto"
               loading="lazy"
             />
             <p className="mb-2">7014 13th Avenue, Brooklyn NY 11228</p>
