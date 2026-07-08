@@ -13,6 +13,15 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://answerone.net" },
+    { "@type": "ListItem", position: 2, name: "Industries", item: "https://answerone.net/industry" },
+  ],
+};
+
 export default async function IndustryPage() {
   const industriesHub = getIndustriesHub();
 
@@ -32,6 +41,10 @@ export default async function IndustryPage() {
 
   return (
     <div className="min-h-screen font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <PageHeader />
       <main id="main-content">
         <section className="py-12 lg:py-16 bg-white">

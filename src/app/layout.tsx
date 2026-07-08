@@ -56,6 +56,46 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://answerone.net"),
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "LocalBusiness"],
+  "name": "AnswerOne, Inc.",
+  "url": "https://answerone.net",
+  "logo": "https://answerone.net/images/logo.webp",
+  "description": "AnswerOne brings the human touch back to customer service with friendly, professional receptionists available 24/7 from our New York call center. Serving businesses for over 50 years.",
+  "foundingDate": "1967",
+  "telephone": "+1-718-748-8888",
+  "email": "info@answerone.net",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "7014 13th Avenue",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "11228",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    "Brooklyn", "Manhattan", "Queens", "Bronx", "Staten Island", "New York City", "New York State"
+  ],
+  "priceRange": "$$",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-718-748-8888",
+    "contactType": "customer service",
+    "availableLanguage": ["English", "Spanish"],
+    "hoursAvailable": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  },
+  "sameAs": [
+    "https://www.facebook.com/AnswerOne.NY",
+    "https://www.linkedin.com/company/answerone"
+  ]
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -72,6 +112,10 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://app.smallbiz.com" />
       </head>
       <body suppressHydrationWarning className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <ClientBody>{children}</ClientBody>
         <ScrollToTop />
 

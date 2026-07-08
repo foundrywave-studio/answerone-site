@@ -117,7 +117,7 @@ export default async function HumanVsAiArticlePage({ params }: Props) {
       name: 'AnswerOne',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://answerone.net/images/logo.png',
+        url: 'https://answerone.net/images/logo.webp',
       },
     },
     speakable: {

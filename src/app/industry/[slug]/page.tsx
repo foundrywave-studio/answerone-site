@@ -70,6 +70,36 @@ export default async function IndustryLandingPage({ params }: Props) {
     },
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://answerone.net' },
+      { '@type': 'ListItem', position: 2, name: 'Industries', item: 'https://answerone.net/industry' },
+      { '@type': 'ListItem', position: 3, name: getIndustryName(slug), item: `https://answerone.net/industry/${slug}` },
+    ],
+  };
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: industryIndex.title,
+    description: industryIndex.description,
+    datePublished: industryIndex.date,
+    author: {
+      '@type': 'Organization',
+      name: industryIndex.author || 'AnswerOne Team',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'AnswerOne',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://answerone.net/images/logo.webp',
+      },
+    },
+  };
+
   return (
     <div className="min-h-screen font-sans">
       <PageHeader />
@@ -77,6 +107,14 @@ export default async function IndustryLandingPage({ params }: Props) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
         />
         <section className="py-12 lg:py-16 bg-white">
           <div className="container mx-auto px-4 max-w-4xl">
