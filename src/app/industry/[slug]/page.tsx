@@ -2,8 +2,9 @@ import { Metadata } from 'next';
 import PageHeader from '@/components/PageHeader';
 import PageFooter from '@/components/PageFooter';
 import { MDXRemote } from 'next-mdx-remote-client/rsc';
-import { getIndustryIndex, getIndustryName, getAllIndustrySlugs } from '@/lib/mdx';
+import { getIndustryIndex, getIndustryName, getAllIndustrySlugs, getArticlesByIndustry } from '@/lib/mdx';
 import { mdxComponents } from '@/components/mdx';
+import { LinkCard } from '@/components/mdx/LinkCard';
 import { notFound } from 'next/navigation';
 
 interface Props {
@@ -58,6 +59,8 @@ export default async function IndustryLandingPage({ params }: Props) {
   if (!industryIndex) {
     notFound();
   }
+
+  const relatedArticles = getArticlesByIndustry(slug);
 
   const speakableSchema = {
     '@context': 'https://schema.org',
@@ -126,6 +129,27 @@ export default async function IndustryLandingPage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        {relatedArticles.length > 0 && (
+          <section className="py-12 lg:py-16 bg-gray-50">
+            <div className="container mx-auto px-4 max-w-5xl">
+              <h2 className="text-2xl lg:text-3xl font-bold mb-8 text-gray-900">
+                More on {getIndustryName(slug)}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {relatedArticles.map((article) => (
+                  <LinkCard
+                    key={article.slug}
+                    title={article.title}
+                    description={article.description}
+                    href={`/industry/${slug}/resources/${article.slug}`}
+                    icon="📄"
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
       </main>
       <PageFooter />
     </div>

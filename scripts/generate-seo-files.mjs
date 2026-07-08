@@ -79,6 +79,14 @@ const STATIC_PAGES = [
     file: 'lp/brooklyn-answering-service-spring-offer/page.tsx',
   },
   {
+    route: '/resources',
+    title: 'Resources',
+    description: 'Guides and articles on choosing, evaluating, and getting the most out of a live answering service.',
+    priority: '0.7',
+    changefreq: 'monthly',
+    file: 'resources/page.tsx',
+  },
+  {
     route: '/privacy-policy',
     title: 'Privacy Policy',
     description: 'AnswerOne privacy policy.',
@@ -150,6 +158,64 @@ function discoverIndustrySlugs() {
     .map((e) => e.name);
 }
 
+// Flat, standalone content with no hub of its own: content/resources/*.mdx,
+// each rendered at /resources/<slug>. The /resources hub itself lives in
+// STATIC_PAGES since it's a hand-authored page, not MDX-driven.
+function buildResourceRoutes() {
+  const resourcesDir = path.join(CONTENT_DIR, 'resources');
+  if (!fs.existsSync(resourcesDir)) return [];
+
+  return fs.readdirSync(resourcesDir)
+    .filter((f) => f.endsWith('.mdx'))
+    .map((f) => {
+      const slug = f.replace(/\.mdx$/, '');
+      const absFile = path.join(resourcesDir, f);
+      const data = readFrontmatter(absFile);
+      const route = `/resources/${slug}`;
+      return {
+        loc: `${CANONICAL_DOMAIN}${route}`,
+        path: route,
+        title: data.title || route,
+        description: data.description || '',
+        lastmod: getLastMod(absFile),
+        changefreq: 'monthly',
+        priority: '0.6',
+      };
+    });
+}
+
+// Sub-articles nested under each industry's own directory, rendered at
+// /industry/<slug>/resources/<article>. Distinct from each industry's
+// index.mdx (the hub itself, handled by DYNAMIC_SECTIONS' 'subdirs' mode).
+function buildIndustryArticleRoutes() {
+  const industriesDir = path.join(CONTENT_DIR, 'industries');
+  const routes = [];
+
+  for (const slug of discoverIndustrySlugs()) {
+    const industryDir = path.join(industriesDir, slug);
+    const articleFiles = fs.readdirSync(industryDir)
+      .filter((f) => f.endsWith('.mdx') && f !== 'index.mdx');
+
+    for (const f of articleFiles) {
+      const articleSlug = f.replace(/\.mdx$/, '');
+      const absFile = path.join(industryDir, f);
+      const data = readFrontmatter(absFile);
+      const route = `/industry/${slug}/resources/${articleSlug}`;
+      routes.push({
+        loc: `${CANONICAL_DOMAIN}${route}`,
+        path: route,
+        title: data.title || route,
+        description: data.description || '',
+        lastmod: getLastMod(absFile),
+        changefreq: 'monthly',
+        priority: '0.75',
+      });
+    }
+  }
+
+  return routes;
+}
+
 function buildRoutes() {
   const routes = [];
 
@@ -203,6 +269,9 @@ function buildRoutes() {
       });
     }
   }
+
+  routes.push(...buildResourceRoutes());
+  routes.push(...buildIndustryArticleRoutes());
 
   return routes;
 }
@@ -259,6 +328,7 @@ function buildLlmsTxt(routes) {
   const industries = routes.filter((r) => r.path === '/industry' || r.path.startsWith('/industry/'));
   const locations = routes.filter((r) => r.path === '/locations' || r.path.startsWith('/locations/'));
   const theWay = routes.filter((r) => r.path === '/the-answerone-way' || r.path.startsWith('/the-answerone-way/'));
+  const resources = routes.filter((r) => r.path === '/resources' || r.path.startsWith('/resources/'));
 
   return `# AnswerOne
 
@@ -287,6 +357,10 @@ ${industries.map(link).join('\n')}
 ## NYC Locations
 
 ${locations.map(link).join('\n')}
+
+## Resources
+
+${resources.map(link).join('\n')}
 
 ## Legal
 
