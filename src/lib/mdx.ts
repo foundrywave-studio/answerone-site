@@ -158,6 +158,33 @@ export function getGeneralResources(): ArticleMeta[] {
   return resources.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
+export function getResource(slug: string): Article | null {
+  const filePath = path.join(contentDirectory, 'resources', `${slug}.mdx`);
+
+  if (!fs.existsSync(filePath)) return null;
+
+  const fileContents = fs.readFileSync(filePath, 'utf8');
+  const { data, content } = matter(fileContents);
+
+  return {
+    slug,
+    title: data.title || 'Untitled',
+    description: data.description || '',
+    date: data.date || new Date().toISOString(),
+    type: data.type || 'article',
+    industry: 'General',
+    industrySlug: 'general',
+    thumbnail: data.thumbnail,
+    videoUrl: data.videoUrl,
+    downloadUrl: data.downloadUrl,
+    featured: data.featured || false,
+    author: data.author,
+    readTime: data.readTime,
+    ctaKeyword: data.ctaKeyword,
+    content,
+  };
+}
+
 export function getAllIndustrySlugs(): string[] {
   return Object.keys(industryMap);
 }
