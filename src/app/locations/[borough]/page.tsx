@@ -70,6 +70,41 @@ export default async function LocationPage({ params }: Props) {
     },
   };
 
+  const boroughName = borough
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://answerone.net' },
+      { '@type': 'ListItem', position: 2, name: 'Locations', item: 'https://answerone.net/locations' },
+      { '@type': 'ListItem', position: 3, name: boroughName, item: `https://answerone.net/locations/${borough}` },
+    ],
+  };
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: locationContent.title,
+    description: locationContent.description,
+    datePublished: locationContent.date,
+    author: {
+      '@type': 'Organization',
+      name: locationContent.author || 'AnswerOne Team',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'AnswerOne',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://answerone.net/images/logo.webp',
+      },
+    },
+  };
+
   return (
     <div className="min-h-screen font-sans">
       <PageHeader />
@@ -77,6 +112,14 @@ export default async function LocationPage({ params }: Props) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
         />
         <section className="py-12 lg:py-16 bg-white">
           <div className="container mx-auto px-4 max-w-4xl">

@@ -91,9 +91,22 @@ const capabilities = [
   }
 ];
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://answerone.net" },
+    { "@type": "ListItem", position: 2, name: "Capabilities", item: "https://answerone.net/capabilities" },
+  ],
+};
+
 export default function CapabilitiesPage() {
   return (
     <div className="min-h-screen font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <PageHeader />
       <main id="main-content">
         <section className="bg-brand-red text-white py-16 lg:py-24">

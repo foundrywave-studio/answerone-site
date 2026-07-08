@@ -10,9 +10,22 @@ export const metadata: Metadata = {
   },
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://answerone.net" },
+    { "@type": "ListItem", position: 2, name: "About", item: "https://answerone.net/about" },
+  ],
+};
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <PageHeader />
       <main id="main-content">
       {/* Hero Section */}

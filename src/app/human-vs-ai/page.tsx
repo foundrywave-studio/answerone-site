@@ -135,7 +135,19 @@ export default function HumanVsAiPage() {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto prose prose-lg">
               <MDXRemote source={article.content} components={mdxComponents} />
-              
+
+              <div className="mt-12">
+                <h2 className="text-2xl font-bold mb-6 text-gray-900">Frequently Asked Questions</h2>
+                <div className="space-y-6">
+                  {faqSchema.mainEntity.map((qa) => (
+                    <div key={qa.name}>
+                      <h3 className="text-lg font-bold text-gray-900 mb-2">{qa.name}</h3>
+                      <p className="text-gray-700">{qa.acceptedAnswer.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               <div className="mt-12 p-8 bg-gray-50 rounded-lg border-l-4 border-brand-red">
                 <h3 className="text-2xl font-bold mb-4 text-gray-900">
                   Ready to Try a {ctaKeyword}?

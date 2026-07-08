@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 
 export const metadata: Metadata = {
@@ -80,8 +79,7 @@ const landingPageSchema = {
 export default function SpringOfferLandingPage() {
   return (
     <div className="min-h-screen font-sans">
-      <Script
-        id="landing-page-schema"
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(landingPageSchema) }}
       />
