@@ -47,21 +47,24 @@ export default function PageHeader() {
               About
               <span className={`text-xs transition-transform ${aboutOpen ? 'rotate-180' : ''}`}>▼</span>
             </button>
-            {aboutOpen && (
-              <div className="absolute top-full left-0 pt-2 w-48 z-[100]">
-                <div className="bg-brand-red border border-white rounded shadow-lg py-2">
-                  <Link href="/the-answerone-way" className="block px-4 py-2 hover:opacity-80 transition">
-                    Why AnswerOne
-                  </Link>
-                  <Link href="/locations" className="block px-4 py-2 hover:opacity-80 transition">
-                    Areas We Serve
-                  </Link>
-                  <Link href="/about" className="block px-4 py-2 hover:opacity-80 transition">
-                    About AnswerOne
-                  </Link>
-                </div>
+            {/* Always rendered in the DOM (not conditionally mounted) so these links exist in the
+                static-exported HTML regardless of hover state — a JS-gated `{aboutOpen && ...}` here
+                previously meant /the-answerone-way, /locations, and /about had zero crawlable nav links. */}
+            <div
+              className={`absolute top-full left-0 pt-2 w-48 z-[100] ${aboutOpen ? '' : 'opacity-0 invisible pointer-events-none'}`}
+            >
+              <div className="bg-brand-red border border-white rounded shadow-lg py-2">
+                <Link href="/the-answerone-way" className="block px-4 py-2 hover:opacity-80 transition">
+                  Why AnswerOne
+                </Link>
+                <Link href="/locations" className="block px-4 py-2 hover:opacity-80 transition">
+                  Areas We Serve
+                </Link>
+                <Link href="/about" className="block px-4 py-2 hover:opacity-80 transition">
+                  About AnswerOne
+                </Link>
               </div>
-            )}
+            </div>
           </div>
           
           <Link href="/contact" className="hover:opacity-80 transition">Contact</Link>
