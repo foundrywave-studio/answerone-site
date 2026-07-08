@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Calendar, User, Clock } from 'lucide-react';
@@ -106,46 +107,62 @@ export default async function ResourceDetailPage({ params }: Props) {
       />
       <PageHeader />
       <main id="main-content">
-        <section className="bg-brand-red text-white py-12 lg:py-16">
+        <section className="bg-brand-red text-white py-12 lg:py-16 overflow-hidden">
           <div className="container mx-auto px-4">
-            <nav className="flex items-center gap-2 text-sm mb-6 text-white/80">
-              <Link href="/" className="hover:text-white">Home</Link>
-              <span>/</span>
-              <Link href="/resources" className="hover:text-white">Resources</Link>
-              <span>/</span>
-              <span className="text-white">{resource.title}</span>
-            </nav>
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <nav className="flex items-center gap-2 text-sm mb-6 text-white/80">
+                  <Link href="/" className="hover:text-white">Home</Link>
+                  <span>/</span>
+                  <Link href="/resources" className="hover:text-white">Resources</Link>
+                  <span>/</span>
+                  <span className="text-white">{resource.title}</span>
+                </nav>
 
-            <h1 className="text-3xl lg:text-5xl font-bold mb-6">
-              {resource.title}
-            </h1>
-            <p className="text-lg text-white/90 max-w-3xl">
-              {resource.description}
-            </p>
+                <h1 className="text-3xl lg:text-5xl font-bold mb-6 leading-tight">
+                  {resource.title}
+                </h1>
+                <p className="text-lg text-white/90 mb-8 leading-relaxed">
+                  {resource.description}
+                </p>
 
-            <div className="flex flex-wrap items-center gap-6 text-white/90 mt-6">
-              {resource.author && (
-                <div className="flex items-center gap-2">
-                  <User size={18} />
-                  <span>{resource.author}</span>
+                <div className="flex flex-wrap items-center gap-6 text-white/90">
+                  {resource.author && (
+                    <div className="flex items-center gap-2">
+                      <User size={18} />
+                      <span>{resource.author}</span>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-2">
+                    <Calendar size={18} />
+                    <span>
+                      {new Date(resource.date).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                      })}
+                    </span>
+                  </div>
+                  {resource.readTime && (
+                    <div className="flex items-center gap-2">
+                      <Clock size={18} />
+                      <span>{resource.readTime}</span>
+                    </div>
+                  )}
                 </div>
-              )}
-              <div className="flex items-center gap-2">
-                <Calendar size={18} />
-                <span>
-                  {new Date(resource.date).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                </span>
               </div>
-              {resource.readTime && (
-                <div className="flex items-center gap-2">
-                  <Clock size={18} />
-                  <span>{resource.readTime}</span>
-                </div>
-              )}
+
+              <div className="flex justify-center lg:justify-end">
+                <Image
+                  src={resource.thumbnail || '/images/team-collaboration.webp'}
+                  alt={resource.title}
+                  width={600}
+                  height={500}
+                  className="w-full max-w-lg h-auto rounded-lg"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
             </div>
           </div>
         </section>
