@@ -4,11 +4,16 @@
 /index / 301
 
 # Legacy site redirects (pre-Next.js migration, from Search Console 404 reports)
-/Services /services 301
+# Note: /Services previously redirected to /services; corrected to /capabilities per
+# Phase 0 indexation review (docs/seo/answerone-phase-0.md) using GSC/Ahrefs data.
+/Services /capabilities 301
 /who_we_serve /industry 301
 /who_we_serve/tag/Live%20answering%20service%20for%20law%20firms /industry/legal 301
 /who_we_serve/tag/Law%20firm%20call%20answering%20service /industry/legal 301
 /post/law-firms-attorneys /industry/legal 301
+/month /capabilities 301
+/article-1492 / 301
+/article / 301
 
 # Catch-all for www to non-www (requires Cloudflare Page Rule or worker)
 # For www redirects, use Cloudflare dashboard:
