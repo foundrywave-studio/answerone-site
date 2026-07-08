@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import PageHeader from '@/components/PageHeader';
 import PageFooter from '@/components/PageFooter';
@@ -92,41 +93,57 @@ export default function HumanVsAiPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
 
-        <section className="bg-brand-red text-white py-12 lg:py-16">
+        <section className="bg-brand-red text-white py-12 lg:py-16 overflow-hidden">
           <div className="container mx-auto px-4">
-            <nav className="flex items-center gap-2 text-sm mb-6 text-white/80">
-              <Link href="/" className="hover:text-white">Home</Link>
-              <span>/</span>
-              <span className="text-white">Human vs AI</span>
-            </nav>
-            
-            <h1 className="text-3xl lg:text-5xl font-bold mb-6 animate-fade-in-up">
-              {article.title}
-            </h1>
-            
-            <div className="flex flex-wrap items-center gap-6 text-white/90">
-              {article.author && (
-                <div className="flex items-center gap-2">
-                  <User size={18} />
-                  <span>{article.author}</span>
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div>
+                <nav className="flex items-center gap-2 text-sm mb-6 text-white/80">
+                  <Link href="/" className="hover:text-white">Home</Link>
+                  <span>/</span>
+                  <span className="text-white">Human vs AI</span>
+                </nav>
+
+                <h1 className="text-3xl lg:text-5xl font-bold mb-6 leading-tight">
+                  {article.title}
+                </h1>
+
+                <div className="flex flex-wrap items-center gap-6 text-white/90">
+                  {article.author && (
+                    <div className="flex items-center gap-2">
+                      <User size={18} />
+                      <span>{article.author}</span>
+                    </div>
+                  )}
+                  <div className="flex items-center gap-2">
+                    <Calendar size={18} />
+                    <span>
+                      {new Date(article.date).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                      })}
+                    </span>
+                  </div>
+                  {article.readTime && (
+                    <div className="flex items-center gap-2">
+                      <Clock size={18} />
+                      <span>{article.readTime}</span>
+                    </div>
+                  )}
                 </div>
-              )}
-              <div className="flex items-center gap-2">
-                <Calendar size={18} />
-                <span>
-                  {new Date(article.date).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                  })}
-                </span>
               </div>
-              {article.readTime && (
-                <div className="flex items-center gap-2">
-                  <Clock size={18} />
-                  <span>{article.readTime}</span>
-                </div>
-              )}
+
+              <div className="flex justify-center lg:justify-end">
+                <Image
+                  src={article.thumbnail || '/images/human-vs-ai-hero.webp'}
+                  alt={article.title}
+                  width={600}
+                  height={500}
+                  className="w-full max-w-lg h-auto rounded-lg"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </div>
             </div>
           </div>
         </section>
