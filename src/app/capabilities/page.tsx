@@ -13,6 +13,21 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Better Than AI: Discover AnswerOne\'s Human Answering Capabilities',
     description: 'Stop losing leads to bots. Explore our 24/7 live reception, secure medical triage, and real-time scheduling solutions.',
+    type: 'website',
+    images: [
+      {
+        url: 'https://answerone.net/images/og-image-v2.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'AnswerOne - Professional Answering Service',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Better Than AI: Discover AnswerOne\'s Human Answering Capabilities',
+    description: 'Stop losing leads to bots. Explore our 24/7 live reception, secure medical triage, and real-time scheduling solutions.',
+    images: ['https://answerone.net/images/og-image-v2.jpg'],
   },
 };
 

@@ -11,6 +11,25 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://answerone.net/the-answerone-way",
   },
+  openGraph: {
+    title: 'The AnswerOne Way: Human Standards & Quality Excellence',
+    description: 'Discover our rigorous training, quality assurance, and disaster recovery systems that ensure operational trust.',
+    type: 'website',
+    images: [
+      {
+        url: 'https://answerone.net/images/og-image-v2.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'AnswerOne - Professional Answering Service',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'The AnswerOne Way: Human Standards & Quality Excellence',
+    description: 'Discover our rigorous training, quality assurance, and disaster recovery systems that ensure operational trust.',
+    images: ['https://answerone.net/images/og-image-v2.jpg'],
+  },
 };
 
 const breadcrumbSchema = {

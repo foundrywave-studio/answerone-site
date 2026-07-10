@@ -1,8 +1,29 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  title: "Plans & Pricing | AnswerOne 24/7 Live Answering Service",
+  description: "Compare AnswerOne's 24/7 live answering service plans, from Basic to Growth, with transparent per-minute pricing.",
   alternates: {
     canonical: "https://answerone.net/services",
+  },
+  openGraph: {
+    title: "Plans & Pricing | AnswerOne 24/7 Live Answering Service",
+    description: "Compare AnswerOne's 24/7 live answering service plans, from Basic to Growth, with transparent per-minute pricing.",
+    type: "website",
+    images: [
+      {
+        url: "https://answerone.net/images/og-image-v2.jpg",
+        width: 1200,
+        height: 630,
+        alt: "AnswerOne - Professional Answering Service",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Plans & Pricing | AnswerOne 24/7 Live Answering Service",
+    description: "Compare AnswerOne's 24/7 live answering service plans, from Basic to Growth, with transparent per-minute pricing.",
+    images: ["https://answerone.net/images/og-image-v2.jpg"],
   },
 };
 

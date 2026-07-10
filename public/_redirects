@@ -14,6 +14,8 @@
 /month /capabilities 301
 /article-1492 / 301
 /article / 301
+/medical /industry/healthcare 301
+/industries /industry 301
 
 # Catch-all for www to non-www (requires Cloudflare Page Rule or worker)
 # For www redirects, use Cloudflare dashboard:

@@ -110,6 +110,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
         <link rel="dns-prefetch" href="https://app.smallbiz.com" />
+        <script src="https://analytics.ahrefs.com/analytics.js" data-key="bKIXrOxyIn9C+5ST35SilA" async></script>
       </head>
       <body suppressHydrationWarning className="antialiased">
         <script

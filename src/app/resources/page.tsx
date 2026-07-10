@@ -10,6 +10,25 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://answerone.net/resources',
   },
+  openGraph: {
+    title: 'Resources | AnswerOne',
+    description: 'Guides and articles on choosing, evaluating, and getting the most out of a live telephone answering service.',
+    type: 'website',
+    images: [
+      {
+        url: 'https://answerone.net/images/og-image-v2.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'AnswerOne - Professional Answering Service',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Resources | AnswerOne',
+    description: 'Guides and articles on choosing, evaluating, and getting the most out of a live telephone answering service.',
+    images: ['https://answerone.net/images/og-image-v2.jpg'],
+  },
 };
 
 const breadcrumbSchema = {
