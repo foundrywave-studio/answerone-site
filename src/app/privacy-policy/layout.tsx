@@ -1,8 +1,29 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  title: "Privacy Policy | AnswerOne",
+  description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information.",
   alternates: {
     canonical: "https://answerone.net/privacy-policy",
+  },
+  openGraph: {
+    title: "Privacy Policy | AnswerOne",
+    description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information.",
+    type: "website",
+    images: [
+      {
+        url: "https://answerone.net/images/og-image-v2.jpg",
+        width: 1200,
+        height: 630,
+        alt: "AnswerOne - Professional Answering Service",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | AnswerOne",
+    description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information.",
+    images: ["https://answerone.net/images/og-image-v2.jpg"],
   },
 };
 

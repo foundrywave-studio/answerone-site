@@ -11,6 +11,25 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://answerone.net/locations",
   },
+  openGraph: {
+    title: 'NYC Answering Services by Borough | AnswerOne',
+    description: 'Local NYC answering service with borough-specific expertise. Manhattan to Staten Island—24/7 human-powered support for your neighborhood.',
+    type: 'website',
+    images: [
+      {
+        url: 'https://answerone.net/images/og-image-v2.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'AnswerOne - Professional Answering Service',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'NYC Answering Services by Borough | AnswerOne',
+    description: 'Local NYC answering service with borough-specific expertise. Manhattan to Staten Island—24/7 human-powered support for your neighborhood.',
+    images: ['https://answerone.net/images/og-image-v2.jpg'],
+  },
 };
 
 const breadcrumbSchema = {

@@ -11,6 +11,25 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://answerone.net/industry",
   },
+  openGraph: {
+    title: 'Industry-Specific Answering Solutions | AnswerOne',
+    description: 'Human-powered answering services tailored for healthcare, legal, home services, and small businesses. Discover your solution.',
+    type: 'website',
+    images: [
+      {
+        url: 'https://answerone.net/images/og-image-v2.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'AnswerOne - Professional Answering Service',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Industry-Specific Answering Solutions | AnswerOne',
+    description: 'Human-powered answering services tailored for healthcare, legal, home services, and small businesses. Discover your solution.',
+    images: ['https://answerone.net/images/og-image-v2.jpg'],
+  },
 };
 
 const breadcrumbSchema = {

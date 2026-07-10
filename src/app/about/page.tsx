@@ -5,8 +5,29 @@ import ContactButton from "@/components/ContactButton";
 import Image from "next/image";
 
 export const metadata: Metadata = {
+  title: "About AnswerOne | 24/7 Live Answering Service Since 1967",
+  description: "Learn about AnswerOne's 50+ year history, award-winning team, and mission to bring the human touch back to customer service.",
   alternates: {
     canonical: "https://answerone.net/about",
+  },
+  openGraph: {
+    title: "About AnswerOne | 24/7 Live Answering Service Since 1967",
+    description: "Learn about AnswerOne's 50+ year history, award-winning team, and mission to bring the human touch back to customer service.",
+    type: "website",
+    images: [
+      {
+        url: "https://answerone.net/images/og-image-v2.jpg",
+        width: 1200,
+        height: 630,
+        alt: "AnswerOne - Professional Answering Service",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About AnswerOne | 24/7 Live Answering Service Since 1967",
+    description: "Learn about AnswerOne's 50+ year history, award-winning team, and mission to bring the human touch back to customer service.",
+    images: ["https://answerone.net/images/og-image-v2.jpg"],
   },
 };
 

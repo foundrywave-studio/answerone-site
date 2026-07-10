@@ -18,6 +18,21 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Human vs AI Answering Services | AnswerOne',
     description: "Human Voice vs. AI: Discover why 67% of callers hang up on machines and how AnswerOne's live agents capture the leads that automated systems lose.",
+    type: 'article',
+    images: [
+      {
+        url: 'https://answerone.net/images/og-image-v2.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'AnswerOne - Professional Answering Service',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Human vs AI Answering Services | AnswerOne',
+    description: "Human Voice vs. AI: Discover why 67% of callers hang up on machines and how AnswerOne's live agents capture the leads that automated systems lose.",
+    images: ['https://answerone.net/images/og-image-v2.jpg'],
   },
 };
 
