@@ -5,7 +5,7 @@ const nextConfig = {
     tsconfigPath: './tsconfig.json',
   },
   compress: true,
-  productionBrowserSourceMaps: false,
+  productionBrowserSourceMaps: true,
   experimental: {
     optimizeCss: false,
     optimizePackageImports: ['lucide-react'],
