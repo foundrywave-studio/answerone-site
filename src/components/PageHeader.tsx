@@ -22,10 +22,10 @@ export default function PageHeader() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center">
           <Image
-            src="/images/logo.webp"
+            src="/images/logo.svg"
             alt="AnswerOne logo"
-            width={295}
-            height={38}
+            width={404}
+            height={50}
             style={{ width: 'auto', height: '48px' }}
             priority
             sizes="180px"

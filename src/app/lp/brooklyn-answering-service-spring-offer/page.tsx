@@ -88,10 +88,10 @@ export default function SpringOfferLandingPage() {
         <div className="container mx-auto px-4 flex items-center justify-between">
           <Link href="/">
             <Image
-              src="/images/logo.webp"
+              src="/images/logo.svg"
               alt="AnswerOne"
-              width={295}
-              height={38}
+              width={404}
+              height={50}
               className="h-10 w-auto"
               priority
             />
