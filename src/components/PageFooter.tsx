@@ -35,10 +35,10 @@ export default function PageFooter() {
 
           <div className="text-center">
             <Image
-              src="/images/logo.webp"
+              src="/images/logo.svg"
               alt="AnswerOne logo"
-              width={295}
-              height={38}
+              width={404}
+              height={50}
               className="mx-auto mb-4 h-12 w-auto"
               loading="lazy"
             />
