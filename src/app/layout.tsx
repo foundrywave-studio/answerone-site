@@ -128,11 +128,6 @@ export default function RootLayout({
           strategy="lazyOnload"
         />
         <Script
-          src="//unpkg.com/same-runtime/dist/index.global.js"
-          strategy="lazyOnload"
-          crossOrigin="anonymous"
-        />
-        <Script
           src="https://analytics.ahrefs.com/analytics.js"
           data-key="bKIXrOxyIn9C+5ST35SilA"
           strategy="lazyOnload"
