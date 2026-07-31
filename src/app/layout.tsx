@@ -106,10 +106,12 @@ export default function RootLayout({
       <head suppressHydrationWarning>
         <link rel="preconnect" href="https://backend.leadconnectorhq.com" />
 
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+        {/* GA4 is now delivered via Cloudflare Zaraz — no direct GTM/GA4 prefetch needed */}
         <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
         <link rel="dns-prefetch" href="https://app.smallbiz.com" />
+        {/* Zaraz script — injected by Cloudflare edge automatically when proxied;
+            included here as an explicit fallback per Cloudflare docs */}
+        <script src="/cdn-cgi/zaraz/i.js" referrerPolicy="origin" />
       </head>
       <body suppressHydrationWarning className="antialiased">
         <script
@@ -119,22 +121,7 @@ export default function RootLayout({
         <ClientBody>{children}</ClientBody>
         <ScrollToTop />
 
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-5SJ1YK0EEV"
-          strategy="lazyOnload"
-        />
-        <Script
-          id="gtag-init"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-5SJ1YK0EEV');
-            `,
-          }}
-        />
+        {/* GA4 tracking is handled by Cloudflare Zaraz — direct gtag scripts removed */}
         <Script
           src="https://app.smallbiz.com/js/external-tracking.js"
           data-tracking-id="tk_7be47e69d9f14285816a3c70c5926f80"
