@@ -127,11 +127,7 @@ export default function RootLayout({
           data-tracking-id="tk_7be47e69d9f14285816a3c70c5926f80"
           strategy="lazyOnload"
         />
-        <Script
-          src="https://analytics.ahrefs.com/analytics.js"
-          data-key="bKIXrOxyIn9C+5ST35SilA"
-          strategy="lazyOnload"
-        />
+        {/* Ahrefs analytics — delivered via Cloudflare Zaraz custom HTML tool */}
       </body>
     </html>
   );
