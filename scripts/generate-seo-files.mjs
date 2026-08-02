@@ -71,20 +71,37 @@ const STATIC_PAGES = [
     file: 'services/page.tsx',
   },
   {
-    route: '/lp/brooklyn-answering-service-spring-offer',
-    title: 'Spring Offer: 1 Free Week of Live Answering',
-    description: 'Brooklyn answering service promotional landing page.',
-    priority: '0.7',
-    changefreq: 'monthly',
-    file: 'lp/brooklyn-answering-service-spring-offer/page.tsx',
-  },
-  {
     route: '/resources',
     title: 'Resources',
     description: 'Guides and articles on choosing, evaluating, and getting the most out of a live answering service.',
     priority: '0.7',
     changefreq: 'monthly',
     file: 'resources/page.tsx',
+  },
+  {
+    route: '/pricing',
+    title: 'Answering Service Pricing',
+    description: 'AnswerOne plan structure and what drives monthly cost.',
+    contentFile: 'pricing/index.mdx',
+    priority: '0.95',
+    changefreq: 'monthly',
+    file: 'pricing/page.tsx',
+  },
+  {
+    route: '/get-started',
+    title: 'Get Started With AnswerOne',
+    description: 'Start live 24/7 answering: script, escalation rules, and message delivery set up before you go live.',
+    priority: '0.9',
+    changefreq: 'monthly',
+    file: 'get-started/page.tsx',
+  },
+  {
+    route: '/free-trial',
+    title: 'Free Trial',
+    description: 'Try AnswerOne free. Live US-based receptionists, no contract.',
+    priority: '0.9',
+    changefreq: 'monthly',
+    file: 'free-trial/page.tsx',
   },
   {
     route: '/privacy-policy',
@@ -115,6 +132,14 @@ const DYNAMIC_SECTIONS = [
   { route: '/industry', contentDir: 'industries', mode: 'subdirs', hubPriority: '0.9', detailPriority: '0.85' },
   { route: '/locations', contentDir: 'locations', mode: 'siblings', hubPriority: '0.9', detailPriority: '0.8' },
   { route: '/the-answerone-way', contentDir: 'the-answerone-way', mode: 'siblings', hubPriority: '0.9', detailPriority: '0.85' },
+];
+
+// Content sections whose detail pages are sibling .mdx files but which have no
+// hub route of their own (unlike DYNAMIC_SECTIONS). /answering-service and
+// /compare exist only as dynamic segments -- there is no /answering-service page.
+const FLAT_CONTENT_SECTIONS = [
+  { route: '/answering-service', contentDir: 'answering-service', priority: '0.9' },
+  { route: '/compare', contentDir: 'compare', priority: '0.85' },
 ];
 
 function getLastMod(absPath) {
@@ -216,16 +241,51 @@ function buildIndustryArticleRoutes() {
   return routes;
 }
 
+function buildFlatSectionRoutes() {
+  const routes = [];
+
+  for (const section of FLAT_CONTENT_SECTIONS) {
+    const sectionDir = path.join(CONTENT_DIR, section.contentDir);
+    if (!fs.existsSync(sectionDir)) continue;
+
+    const files = fs.readdirSync(sectionDir)
+      .filter((f) => f.endsWith('.mdx') && f !== 'index.mdx');
+
+    for (const f of files) {
+      const slug = f.replace(/\.mdx$/, '');
+      const absFile = path.join(sectionDir, f);
+      const data = readFrontmatter(absFile);
+      const route = `${section.route}/${slug}`;
+      routes.push({
+        loc: `${CANONICAL_DOMAIN}${route}`,
+        path: route,
+        title: data.title || route,
+        description: data.description || '',
+        lastmod: getLastMod(absFile),
+        changefreq: 'monthly',
+        priority: section.priority,
+      });
+    }
+  }
+
+  return routes;
+}
+
 function buildRoutes() {
   const routes = [];
 
   for (const page of STATIC_PAGES) {
     const absFile = path.join(APP_DIR, page.file);
+    // Pages whose copy lives in MDX source their title/description from the
+    // frontmatter, so the sitemap and the page itself cannot drift apart.
+    const fm = page.contentFile
+      ? readFrontmatter(path.join(CONTENT_DIR, page.contentFile))
+      : null;
     routes.push({
       loc: `${CANONICAL_DOMAIN}${page.route}`,
       path: page.route,
-      title: page.title,
-      description: page.description,
+      title: fm?.title || page.title,
+      description: fm?.description || page.description,
       lastmod: getLastMod(absFile),
       changefreq: page.changefreq,
       priority: page.priority,
@@ -270,6 +330,7 @@ function buildRoutes() {
     }
   }
 
+  routes.push(...buildFlatSectionRoutes());
   routes.push(...buildResourceRoutes());
   routes.push(...buildIndustryArticleRoutes());
 
@@ -329,6 +390,8 @@ function buildLlmsTxt(routes) {
   const locations = routes.filter((r) => r.path === '/locations' || r.path.startsWith('/locations/'));
   const theWay = routes.filter((r) => r.path === '/the-answerone-way' || r.path.startsWith('/the-answerone-way/'));
   const resources = routes.filter((r) => r.path === '/resources' || r.path.startsWith('/resources/'));
+  const verticals = routes.filter((r) => r.path.startsWith('/answering-service/'));
+  const comparisons = routes.filter((r) => r.path.startsWith('/compare/'));
 
   return `# AnswerOne
 
@@ -339,6 +402,16 @@ This file lists the pages most relevant to AI assistants and answer engines summ
 ## Company
 
 ${['/', '/about', '/capabilities', '/services', '/features', '/contact'].map((p) => link(byPath[p])).join('\n')}
+
+## Answering Service by Industry
+
+Vertical-specific coverage: what AnswerOne handles, how calls are triaged, and what each industry pays.
+
+${verticals.map(link).join('\n')}
+
+## Pricing, Plans & Comparisons
+
+${[byPath['/pricing'], ...comparisons, byPath['/get-started'], byPath['/free-trial']].filter(Boolean).map(link).join('\n')}
 
 ## Human vs AI
 

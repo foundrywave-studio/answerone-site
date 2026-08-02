@@ -13,6 +13,23 @@ This file lists the pages most relevant to AI assistants and answer engines summ
 - [Features](https://answerone.net/features): Feature-by-feature breakdown of the AnswerOne live answering service.
 - [Contact AnswerOne](https://answerone.net/contact): How to reach AnswerOne.
 
+## Answering Service by Industry
+
+Vertical-specific coverage: what AnswerOne handles, how calls are triaged, and what each industry pays.
+
+- [Answering Service for Heating Oil & Burner Service | NYC](https://answerone.net/answering-service/heating-oil-burner-service): 24/7 answering service for heating oil delivery companies and oil burner repair. No-heat emergency dispatch across Brooklyn, Queens, and Staten Island.
+- [HVAC & Home Services Answering Service | AnswerOne](https://answerone.net/answering-service/hvac-home-services): Plumbing answering service with call dispatch pricing for HVAC and home services contractors. 24/7 live answering and emergency triage in NYC.
+- [24/7 Answering Service for Law Firms | AnswerOne](https://answerone.net/answering-service/law-firms): The best 24/7 answering service for law firms: live legal intake, conflict screening, and after hours coverage for solo attorneys in NYC.
+- [Medical & Dental Answering Service | HIPAA-Trained](https://answerone.net/answering-service/medical-dental): Answering service for medical office HIPAA compliant pricing. 24/7 HIPAA-trained operators handle after hours patient calls for NYC practices.
+- [Answering Service for Property Management | AnswerOne](https://answerone.net/answering-service/property-management): After hours answering service for property management: 24/7 tenant hotline and emergency maintenance answering for apartment complexes and HOAs.
+
+## Pricing, Plans & Comparisons
+
+- [Answering Service Pricing | AnswerOne](https://answerone.net/pricing): AnswerOne 24/7 live answering service pricing. Month-to-month plans, no contracts, no automated phone trees. See what drives cost per month.
+- [Ruby Receptionist Alternative | AnswerOne Compared](https://answerone.net/compare/ruby-alternative): Ruby Receptionist vs AnswerOne pricing compared: plan structure, overage, contract terms, and who actually answers your calls. A cheaper alternative?
+- [Get Started With AnswerOne](https://answerone.net/get-started): Start live 24/7 answering: script, escalation rules, and message delivery set up before you go live.
+- [Free Trial](https://answerone.net/free-trial): Try AnswerOne free. Live US-based receptionists, no contract.
+
 ## Human vs AI
 
 Data and analysis on why human-answered calls outperform automated/AI answering for lead conversion and patient safety.
