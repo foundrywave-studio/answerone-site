@@ -17,6 +17,10 @@
 /medical /industry/healthcare 301
 /industries /industry 301
 
+# Retired campaign landing pages (see answerone-wave1-open-items-v4.md, W1-D03).
+# 301 rather than delete so any earned links keep their equity.
+/lp/brooklyn-answering-service-spring-offer /free-trial 301
+
 # Catch-all for www to non-www (requires Cloudflare Page Rule or worker)
 # For www redirects, use Cloudflare dashboard:
 # 1. Go to Page Rules in Cloudflare dashboard

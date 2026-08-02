@@ -1,12 +1,19 @@
 'use client';
 
 import { useState } from 'react';
+import { OFFERS, DEFAULT_OFFER, type OfferVariant } from '@/lib/offers';
 
 interface LeadCaptureFormProps {
   idPrefix?: string;
+  /** Trial offer arm this form advertises (W1-D03). */
+  offer?: OfferVariant;
 }
 
-export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProps) {
+export default function LeadCaptureForm({
+  idPrefix = 'lp',
+  offer = DEFAULT_OFFER,
+}: LeadCaptureFormProps) {
+  const copy = OFFERS[offer];
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -32,7 +39,7 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
           email: formData.email,
           company: formData.company,
           phone: formData.phone,
-          message: `30-Day Free Trial Lead\nEst. Monthly Call Volume: ${formData.callVolume}`,
+          message: `Lead — offer arm: ${offer}\nEst. Monthly Call Volume: ${formData.callVolume}`,
         }),
       });
 
@@ -59,9 +66,7 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
       <div className="bg-white rounded-lg shadow-2xl p-8 text-center">
         <div className="text-green-600 text-5xl mb-4">✓</div>
         <h3 className="text-2xl font-bold text-gray-900 mb-2">You&apos;re All Set!</h3>
-        <p className="text-gray-600 mb-4">
-          A member of our team will reach out within 1 business hour to get your free 30 days started.
-        </p>
+        <p className="text-gray-600 mb-4">{copy.confirmation}</p>
         <p className="text-sm text-gray-500">
           Can&apos;t wait? Call us now at{' '}
           <a href="tel:17187488888" className="text-brand-red font-bold">(718) 748-8888</a>
@@ -72,8 +77,8 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
 
   return (
     <div className="bg-white rounded-lg shadow-2xl p-8">
-      <h3 className="text-2xl font-bold text-gray-900 mb-1">Start Your Free 30 Days in 60 Seconds.</h3>
-      <p className="text-gray-500 text-sm mb-6">No credit card required for your free 30-day trial.</p>
+      <h3 className="text-2xl font-bold text-gray-900 mb-1">{copy.heading}</h3>
+      <p className="text-gray-500 text-sm mb-6">{copy.subhead}</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (

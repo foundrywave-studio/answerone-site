@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { OFFERS, type OfferVariant } from '@/lib/offers';
 
 interface ClusterCtaProps {
   heading: string;
@@ -6,6 +7,11 @@ interface ClusterCtaProps {
   /** Pricing pages may use /free-trial as the primary CTA. */
   href?: string;
   label?: string;
+  /**
+   * Trial offer arm for this page (W1-D03). Assigned at build time so the
+   * offer is present in the static HTML that answer engines actually read.
+   */
+  offer?: OfferVariant;
 }
 
 export default function ClusterCta({
@@ -13,7 +19,9 @@ export default function ClusterCta({
   body,
   href = '/get-started',
   label = 'Get Started',
+  offer,
 }: ClusterCtaProps) {
+  const offerLabel = offer ? OFFERS[offer].ctaLabel : null;
   return (
     <section className="py-12 lg:py-16 bg-brand-black text-white">
       <div className="container mx-auto px-4 max-w-4xl text-center">
@@ -24,7 +32,7 @@ export default function ClusterCta({
             href={href}
             className="inline-block bg-brand-red text-white px-8 py-4 font-bold hover:bg-opacity-90 transition uppercase"
           >
-            {label}
+            {offerLabel ?? label}
           </Link>
           <a
             href="tel:17187488888"
