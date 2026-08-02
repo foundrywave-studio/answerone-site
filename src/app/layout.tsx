@@ -56,6 +56,46 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://answerone.net"),
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "LocalBusiness"],
+  "name": "AnswerOne, Inc.",
+  "url": "https://answerone.net",
+  "logo": "https://answerone.net/images/logo.webp",
+  "description": "AnswerOne brings the human touch back to customer service with friendly, professional receptionists available 24/7 from our New York call center. Serving businesses for over 50 years.",
+  "foundingDate": "1967",
+  "telephone": "+1-718-748-8888",
+  "email": "info@answerone.net",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "7014 13th Avenue",
+    "addressLocality": "Brooklyn",
+    "addressRegion": "NY",
+    "postalCode": "11228",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    "Brooklyn", "Manhattan", "Queens", "Bronx", "Staten Island", "New York City", "New York State"
+  ],
+  "priceRange": "$$",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-718-748-8888",
+    "contactType": "customer service",
+    "availableLanguage": ["English", "Spanish"],
+    "hoursAvailable": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  },
+  "sameAs": [
+    "https://www.facebook.com/AnswerOne.NY",
+    "https://www.linkedin.com/company/answerone"
+  ]
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -66,80 +106,28 @@ export default function RootLayout({
       <head suppressHydrationWarning>
         <link rel="preconnect" href="https://backend.leadconnectorhq.com" />
 
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+        {/* GA4 is now delivered via Cloudflare Zaraz — no direct GTM/GA4 prefetch needed */}
         <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
         <link rel="dns-prefetch" href="https://app.smallbiz.com" />
+        {/* Zaraz script — injected by Cloudflare edge automatically when proxied;
+            included here as an explicit fallback per Cloudflare docs */}
+        <script src="/cdn-cgi/zaraz/i.js" referrerPolicy="origin" />
       </head>
       <body suppressHydrationWarning className="antialiased">
-        {/* Sitewide Organization schema (LLM content cluster spec, section 5.9).
-            Per-page Service and FAQPage schema is emitted by the route files. */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              name: 'AnswerOne, Inc.',
-              legalName: 'AnswerOne, Inc.',
-              url: 'https://answerone.net',
-              logo: 'https://answerone.net/images/logo.webp',
-              foundingDate: '1967',
-              description:
-                'Telephone answering service providing 24/7 live, US-based operators to New York businesses since 1967.',
-              telephone: '+1-718-748-8888',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: '7014 13th Avenue',
-                addressLocality: 'Brooklyn',
-                addressRegion: 'NY',
-                postalCode: '11228',
-                addressCountry: 'US',
-              },
-              areaServed: [
-                'Brooklyn',
-                'Manhattan',
-                'Queens',
-                'The Bronx',
-                'Staten Island',
-                'New York City',
-              ],
-              sameAs: [
-                'https://www.facebook.com/AnswerOne.NY',
-                'https://www.linkedin.com/company/answerone',
-              ],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         <ClientBody>{children}</ClientBody>
         <ScrollToTop />
 
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-5SJ1YK0EEV"
-          strategy="lazyOnload"
-        />
-        <Script
-          id="gtag-init"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-5SJ1YK0EEV');
-            `,
-          }}
-        />
+        {/* GA4 tracking is handled by Cloudflare Zaraz — direct gtag scripts removed */}
         <Script
           src="https://app.smallbiz.com/js/external-tracking.js"
           data-tracking-id="tk_7be47e69d9f14285816a3c70c5926f80"
           strategy="lazyOnload"
         />
-        <Script
-          src="//unpkg.com/same-runtime/dist/index.global.js"
-          strategy="lazyOnload"
-          crossOrigin="anonymous"
-        />
+        {/* Ahrefs analytics — delivered via Cloudflare Zaraz custom HTML tool */}
       </body>
     </html>
   );

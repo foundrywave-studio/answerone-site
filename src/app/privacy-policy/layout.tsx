@@ -1,9 +1,39 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  title: "Privacy Policy | AnswerOne",
+  description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information.",
   alternates: {
     canonical: "https://answerone.net/privacy-policy",
   },
+  openGraph: {
+    title: "Privacy Policy | AnswerOne",
+    description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information.",
+    type: "website",
+    images: [
+      {
+        url: "https://answerone.net/images/og-image-v2.jpg",
+        width: 1200,
+        height: 630,
+        alt: "AnswerOne - Professional Answering Service",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | AnswerOne",
+    description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information.",
+    images: ["https://answerone.net/images/og-image-v2.jpg"],
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://answerone.net" },
+    { "@type": "ListItem", position: 2, name: "Privacy Policy", item: "https://answerone.net/privacy-policy" },
+  ],
 };
 
 export default function PrivacyPolicyLayout({
@@ -11,5 +41,13 @@ export default function PrivacyPolicyLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {children}
+    </>
+  );
 }

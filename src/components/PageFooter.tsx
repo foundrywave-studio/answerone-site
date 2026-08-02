@@ -69,16 +69,18 @@ export default function PageFooter() {
 
           <div className="text-center">
             <Image
-              src="/images/logo.webp"
+              src="/images/logo.svg"
               alt="AnswerOne logo"
-              width={295}
-              height={38}
+              width={404}
+              height={50}
               className="mx-auto mb-4 h-12 w-auto"
               loading="lazy"
             />
             <p className="mb-2">7014 13th Avenue, Brooklyn NY 11228</p>
             <p className="mb-4">+1 (718) 748-8888 phone</p>
-            <div className="flex justify-center gap-4">
+            <div className="flex justify-center gap-4 flex-wrap">
+              <Link href="/features" className="hover:underline">Features</Link>
+              <Link href="/resources" className="hover:underline">Resources</Link>
               <Link href="/terms-conditions" className="hover:underline">Terms & Conditions</Link>
               <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link>
             </div>

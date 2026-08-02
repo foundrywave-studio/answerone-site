@@ -49,21 +49,21 @@ export default function MobileMenu() {
       </button>
 
       {/* Mobile Menu Overlay */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-          onClick={closeMenu}
-          aria-hidden="true"
-        />
-      )}
+      <div
+        className={`fixed inset-0 bg-black/50 z-40 lg:hidden ${isOpen ? '' : 'hidden'}`}
+        onClick={closeMenu}
+        aria-hidden="true"
+      />
 
-      {/* Mobile Menu Panel - Only render content when open for accessibility */}
-      {isOpen && (
-        <nav
-          id="mobile-menu"
-          className="fixed top-0 right-0 h-full w-64 bg-brand-red text-white z-50 lg:hidden animate-slide-in"
-          aria-label="Mobile navigation"
-        >
+      {/* Mobile Menu Panel. Always rendered (not conditionally mounted) so its links — including
+          the About submenu's /the-answerone-way, /locations, /about — exist in the static-exported
+          HTML regardless of open state; visibility is CSS-driven via `hidden`/aria-hidden instead. */}
+      <nav
+        id="mobile-menu"
+        className={`fixed top-0 right-0 h-full w-64 bg-brand-red text-white z-50 lg:hidden animate-slide-in ${isOpen ? '' : 'hidden'}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!isOpen}
+      >
           <div className="flex justify-end p-4">
             <button
               onClick={closeMenu}
@@ -106,31 +106,29 @@ export default function MobileMenu() {
                 About
                 <ChevronDown size={18} className={`transition-transform ${aboutOpen ? 'rotate-180' : ''}`} />
               </button>
-              {aboutOpen && (
-                <div className="pl-4 space-y-2">
-                  <Link
-                    href="/the-answerone-way"
-                    className="block py-2 px-4 hover:bg-white/10 rounded transition"
-                    onClick={closeMenu}
-                  >
-                    Why AnswerOne
-                  </Link>
-                  <Link
-                    href="/locations"
-                    className="block py-2 px-4 hover:bg-white/10 rounded transition"
-                    onClick={closeMenu}
-                  >
-                    Areas We Serve
-                  </Link>
-                  <Link
-                    href="/about"
-                    className="block py-2 px-4 hover:bg-white/10 rounded transition"
-                    onClick={closeMenu}
-                  >
-                    About AnswerOne
-                  </Link>
-                </div>
-              )}
+              <div className={`pl-4 space-y-2 ${aboutOpen ? '' : 'hidden'}`}>
+                <Link
+                  href="/the-answerone-way"
+                  className="block py-2 px-4 hover:bg-white/10 rounded transition"
+                  onClick={closeMenu}
+                >
+                  Why AnswerOne
+                </Link>
+                <Link
+                  href="/locations"
+                  className="block py-2 px-4 hover:bg-white/10 rounded transition"
+                  onClick={closeMenu}
+                >
+                  Areas We Serve
+                </Link>
+                <Link
+                  href="/about"
+                  className="block py-2 px-4 hover:bg-white/10 rounded transition"
+                  onClick={closeMenu}
+                >
+                  About AnswerOne
+                </Link>
+              </div>
             </div>
             
             <Link
@@ -156,7 +154,7 @@ export default function MobileMenu() {
               <a href="https://www.linkedin.com/company/answerone" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="LinkedIn">
                 <Linkedin size={24} />
               </a>
-              <a href="https://share.google/Xl6RGeBDy6iRNtLWa" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="Google Business Profile">
+              <a href="https://www.google.com/maps/search/?api=1&query=AnswerOne+Inc%2C+7014+13th+Avenue%2C+Brooklyn%2C+NY+11228" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="Google Business Profile">
                 <MapPin size={24} />
               </a>
               <a href="https://www.bbb.org/us/ny/brooklyn/profile/answering-service/answer-one-0121-2371" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="BBB Profile">
@@ -164,8 +162,7 @@ export default function MobileMenu() {
               </a>
             </div>
           </div>
-        </nav>
-      )}
+      </nav>
     </>
   );
 }

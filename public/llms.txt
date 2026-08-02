@@ -1,0 +1,73 @@
+# AnswerOne
+
+> AnswerOne is a 24/7 live answering service based in New York City, providing US-based human receptionists — no bots, no offshore call centers — to businesses since 1967.
+
+This file lists the pages most relevant to AI assistants and answer engines summarizing or citing AnswerOne. See /robots.txt for crawler access rules.
+
+## Company
+
+- [AnswerOne — 24/7 Live Answering Service](https://answerone.net/): US-based human receptionists answering calls 24/7 for NYC-area businesses since 1967.
+- [About AnswerOne](https://answerone.net/about): Company history and background.
+- [Capabilities](https://answerone.net/capabilities): Full list of AnswerOne service capabilities.
+- [Services & Plans](https://answerone.net/services): AnswerOne service plans.
+- [Features](https://answerone.net/features): Feature-by-feature breakdown of the AnswerOne live answering service.
+- [Contact AnswerOne](https://answerone.net/contact): How to reach AnswerOne.
+
+## Human vs AI
+
+Data and analysis on why human-answered calls outperform automated/AI answering for lead conversion and patient safety.
+
+- [Human vs AI Answering Services: Why Live Operators Still Win](https://answerone.net/human-vs-ai): Human Voice vs. AI: Discover why 67% of callers hang up on machines and how AnswerOne's live agents capture the leads that automated systems lose.
+- [Answering Service ROI: What a Live Receptionist Actually Costs vs. Earns](https://answerone.net/human-vs-ai/answering-service-roi): Stop guessing about ROI: See the real numbers behind live answering services. NYC businesses typically earn $8–$15 for every $1 spent—here's why.
+- [Human Connection as a Growth Engine: Why AI Kills Your Sales Funnel](https://answerone.net/human-vs-ai/business-growth): Stop Losing Leads to AI: A bot can't close a sale, but our live agents can. See how human-powered answering drives 20% higher conversion for small businesses.
+- [Patient Safety & The Human Touch: Why Medical Practices Can't Risk AI](https://answerone.net/human-vs-ai/medical-priority): Patient Safety Over AI: Why medical practices can't risk automated triage. Learn how HIPAA-compliant live agents improve patient care and practice trust.
+- [The Math of a Missed Call: Why 'Saving' on AI Costs You a Fortune](https://answerone.net/human-vs-ai/the-cost-of-missed-calls): Calculate Your Revenue Leak: Use our Missed Call Calculator to see exactly how much money your business loses every year to voicemail and automated bots.
+
+## The AnswerOne Way
+
+- [The AnswerOne Way: Our Human Standards & Operational Excellence](https://answerone.net/the-answerone-way): Discover how AnswerOne trains, monitors, and supports a 100% human team. Rigorous standards ensure your brand is always represented perfectly.
+- [Agent Training & Certification: Award-Winning Human Excellence](https://answerone.net/the-answerone-way/agent-training): AnswerOne agent training program validated by 19 years of ATSI Awards and 15 years of CAM-X Platinum certification. Three-phase certification ensures excellence.
+- [Institutional Reliability: Built to Never Miss a Call](https://answerone.net/the-answerone-way/disaster-recovery): AnswerOne's disaster recovery infrastructure: Midwest colocation, geographic redundancy, on-site generators, and multi-site failover ensure 24/7 uptime.
+- [Quality Assurance: Precision & Accountability Through Active Oversight](https://answerone.net/the-answerone-way/quality-assurance): AnswerOne quality assurance: 100% call recording, weekly performance reviews, and continuous monitoring ensuring award-winning standards on every call.
+
+## Industries Served
+
+- [Industry-Specific Answering Solutions | AnswerOne](https://answerone.net/industry): Human-powered answering services tailored for healthcare, legal, home services, and small businesses. Discover your solution.
+- [HIPAA-Compliant Medical Answering Services](https://answerone.net/industry/healthcare): Patient-centered medical answering with live operators trained in clinical triage. 24/7 HIPAA-compliant support that prioritizes patient safety and clinical accuracy.
+- [24/7 Dispatch & Lead Capture for Home Service Pros](https://answerone.net/industry/home-services): Live dispatching for HVAC, plumbing, and electrical contractors. Never lose a high-value lead to voicemail. Win the job by answering the phone first.
+- [Professional Legal Intake: Every Call is a Case](https://answerone.net/industry/legal): Expert legal intake with case screening, conflict checks, and discreet client communication. Protect your firm's reputation and never miss a qualified lead.
+- [Professional Services Support: Excellence on Every Call](https://answerone.net/industry/professional-services): Premium receptionist and intake services for CPAs, financial advisors, consultants. Maintain client trust with discreet, expert call handling.
+- [Property Management Support: Happy Tenants, Managed Portfolios](https://answerone.net/industry/property-management): 24/7 tenant support with intelligent triage. Reduce maintenance noise by 60% while ensuring emergencies get immediate attention.
+- [Small Business Answering: Scale Your Presence, Not Your Overhead](https://answerone.net/industry/small-business): Professional receptionist service for startups and small businesses. 24/7 virtual front desk that sounds like Fortune 500 company without the overhead.
+- [Managing After-Hours Medical Calls: Best Practices for Patient Care](https://answerone.net/industry/healthcare/resources/after-hours-medical-calls): Discover proven strategies for handling after-hours patient calls professionally while maintaining work-life balance for your medical staff.
+- [HIPAA-Compliant Phone Answering: A Complete Guide for Medical Practices](https://answerone.net/industry/healthcare/resources/hipaa-compliant-phone-answering): Learn how to ensure your medical practice's phone answering service meets HIPAA compliance standards. Essential guidelines for protecting patient information.
+- [HVAC Answering Service: 24/7 Support for Heating & Cooling Companies](https://answerone.net/industry/home-services/resources/hvac-answering-service): Professional phone answering for HVAC contractors. Never miss an emergency call - capture leads and dispatch technicians around the clock.
+- [Plumbing Answering Service: Never Miss an Emergency Call](https://answerone.net/industry/home-services/resources/plumbing-answering-service): Professional 24/7 phone answering for plumbers. Capture every lead, dispatch for emergencies, and grow your plumbing business.
+- [Mastering Client Intake Calls: A Guide for Law Firms](https://answerone.net/industry/legal/resources/client-intake-phone-calls): Learn how to handle potential client calls professionally, capture essential information, and convert inquiries into retained clients.
+- [Property Management After Hours: Best Practices](https://answerone.net/industry/property-management/resources/after-hours-best-practices): Managing emergency maintenance calls and tenant issues outside business hours doesn't have to be stressful. Here's how to do it right.
+- [24/7 Availability: Meeting Modern Customer Expectations](https://answerone.net/industry/small-business/resources/24-7-availability-customer-expectations): Today's customers expect instant access. Learn why round-the-clock availability is no longer optional for growing businesses.
+- [Boost Your Business Efficiency: Easy Tips and Tricks](https://answerone.net/industry/small-business/resources/boost-business-efficiency): Looking to ramp up your efficiency and streamline operations? Discover simple yet effective ways to increase your business efficiency.
+- [Boost Your Income: Expert Tips and Strategies](https://answerone.net/industry/small-business/resources/boost-income-strategies): Increasing your income can be challenging but rewarding. Explore effective strategies to increase your income and achieve your financial goals.
+- [The True Cost of Missed Calls for Small Businesses](https://answerone.net/industry/small-business/resources/cost-of-missed-calls): Every missed call could be a lost opportunity. Learn how much money your business might be leaving on the table and what you can do about it.
+- [How to Choose the Right Answering Service for Your Business](https://answerone.net/industry/small-business/resources/how-to-choose-answering-service): Not all answering services are created equal. Here's what to look for when selecting a partner for your business communications.
+- [10 Reasons Your Business Needs a Professional Answering Service](https://answerone.net/industry/small-business/resources/reasons-business-needs-answering-service): Discover how a professional answering service can transform your business operations, improve customer satisfaction, and boost your bottom line.
+
+## NYC Locations
+
+- [NYC Answering Services: 24/7 Support Across All Five Boroughs](https://answerone.net/locations): Local NYC answering service with borough-specific expertise. Manhattan to Staten Island—we understand your neighborhood's business needs.
+- [Brooklyn Answering Service: Human Support for the New Economy](https://answerone.net/locations/brooklyn): Professional answering service for Brooklyn tech startups, small businesses, and neighborhood trades. 718/347 area codes.
+- [Manhattan Answering Service: Elite Live Support for the 212](https://answerone.net/locations/manhattan): Professional answering service for Manhattan law firms, medical practices, and financial services. Sub-10-second answer times for the city's most demanding borough.
+- [Queens Answering Service: 24/7 Dispatch for the World's Most Diverse Borough](https://answerone.net/locations/queens): Emergency dispatch and multilingual support for Queens contractors, medical practices, and professionals. Long Island City to Jamaica.
+- [Staten Island Answering Service: Professional Support for the 718](https://answerone.net/locations/staten-island): Local Staten Island answering service for law firms, medical practices, and home services. Community-focused, relationship-driven service.
+- [Bronx Answering Service: Healthcare & Industrial Excellence](https://answerone.net/locations/the-bronx): HIPAA-compliant clinical triage and industrial dispatch for Bronx healthcare providers and logistics firms. Montefiore-level support.
+
+## Resources
+
+- [Resources](https://answerone.net/resources): Guides and articles on choosing, evaluating, and getting the most out of a live answering service.
+- [Why a Telephone Answering Service with a Live Operator Beats Automated AI](https://answerone.net/resources/live-operator-beats-automated-ai): While AI has made impressive strides, the human touch of a live operator brings a personal connection that automated systems just can't replicate.
+- [5 Essential Questions to Ask Before Hiring a Call Answering Service](https://answerone.net/resources/questions-before-hiring-answering-service): Before signing a contract with a call answering service, make sure you ask these five essential questions to find the right partner for your business.
+
+## Legal
+
+- [Privacy Policy](https://answerone.net/privacy-policy): AnswerOne privacy policy.
+- [Terms & Conditions](https://answerone.net/terms-conditions): AnswerOne terms and conditions.

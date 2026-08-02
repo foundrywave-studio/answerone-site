@@ -13,6 +13,21 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Better Than AI: Discover AnswerOne\'s Human Answering Capabilities',
     description: 'Stop losing leads to bots. Explore our 24/7 live reception, secure medical triage, and real-time scheduling solutions.',
+    type: 'website',
+    images: [
+      {
+        url: 'https://answerone.net/images/og-image-v2.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'AnswerOne - Professional Answering Service',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Better Than AI: Discover AnswerOne\'s Human Answering Capabilities',
+    description: 'Stop losing leads to bots. Explore our 24/7 live reception, secure medical triage, and real-time scheduling solutions.',
+    images: ['https://answerone.net/images/og-image-v2.jpg'],
   },
 };
 
@@ -91,9 +106,22 @@ const capabilities = [
   }
 ];
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://answerone.net" },
+    { "@type": "ListItem", position: 2, name: "Capabilities", item: "https://answerone.net/capabilities" },
+  ],
+};
+
 export default function CapabilitiesPage() {
   return (
     <div className="min-h-screen font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <PageHeader />
       <main id="main-content">
         <section className="bg-brand-red text-white py-16 lg:py-24">

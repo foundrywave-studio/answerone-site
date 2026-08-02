@@ -22,10 +22,10 @@ export default function PageHeader() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center">
           <Image
-            src="/images/logo.webp"
+            src="/images/logo.svg"
             alt="AnswerOne logo"
-            width={295}
-            height={38}
+            width={404}
+            height={50}
             style={{ width: 'auto', height: '48px' }}
             priority
             sizes="180px"
@@ -48,21 +48,24 @@ export default function PageHeader() {
               About
               <span className={`text-xs transition-transform ${aboutOpen ? 'rotate-180' : ''}`}>▼</span>
             </button>
-            {aboutOpen && (
-              <div className="absolute top-full left-0 pt-2 w-48 z-[100]">
-                <div className="bg-brand-red border border-white rounded shadow-lg py-2">
-                  <Link href="/the-answerone-way" className="block px-4 py-2 hover:opacity-80 transition">
-                    Why AnswerOne
-                  </Link>
-                  <Link href="/locations" className="block px-4 py-2 hover:opacity-80 transition">
-                    Areas We Serve
-                  </Link>
-                  <Link href="/about" className="block px-4 py-2 hover:opacity-80 transition">
-                    About AnswerOne
-                  </Link>
-                </div>
+            {/* Always rendered in the DOM (not conditionally mounted) so these links exist in the
+                static-exported HTML regardless of hover state — a JS-gated `{aboutOpen && ...}` here
+                previously meant /the-answerone-way, /locations, and /about had zero crawlable nav links. */}
+            <div
+              className={`absolute top-full left-0 pt-2 w-48 z-[100] ${aboutOpen ? '' : 'opacity-0 invisible pointer-events-none'}`}
+            >
+              <div className="bg-brand-red border border-white rounded shadow-lg py-2">
+                <Link href="/the-answerone-way" className="block px-4 py-2 hover:opacity-80 transition">
+                  Why AnswerOne
+                </Link>
+                <Link href="/locations" className="block px-4 py-2 hover:opacity-80 transition">
+                  Areas We Serve
+                </Link>
+                <Link href="/about" className="block px-4 py-2 hover:opacity-80 transition">
+                  About AnswerOne
+                </Link>
               </div>
-            )}
+            </div>
           </div>
           
           <Link href="/contact" className="hover:opacity-80 transition">Contact</Link>
@@ -74,7 +77,7 @@ export default function PageHeader() {
             <a href="https://www.linkedin.com/company/answerone" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="LinkedIn">
               <Linkedin size={20} />
             </a>
-            <a href="https://share.google/Xl6RGeBDy6iRNtLWa" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="Google Business Profile">
+            <a href="https://www.google.com/maps/search/?api=1&query=AnswerOne+Inc%2C+7014+13th+Avenue%2C+Brooklyn%2C+NY+11228" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="Google Business Profile">
               <MapPin size={20} />
             </a>
             <a href="https://www.bbb.org/us/ny/brooklyn/profile/answering-service/answer-one-0121-2371" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition" aria-label="BBB Profile">

@@ -11,6 +11,34 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://answerone.net/locations",
   },
+  openGraph: {
+    title: 'NYC Answering Services by Borough | AnswerOne',
+    description: 'Local NYC answering service with borough-specific expertise. Manhattan to Staten Island—24/7 human-powered support for your neighborhood.',
+    type: 'website',
+    images: [
+      {
+        url: 'https://answerone.net/images/og-image-v2.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'AnswerOne - Professional Answering Service',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'NYC Answering Services by Borough | AnswerOne',
+    description: 'Local NYC answering service with borough-specific expertise. Manhattan to Staten Island—24/7 human-powered support for your neighborhood.',
+    images: ['https://answerone.net/images/og-image-v2.jpg'],
+  },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://answerone.net" },
+    { "@type": "ListItem", position: 2, name: "Locations", item: "https://answerone.net/locations" },
+  ],
 };
 
 export default function LocationsPage() {
@@ -32,6 +60,10 @@ export default function LocationsPage() {
 
   return (
     <div className="min-h-screen font-sans">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <PageHeader />
       <main id="main-content">
         <section className="py-12 lg:py-16 bg-white">
