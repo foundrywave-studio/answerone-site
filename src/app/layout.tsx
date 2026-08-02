@@ -110,7 +110,13 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://static.cloudflareinsights.com" />
         <link rel="dns-prefetch" href="https://app.smallbiz.com" />
         {/* Zaraz script — injected by Cloudflare edge automatically when proxied;
-            included here as an explicit fallback per Cloudflare docs */}
+            included here as an explicit fallback per Cloudflare docs.
+            Deliberately a plain <script>, not next/script: Zaraz is a
+            first-party edge-injected tag that must load synchronously in
+            <head> to capture the initial pageview. next/script would defer it
+            past hydration and lose that event, so the lint rule is suppressed
+            rather than satisfied. */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
         <script src="/cdn-cgi/zaraz/i.js" referrerPolicy="origin" />
       </head>
       <body suppressHydrationWarning className="antialiased">
