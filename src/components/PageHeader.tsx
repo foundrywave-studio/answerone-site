@@ -36,7 +36,8 @@ export default function PageHeader() {
           <Link href="/capabilities" className="hover:opacity-80 transition">Capabilities</Link>
           <Link href="/services" className="hover:opacity-80 transition">Plans</Link>
           <Link href="/industry" className="hover:opacity-80 transition">Industries</Link>
-          
+          <Link href="/pricing" className="hover:opacity-80 transition">Pricing</Link>
+
           {/* About dropdown */}
           <div 
             className="relative group"

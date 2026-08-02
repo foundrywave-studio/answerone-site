@@ -22,6 +22,40 @@ export default function PageFooter() {
           </div>
         </div>
 
+        {/* Answering-service cluster links. Rendered unconditionally — never
+            behind a JS state gate, or a static export drops them entirely. */}
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-8 mb-12 pb-8 border-b border-white/10">
+          <div>
+            <h3 className="font-bold mb-3 uppercase text-sm tracking-wide text-slate-300">Answering Service By Industry</h3>
+            <ul className="space-y-2 text-slate-300">
+              <li><Link href="/answering-service/law-firms" className="hover:underline">Law Firms</Link></li>
+              <li><Link href="/answering-service/hvac-home-services" className="hover:underline">HVAC &amp; Home Services</Link></li>
+              <li><Link href="/answering-service/medical-dental" className="hover:underline">Medical &amp; Dental</Link></li>
+              <li><Link href="/answering-service/property-management" className="hover:underline">Property Management</Link></li>
+              <li><Link href="/answering-service/heating-oil-burner-service" className="hover:underline">Heating Oil &amp; Burner Service</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-bold mb-3 uppercase text-sm tracking-wide text-slate-300">Pricing &amp; Plans</h3>
+            <ul className="space-y-2 text-slate-300">
+              <li><Link href="/pricing" className="hover:underline">Answering Service Pricing</Link></li>
+              <li><Link href="/compare/ruby-alternative" className="hover:underline">Ruby Receptionist Alternative</Link></li>
+              <li><Link href="/free-trial" className="hover:underline">Free Trial</Link></li>
+              <li><Link href="/get-started" className="hover:underline">Get Started</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-bold mb-3 uppercase text-sm tracking-wide text-slate-300">Areas We Serve</h3>
+            <ul className="space-y-2 text-slate-300">
+              <li><Link href="/locations/brooklyn" className="hover:underline">Brooklyn</Link></li>
+              <li><Link href="/locations/queens" className="hover:underline">Queens</Link></li>
+              <li><Link href="/locations/manhattan" className="hover:underline">Manhattan</Link></li>
+              <li><Link href="/locations/the-bronx" className="hover:underline">The Bronx</Link></li>
+              <li><Link href="/locations/staten-island" className="hover:underline">Staten Island</Link></li>
+            </ul>
+          </div>
+        </div>
+
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
             <p className="text-lg mb-4">
