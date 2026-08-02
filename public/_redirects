@@ -4,8 +4,10 @@
 /index / 301
 
 # Legacy site redirects (pre-Next.js migration, from Search Console 404 reports)
-# Note: /Services previously redirected to /services; corrected to /capabilities per
-# Phase 0 indexation review (docs/seo/answerone-phase-0.md) using GSC/Ahrefs data.
+# Note: /Services previously redirected to /services; corrected to /capabilities
+# during the Phase 0 indexation review, using GSC and Ahrefs data. (The Phase 0
+# report has been retired — see the SSOT Drive folder, not this repo, for the
+# current SEO project plan.)
 /Services /capabilities 301
 /who_we_serve /industry 301
 /who_we_serve/tag/Live%20answering%20service%20for%20law%20firms /industry/legal 301
