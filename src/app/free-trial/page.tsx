@@ -3,7 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import PageFooter from '@/components/PageFooter';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 
-// Wave 1 conversion stub. X1 in pages.manifest.json builds this out against
+// Wave 1 conversion stub. X1 in docs/pages.manifest.json builds this out against
 // phrase 18 ("free trial no contract") in Wave 2.
 export const metadata: Metadata = {
   title: 'Free Trial | AnswerOne Live Answering Service',

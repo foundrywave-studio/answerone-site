@@ -3,7 +3,7 @@ import PageHeader from '@/components/PageHeader';
 import PageFooter from '@/components/PageFooter';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 
-// Wave 1 conversion stub. X2 in pages.manifest.json builds this out against
+// Wave 1 conversion stub. X2 in docs/pages.manifest.json builds this out against
 // phrases 22 ("sign up today") and 38 ("live receptionist this week") in Wave 2.
 export const metadata: Metadata = {
   title: 'Get Started With AnswerOne | Live Answering Service',

@@ -408,7 +408,7 @@ export function getTheAnswerOneWayPage(page: string): Article | null {
 }
 
 // ---------------------------------------------------------------------------
-// SEO/GEO content cluster (see pages.manifest.json)
+// SEO/GEO content cluster (see docs/pages.manifest.json)
 // Verticals, comparisons and pricing share one shape: MDX body plus frontmatter
 // FAQs, so each route can emit Service + FAQPage JSON-LD from a single source.
 // ---------------------------------------------------------------------------
