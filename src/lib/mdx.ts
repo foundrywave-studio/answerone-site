@@ -406,3 +406,75 @@ export function getTheAnswerOneWayPage(page: string): Article | null {
     content,
   };
 }
+
+// ---------------------------------------------------------------------------
+// SEO/GEO content cluster (see pages.manifest.json)
+// Verticals, comparisons and pricing share one shape: MDX body plus frontmatter
+// FAQs, so each route can emit Service + FAQPage JSON-LD from a single source.
+// ---------------------------------------------------------------------------
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface ClusterPage {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  serviceType: string;
+  areaServed: string[];
+  faqs: FaqItem[];
+  content: string;
+}
+
+function readClusterPage(section: string, slug: string): ClusterPage | null {
+  const filePath = path.join(contentDirectory, section, `${slug}.mdx`);
+
+  if (!fs.existsSync(filePath)) return null;
+
+  const fileContents = fs.readFileSync(filePath, 'utf8');
+  const { data, content } = matter(fileContents);
+
+  return {
+    slug,
+    title: data.title || 'Untitled',
+    description: data.description || '',
+    h1: data.h1 || data.title || 'Untitled',
+    serviceType: data.serviceType || 'Telephone Answering Service',
+    areaServed: data.areaServed || ['Brooklyn', 'Manhattan', 'Queens', 'The Bronx', 'Staten Island', 'New York City'],
+    faqs: data.faqs || [],
+    content,
+  };
+}
+
+function listClusterSlugs(section: string): string[] {
+  const sectionPath = path.join(contentDirectory, section);
+  if (!fs.existsSync(sectionPath)) return [];
+
+  return fs
+    .readdirSync(sectionPath)
+    .filter((f) => f.endsWith('.mdx') && f !== 'index.mdx')
+    .map((f) => f.replace(/\.mdx$/, ''));
+}
+
+export function getVerticalPage(slug: string): ClusterPage | null {
+  return readClusterPage('answering-service', slug);
+}
+
+export function getAllVerticalSlugs(): string[] {
+  return listClusterSlugs('answering-service');
+}
+
+export function getComparisonPage(slug: string): ClusterPage | null {
+  return readClusterPage('compare', slug);
+}
+
+export function getAllComparisonSlugs(): string[] {
+  return listClusterSlugs('compare');
+}
+
+export function getPricingPage(): ClusterPage | null {
+  return readClusterPage('pricing', 'index');
+}
