@@ -72,6 +72,45 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://app.smallbiz.com" />
       </head>
       <body suppressHydrationWarning className="antialiased">
+        {/* Sitewide Organization schema (LLM content cluster spec, section 5.9).
+            Per-page Service and FAQPage schema is emitted by the route files. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'AnswerOne, Inc.',
+              legalName: 'AnswerOne, Inc.',
+              url: 'https://answerone.net',
+              logo: 'https://answerone.net/images/logo.webp',
+              foundingDate: '1967',
+              description:
+                'Telephone answering service providing 24/7 live, US-based operators to New York businesses since 1967.',
+              telephone: '+1-718-748-8888',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: '7014 13th Avenue',
+                addressLocality: 'Brooklyn',
+                addressRegion: 'NY',
+                postalCode: '11228',
+                addressCountry: 'US',
+              },
+              areaServed: [
+                'Brooklyn',
+                'Manhattan',
+                'Queens',
+                'The Bronx',
+                'Staten Island',
+                'New York City',
+              ],
+              sameAs: [
+                'https://www.facebook.com/AnswerOne.NY',
+                'https://www.linkedin.com/company/answerone',
+              ],
+            }),
+          }}
+        />
         <ClientBody>{children}</ClientBody>
         <ScrollToTop />
 
