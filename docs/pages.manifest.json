@@ -1,5 +1,5 @@
 {
-  "$comment": "AnswerOne SEO/GEO content cluster manifest. Sources: docs/llm-content-cluster.md and the SSOT Drive folder (answerone-wave1-open-items-v4.md). Phrase strings are the FULL uncompressed forms resolved in W1-D01. Updated 2026-08-02.",
+  "$comment": "AnswerOne SEO/GEO content cluster manifest \u2014 a record of what SHIPPED, not a plan. Source of truth for priorities, rosters and open decisions is the SSOT Drive folder (1U7D-8ks_eQztiOhEz2L4TmI1GvFhDJ1q) via the Google Workspace MCP. See docs/README.md. Updated 2026-08-02.",
   "canonicalDomain": "https://answerone.net",
   "conventions": {
     "contentFormat": "MDX with gray-matter frontmatter under content/",
