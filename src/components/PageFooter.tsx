@@ -58,12 +58,15 @@ export default function PageFooter() {
 
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
+            {/* W1-C02: "the most experienced" was a comparative claim against unnamed
+                competitors with no basis. Softened to a hedge the 1967 date supports. */}
             <p className="text-lg mb-4">
-              In business since 1967, AnswerOne is the most experienced answering service in the
-              New York area.
+              In business since 1967, AnswerOne is one of the most established answering services
+              in the New York area.
             </p>
+            {/* W1-W08: was comma-spliced onto a quoted clause, which read as a dropped capital. */}
             <p className="text-lg italic">
-              We do more than answer the phones, "we make you and your company look good."
+              We do more than answer the phones &mdash; we make you and your company look good.
             </p>
           </div>
 

@@ -60,7 +60,9 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
     return (
       <div className="bg-white rounded-lg shadow-2xl p-8 text-center">
         <div className="text-green-600 text-5xl mb-4">✓</div>
-        <h3 className="text-2xl font-bold text-gray-900 mb-2">You&apos;re All Set!</h3>
+        {/* Same reason as the form heading above — this replaces it after submit, so
+            leaving it an h3 would reintroduce the H1→H3 skip in the submitted state. */}
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">You&apos;re All Set!</h2>
         <p className="text-gray-600 mb-4">{copy.confirmation}</p>
         <p className="text-sm text-gray-500">
           Can&apos;t wait? Call us now at{' '}
@@ -72,7 +74,10 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
 
   return (
     <div className="bg-white rounded-lg shadow-2xl p-8">
-      <h3 className="text-2xl font-bold text-gray-900 mb-1">{copy.heading}</h3>
+      {/* W1-Q01: h2, not h3. This is the primary section heading on /get-started and
+          /free-trial, whose bodies have no other H2 — an h3 here made both pages skip
+          H1→H3 (WCAG 1.3.1). */}
+      <h2 className="text-2xl font-bold text-gray-900 mb-1">{copy.heading}</h2>
       <p className="text-gray-500 text-sm mb-6">{copy.subhead}</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
