@@ -1,19 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { OFFERS, DEFAULT_OFFER, type OfferVariant } from '@/lib/offers';
+import { OFFER, OFFER_ID } from '@/lib/offers';
 
 interface LeadCaptureFormProps {
   idPrefix?: string;
-  /** Trial offer arm this form advertises (W1-D03). */
-  offer?: OfferVariant;
 }
 
-export default function LeadCaptureForm({
-  idPrefix = 'lp',
-  offer = DEFAULT_OFFER,
-}: LeadCaptureFormProps) {
-  const copy = OFFERS[offer];
+export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProps) {
+  const copy = OFFER;
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -39,7 +34,7 @@ export default function LeadCaptureForm({
           email: formData.email,
           company: formData.company,
           phone: formData.phone,
-          message: `Lead — offer arm: ${offer}\nEst. Monthly Call Volume: ${formData.callVolume}`,
+          message: `Lead — offer: ${OFFER_ID}\nEst. Monthly Call Volume: ${formData.callVolume}`,
         }),
       });
 

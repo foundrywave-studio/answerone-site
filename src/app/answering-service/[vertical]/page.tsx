@@ -6,7 +6,6 @@ import ClusterCta from '@/components/ClusterCta';
 import { MDXRemote } from 'next-mdx-remote-client/rsc';
 import { getVerticalPage, getAllVerticalSlugs } from '@/lib/mdx';
 import { buildServiceSchema, buildFaqSchema } from '@/lib/cluster-schema';
-import { getOfferForVertical } from '@/lib/offers';
 import { mdxComponents } from '@/components/mdx';
 import { notFound } from 'next/navigation';
 
@@ -92,7 +91,6 @@ export default async function VerticalPage({ params }: Props) {
         <ClusterCta
           heading="Ready for a real person on every call?"
           body="Tell us how you want calls handled and we will build your script, your escalation rules, and your delivery preferences before you go live."
-          offer={getOfferForVertical(vertical)}
         />
       </main>
       <PageFooter />

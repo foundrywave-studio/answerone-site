@@ -72,7 +72,6 @@ export default function PricingPage() {
           heading="See what your plan would actually cost."
           body="Give us your call volume and how you want messages delivered, and we will price it against the plan that fits — no obligation."
           href="/free-trial"
-          label="Start Your Free Trial"
         />
       </main>
       <PageFooter />
