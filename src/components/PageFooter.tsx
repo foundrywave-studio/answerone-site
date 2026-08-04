@@ -5,20 +5,21 @@ export default function PageFooter() {
   return (
     <footer className="bg-brand-black text-white py-12">
       <div className="container mx-auto px-4">
+        {/* W1-C04: the unsourced "average annual loss" stat panel that sat beside this CTA was
+            removed at HITL's direction. Because it lived here in the shared footer it rendered
+            on every page of the site, not the homepage alone, so it was cut sitewide rather
+            than sourced. The calculator link stays and does the same job honestly: it invites
+            the reader to compute their own number from their own call volume instead of
+            asserting an average nobody can substantiate. (Figure deliberately not repeated in
+            this comment — production source maps are enabled, so it would still ship in the
+            served bytes and trip a later audit. See the ledger for the value.) */}
         <div className="bg-gradient-to-r from-slate-800 to-slate-900 rounded-lg p-8 mb-12 border border-blue-500/30">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div>
-              <h3 className="text-2xl font-bold mb-3">What's a Missed Call Really Costing You?</h3>
-              <p className="text-slate-300 mb-4">Use our calculator to discover how much revenue you're losing every year to voicemail, busy signals, and unanswered calls.</p>
-              <Link href="/human-vs-ai/the-cost-of-missed-calls" className="inline-block bg-brand-red hover:bg-opacity-90 text-white font-bold px-6 py-3 rounded transition">
-                Try the Calculator →
-              </Link>
-            </div>
-            <div className="bg-slate-900/50 p-6 rounded-lg border border-slate-700 text-center">
-              <p className="text-slate-400 text-sm mb-2">Average Annual Loss</p>
-              <p className="text-4xl font-black text-red-500">$150K+</p>
-              <p className="text-xs text-slate-500 mt-2">for businesses missing just 10 calls/week</p>
-            </div>
+          <div className="max-w-2xl mx-auto text-center">
+            <h3 className="text-2xl font-bold mb-3">What's a Missed Call Really Costing You?</h3>
+            <p className="text-slate-300 mb-4">Use our calculator to discover how much revenue you're losing every year to voicemail, busy signals, and unanswered calls.</p>
+            <Link href="/human-vs-ai/the-cost-of-missed-calls" className="inline-block bg-brand-red hover:bg-opacity-90 text-white font-bold px-6 py-3 rounded transition">
+              Try the Calculator →
+            </Link>
           </div>
         </div>
 

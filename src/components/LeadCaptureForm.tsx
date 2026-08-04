@@ -57,9 +57,13 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
   };
 
   if (submitted) {
+    // WCAG 4.1.3. Success replaces the whole form, which is a silent change for a screen
+    // reader — the user submits and hears nothing. role="status" announces it politely.
+    // aria-hidden on the tick because "check mark" read aloud adds nothing over the heading
+    // that follows it.
     return (
-      <div className="bg-white rounded-lg shadow-2xl p-8 text-center">
-        <div className="text-green-600 text-5xl mb-4">✓</div>
+      <div role="status" className="bg-white rounded-lg shadow-2xl p-8 text-center">
+        <div className="text-green-600 text-5xl mb-4" aria-hidden="true">✓</div>
         {/* Same reason as the form heading above — this replaces it after submit, so
             leaving it an h3 would reintroduce the H1→H3 skip in the submitted state. */}
         <h2 className="text-2xl font-bold text-gray-900 mb-2">You&apos;re All Set!</h2>
@@ -81,9 +85,17 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
       <p className="text-gray-500 text-sm mb-6">{copy.subhead}</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        {error && (
-          <div className="p-3 bg-red-100 text-red-700 rounded text-sm">{error}</div>
-        )}
+        {/* WCAG 4.1.3 (Status Messages). The submit error used to render into a plain <div>,
+            so a screen reader announced nothing when a submission failed — the user was left
+            with a form that appeared to do nothing. The live region is rendered
+            unconditionally and filled conditionally, rather than mounted alongside its text:
+            a region that appears at the same moment as its content is missed by some screen
+            readers, which need it present before the text arrives. */}
+        <div role="alert" aria-live="assertive">
+          {error && (
+            <div className="p-3 bg-red-100 text-red-700 rounded text-sm">{error}</div>
+          )}
+        </div>
 
         <div>
           <label htmlFor={`${idPrefix}-name`} className="block text-sm font-medium text-gray-700 mb-1">Name *</label>
