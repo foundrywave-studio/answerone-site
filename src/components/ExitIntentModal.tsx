@@ -12,6 +12,9 @@ export default function ExitIntentModal() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
   const hasShown = useRef(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && sessionStorage.getItem(SESSION_KEY)) {
@@ -38,6 +41,48 @@ export default function ExitIntentModal() {
       document.body.style.overflow = '';
     }
     return () => { document.body.style.overflow = ''; };
+  }, [isOpen]);
+
+  // Focus management for the dialog. It declares role="dialog" aria-modal="true" but did
+  // none of what that promises: focus stayed on the page behind it, so a keyboard user got a
+  // scroll-locked page with no visible way forward, and a screen reader user was never told
+  // the dialog existed. Escape closes (WCAG 2.1.2), focus moves in on open and returns to
+  // wherever it came from on close (WCAG 2.4.3), and Tab is cycled within the dialog so focus
+  // cannot wander behind the overlay.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    previouslyFocused.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+        return;
+      }
+      if (e.key !== 'Tab') return;
+
+      const focusables = dialogRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusables || focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      previouslyFocused.current?.focus();
+    };
   }, [isOpen]);
 
   const handleClose = () => setIsOpen(false);
@@ -82,6 +127,7 @@ export default function ExitIntentModal() {
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-[200] flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
@@ -96,6 +142,8 @@ export default function ExitIntentModal() {
       <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden">
         <div className="bg-brand-red px-8 pt-8 pb-6 text-white text-center relative">
           <button
+            ref={closeButtonRef}
+            type="button"
             onClick={handleClose}
             className="absolute top-4 right-4 p-1.5 hover:bg-white/20 rounded-full transition"
             aria-label="Close"

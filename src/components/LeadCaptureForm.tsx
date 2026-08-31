@@ -1,12 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import { OFFER, OFFER_ID } from '@/lib/offers';
 
 interface LeadCaptureFormProps {
   idPrefix?: string;
 }
 
 export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProps) {
+  const copy = OFFER;
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -32,7 +34,7 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
           email: formData.email,
           company: formData.company,
           phone: formData.phone,
-          message: `30-Day Free Trial Lead\nEst. Monthly Call Volume: ${formData.callVolume}`,
+          message: `Lead — offer: ${OFFER_ID}\nEst. Monthly Call Volume: ${formData.callVolume}`,
         }),
       });
 
@@ -55,13 +57,17 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
   };
 
   if (submitted) {
+    // WCAG 4.1.3. Success replaces the whole form, which is a silent change for a screen
+    // reader — the user submits and hears nothing. role="status" announces it politely.
+    // aria-hidden on the tick because "check mark" read aloud adds nothing over the heading
+    // that follows it.
     return (
-      <div className="bg-white rounded-lg shadow-2xl p-8 text-center">
-        <div className="text-green-600 text-5xl mb-4">✓</div>
-        <h3 className="text-2xl font-bold text-gray-900 mb-2">You&apos;re All Set!</h3>
-        <p className="text-gray-600 mb-4">
-          A member of our team will reach out within 1 business hour to get your free 30 days started.
-        </p>
+      <div role="status" className="bg-white rounded-lg shadow-2xl p-8 text-center">
+        <div className="text-green-600 text-5xl mb-4" aria-hidden="true">✓</div>
+        {/* Same reason as the form heading above — this replaces it after submit, so
+            leaving it an h3 would reintroduce the H1→H3 skip in the submitted state. */}
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">You&apos;re All Set!</h2>
+        <p className="text-gray-600 mb-4">{copy.confirmation}</p>
         <p className="text-sm text-gray-500">
           Can&apos;t wait? Call us now at{' '}
           <a href="tel:17187488888" className="text-brand-red font-bold">(718) 748-8888</a>
@@ -72,13 +78,24 @@ export default function LeadCaptureForm({ idPrefix = 'lp' }: LeadCaptureFormProp
 
   return (
     <div className="bg-white rounded-lg shadow-2xl p-8">
-      <h3 className="text-2xl font-bold text-gray-900 mb-1">Start Your Free 30 Days in 60 Seconds.</h3>
-      <p className="text-gray-500 text-sm mb-6">No credit card required for your free 30-day trial.</p>
+      {/* W1-Q01: h2, not h3. This is the primary section heading on /get-started and
+          /free-trial, whose bodies have no other H2 — an h3 here made both pages skip
+          H1→H3 (WCAG 1.3.1). */}
+      <h2 className="text-2xl font-bold text-gray-900 mb-1">{copy.heading}</h2>
+      <p className="text-gray-500 text-sm mb-6">{copy.subhead}</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        {error && (
-          <div className="p-3 bg-red-100 text-red-700 rounded text-sm">{error}</div>
-        )}
+        {/* WCAG 4.1.3 (Status Messages). The submit error used to render into a plain <div>,
+            so a screen reader announced nothing when a submission failed — the user was left
+            with a form that appeared to do nothing. The live region is rendered
+            unconditionally and filled conditionally, rather than mounted alongside its text:
+            a region that appears at the same moment as its content is missed by some screen
+            readers, which need it present before the text arrives. */}
+        <div role="alert" aria-live="assertive">
+          {error && (
+            <div className="p-3 bg-red-100 text-red-700 rounded text-sm">{error}</div>
+          )}
+        </div>
 
         <div>
           <label htmlFor={`${idPrefix}-name`} className="block text-sm font-medium text-gray-700 mb-1">Name *</label>

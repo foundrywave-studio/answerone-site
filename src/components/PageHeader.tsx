@@ -36,21 +36,45 @@ export default function PageHeader() {
           <Link href="/capabilities" className="hover:opacity-80 transition">Capabilities</Link>
           <Link href="/services" className="hover:opacity-80 transition">Plans</Link>
           <Link href="/industry" className="hover:opacity-80 transition">Industries</Link>
-          
-          {/* About dropdown */}
-          <div 
+          <Link href="/pricing" className="hover:opacity-80 transition">Pricing</Link>
+
+          {/* About dropdown.
+              WCAG 2.1.1 (Keyboard): this used to open on hover only — the button had no click
+              handler, and the panel is hidden with `invisible` (visibility: hidden), which takes
+              its links out of the tab order. A keyboard or switch user could focus "About" and
+              had no way to open it, so /the-answerone-way, /locations and /about were
+              unreachable from the desktop nav entirely. Now it toggles on click, opens on focus,
+              closes on Escape or when focus leaves the group, and still opens on hover for mouse
+              users. onBlur is checked against relatedTarget so moving between the button and its
+              own links doesn't close the menu underneath the user. */}
+          <div
             className="relative group"
             onMouseEnter={() => setAboutOpen(true)}
             onMouseLeave={() => setAboutOpen(false)}
+            onFocus={() => setAboutOpen(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setAboutOpen(false);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && aboutOpen) setAboutOpen(false);
+            }}
           >
-            <button className="hover:opacity-80 transition flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => setAboutOpen(!aboutOpen)}
+              aria-expanded={aboutOpen}
+              aria-haspopup="true"
+              aria-controls="about-menu"
+              className="hover:opacity-80 transition flex items-center gap-1"
+            >
               About
-              <span className={`text-xs transition-transform ${aboutOpen ? 'rotate-180' : ''}`}>▼</span>
+              <span aria-hidden="true" className={`text-xs transition-transform ${aboutOpen ? 'rotate-180' : ''}`}>▼</span>
             </button>
             {/* Always rendered in the DOM (not conditionally mounted) so these links exist in the
                 static-exported HTML regardless of hover state — a JS-gated `{aboutOpen && ...}` here
                 previously meant /the-answerone-way, /locations, and /about had zero crawlable nav links. */}
             <div
+              id="about-menu"
               className={`absolute top-full left-0 pt-2 w-48 z-[100] ${aboutOpen ? '' : 'opacity-0 invisible pointer-events-none'}`}
             >
               <div className="bg-brand-red border border-white rounded shadow-lg py-2">
