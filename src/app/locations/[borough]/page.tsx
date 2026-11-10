@@ -24,14 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: locationContent.title,
+    title: locationContent.seoTitle ?? locationContent.title,
     description: locationContent.description,
     alternates: {
       canonical: `https://answerone.net/locations/${borough}`,
     },
     openGraph: {
       url: `https://answerone.net/locations/${borough}`,
-      title: locationContent.title,
+      title: locationContent.seoTitle ?? locationContent.title,
       description: locationContent.description,
       type: 'website',
       images: [
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: locationContent.title,
+      title: locationContent.seoTitle ?? locationContent.title,
       description: locationContent.description,
       images: ['https://answerone.net/images/og-image-v2.jpg'],
     },

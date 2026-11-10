@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Features | AnswerOne 24/7 Live Answering Service",
-  description: "Explore AnswerOne's full feature set: live reception, call patching, on-call scheduling, dispatch, and more.",
+  description: "Explore AnswerOne's full feature set: live reception, call patching, on-call scheduling, dispatch, and more, built for 24/7 coverage.",
   alternates: {
     canonical: "https://answerone.net/features",
   },
   openGraph: {
     url: "https://answerone.net/features",
     title: "Features | AnswerOne 24/7 Live Answering Service",
-    description: "Explore AnswerOne's full feature set: live reception, call patching, on-call scheduling, dispatch, and more.",
+    description: "Explore AnswerOne's full feature set: live reception, call patching, on-call scheduling, dispatch, and more, built for 24/7 coverage.",
     type: "website",
     images: [
       {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Features | AnswerOne 24/7 Live Answering Service",
-    description: "Explore AnswerOne's full feature set: live reception, call patching, on-call scheduling, dispatch, and more.",
+    description: "Explore AnswerOne's full feature set: live reception, call patching, on-call scheduling, dispatch, and more, built for 24/7 coverage.",
     images: ["https://answerone.net/images/og-image-v2.jpg"],
   },
 };

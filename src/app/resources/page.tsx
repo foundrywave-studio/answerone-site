@@ -6,14 +6,14 @@ import { getGeneralResources } from '@/lib/mdx';
 
 export const metadata: Metadata = {
   title: 'Resources | AnswerOne',
-  description: 'Guides and articles on choosing, evaluating, and getting the most out of a live telephone answering service.',
+  description: 'Guides and articles on choosing, evaluating, and getting the most out of a live telephone answering service for your business.',
   alternates: {
     canonical: 'https://answerone.net/resources',
   },
   openGraph: {
     url: 'https://answerone.net/resources',
     title: 'Resources | AnswerOne',
-    description: 'Guides and articles on choosing, evaluating, and getting the most out of a live telephone answering service.',
+    description: 'Guides and articles on choosing, evaluating, and getting the most out of a live telephone answering service for your business.',
     type: 'website',
     images: [
       {
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Resources | AnswerOne',
-    description: 'Guides and articles on choosing, evaluating, and getting the most out of a live telephone answering service.',
+    description: 'Guides and articles on choosing, evaluating, and getting the most out of a live telephone answering service for your business.',
     images: ['https://answerone.net/images/og-image-v2.jpg'],
   },
 };
