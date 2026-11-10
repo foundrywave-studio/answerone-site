@@ -30,14 +30,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: article.title,
+    title: article.seoTitle ?? article.title,
     description: article.description,
     alternates: {
       canonical: `https://answerone.net/industry/${slug}/resources/${articleSlug}`,
     },
     openGraph: {
       url: `https://answerone.net/industry/${slug}/resources/${articleSlug}`,
-      title: article.title,
+      title: article.seoTitle ?? article.title,
       description: article.description,
       type: 'article',
       images: [
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: article.title,
+      title: article.seoTitle ?? article.title,
       description: article.description,
       images: ['https://answerone.net/images/og-image-v2.jpg'],
     },

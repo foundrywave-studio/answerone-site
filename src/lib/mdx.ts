@@ -7,6 +7,7 @@ const contentDirectory = path.join(process.cwd(), 'content');
 export interface ArticleMeta {
   slug: string;
   title: string;
+  seoTitle?: string;
   description: string;
   date: string;
   type: 'article' | 'video' | 'download';
@@ -65,6 +66,7 @@ export function getArticlesByIndustry(industrySlug: string): ArticleMeta[] {
     return {
       slug,
       title: data.title || 'Untitled',
+      seoTitle: data.seoTitle,
       description: data.description || '',
       date: data.date || new Date().toISOString(),
       type: data.type || 'article',
@@ -101,6 +103,7 @@ export function getArticle(industrySlug: string, articleSlug: string): Article |
   return {
     slug: articleSlug,
     title: data.title || 'Untitled',
+    seoTitle: data.seoTitle,
     description: data.description || '',
     date: data.date || new Date().toISOString(),
     type: data.type || 'article',
@@ -141,6 +144,7 @@ export function getGeneralResources(): ArticleMeta[] {
     return {
       slug,
       title: data.title || 'Untitled',
+      seoTitle: data.seoTitle,
       description: data.description || '',
       date: data.date || new Date().toISOString(),
       type: data.type || 'article',
@@ -169,6 +173,7 @@ export function getResource(slug: string): Article | null {
   return {
     slug,
     title: data.title || 'Untitled',
+    seoTitle: data.seoTitle,
     description: data.description || '',
     date: data.date || new Date().toISOString(),
     type: data.type || 'article',
@@ -212,6 +217,7 @@ export function getHumanVsAiArticles(): ArticleMeta[] {
     return {
       slug,
       title: data.title || 'Untitled',
+      seoTitle: data.seoTitle,
       description: data.description || '',
       date: data.date || new Date().toISOString(),
       type: data.type || 'article',
@@ -246,6 +252,7 @@ export function getIndustryIndex(industrySlug: string): Article | null {
   return {
     slug: 'index',
     title: data.title || 'Untitled',
+    seoTitle: data.seoTitle,
     description: data.description || '',
     date: data.date || new Date().toISOString(),
     type: data.type || 'article',
@@ -280,6 +287,7 @@ export function getHumanVsAiArticle(articleSlug: string): Article | null {
   return {
     slug: articleSlug,
     title: data.title || 'Untitled',
+    seoTitle: data.seoTitle,
     description: data.description || '',
     date: data.date || new Date().toISOString(),
     type: data.type || 'article',
@@ -308,6 +316,7 @@ export function getIndustriesHub(): Article | null {
   return {
     slug: 'industries-hub',
     title: data.title || 'Industry Solutions',
+    seoTitle: data.seoTitle,
     description: data.description || '',
     date: data.date || new Date().toISOString(),
     type: data.type || 'article',
@@ -331,6 +340,7 @@ export function getLocationsHub(): Article | null {
   return {
     slug: 'locations-hub',
     title: data.title || 'NYC Locations',
+    seoTitle: data.seoTitle,
     description: data.description || '',
     date: data.date || new Date().toISOString(),
     type: data.type || 'article',
@@ -365,6 +375,7 @@ export function getLocationBorough(borough: string): Article | null {
   return {
     slug: borough,
     title: data.title || 'Untitled',
+    seoTitle: data.seoTitle,
     description: data.description || '',
     date: data.date || new Date().toISOString(),
     type: data.type || 'article',
@@ -388,6 +399,7 @@ export function getTheAnswerOneWayHub(): Article | null {
   return {
     slug: 'the-answerone-way-hub',
     title: data.title || 'The AnswerOne Way',
+    seoTitle: data.seoTitle,
     description: data.description || '',
     date: data.date || new Date().toISOString(),
     type: data.type || 'article',
@@ -422,6 +434,7 @@ export function getTheAnswerOneWayPage(page: string): Article | null {
   return {
     slug: page,
     title: data.title || 'Untitled',
+    seoTitle: data.seoTitle,
     description: data.description || '',
     date: data.date || new Date().toISOString(),
     type: data.type || 'article',

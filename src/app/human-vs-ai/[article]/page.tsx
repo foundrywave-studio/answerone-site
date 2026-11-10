@@ -28,14 +28,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   
   return {
-    title: `${article.title} | AnswerOne`,
+    title: `${article.seoTitle ?? article.title} | AnswerOne`,
     description: article.description,
     alternates: {
-      canonical: `https://answerone.net/human-vs-ai/${articleSlug}`,
+      // content/human-vs-ai/index.mdx backs the /human-vs-ai hub; this duplicate route points at it.
+      canonical: articleSlug === 'index' ? 'https://answerone.net/human-vs-ai' : `https://answerone.net/human-vs-ai/${articleSlug}`,
     },
     openGraph: {
       url: `https://answerone.net/human-vs-ai/${articleSlug}`,
-      title: article.title,
+      title: article.seoTitle ?? article.title,
       description: article.description,
       type: 'article',
       publishedTime: article.date,
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: article.title,
+      title: article.seoTitle ?? article.title,
       description: article.description,
       images: ['https://answerone.net/images/og-image-v2.jpg'],
     },

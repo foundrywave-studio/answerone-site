@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | AnswerOne",
-  description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information.",
+  description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information when you use our website and services.",
   alternates: {
     canonical: "https://answerone.net/privacy-policy",
   },
   openGraph: {
     url: "https://answerone.net/privacy-policy",
     title: "Privacy Policy | AnswerOne",
-    description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information.",
+    description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information when you use our website and services.",
     type: "website",
     images: [
       {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Privacy Policy | AnswerOne",
-    description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information.",
+    description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information when you use our website and services.",
     images: ["https://answerone.net/images/og-image-v2.jpg"],
   },
 };

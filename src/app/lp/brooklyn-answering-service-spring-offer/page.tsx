@@ -4,8 +4,8 @@ import Link from "next/link";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 
 export const metadata: Metadata = {
-  title: "Spring Offer: 1 Free Week of Live Answering | AnswerOne Brooklyn",
-  description: "Get 1 week of 24/7 live answering service free. Since 1967, AnswerOne has provided NYC businesses with US-based human receptionists. No bots, no contracts. Claim your free week today.",
+  title: "Spring Offer: 1 Free Week of Live Answering | AnswerOne",
+  description: "Get 1 week of 24/7 live answering service free. Since 1967, AnswerOne has given NYC businesses US-based human receptionists. No bots, no contracts.",
   alternates: {
     canonical: "https://answerone.net/lp/brooklyn-answering-service-spring-offer",
   },
