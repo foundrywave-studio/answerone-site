@@ -344,7 +344,7 @@ export default function SpringOfferLandingPage() {
               <a href="https://www.linkedin.com/company/answerone" target="_blank" rel="noopener noreferrer" className="hover:text-white transition" aria-label="LinkedIn">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
               </a>
-              <a href="https://maps.app.goo.gl/answerone" target="_blank" rel="noopener noreferrer" className="hover:text-white transition" aria-label="Google Business Profile">
+              <a href="https://www.google.com/maps/search/?api=1&query=AnswerOne+Inc%2C+7014+13th+Avenue%2C+Brooklyn%2C+NY+11228" target="_blank" rel="noopener noreferrer" className="hover:text-white transition" aria-label="Google Business Profile">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C7.31 0 3.07 3.22 1.66 7.62l4.08 3.17C6.79 7.76 9.15 5.55 12 5.55c1.77 0 3.25.59 4.47 1.56l3.34-3.34C17.73 1.72 15.09 0 12 0zm0 24c3.09 0 5.73-1.08 7.63-2.93l-3.63-2.82c-1.05.7-2.42 1.2-4 1.2-3.07 0-5.67-2.07-6.6-4.87l-4.08 3.15C3.07 20.78 7.31 24 12 24z"/></svg>
               </a>
             </div>
