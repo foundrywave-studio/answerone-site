@@ -271,7 +271,7 @@ export default function SpringOfferLandingPage() {
               <div className="relative">
                 <div className="bg-gray-100 rounded-xl overflow-hidden">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3027.0!2d-73.9992!3d40.6334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c244e6c8b0e0e1%3A0x1234567890abcdef!2s7014%2013th%20Ave%2C%20Brooklyn%2C%20NY%2011228!5e0!3m2!1sen!2sus!4v1234567890"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3028.0326982876586!2d-73.99688032346314!3d40.624881041593394!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c244f133f6527b%3A0x497cc04c331f7e23!2s7014%2013th%20Ave%2C%20Brooklyn%2C%20NY%2011228!5e0!3m2!1sen!2sus!4v1732484956432!5m2!1sen!2sus"
                     width="100%"
                     height="350"
                     style={{ border: 0 }}
