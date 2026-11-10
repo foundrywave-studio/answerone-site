@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     canonical: "https://answerone.net/locations",
   },
   openGraph: {
+    url: "https://answerone.net/locations",
     title: 'NYC Answering Services by Borough | AnswerOne',
     description: 'Local NYC answering service with borough-specific expertise. Manhattan to Staten Island—24/7 human-powered support for your neighborhood.',
     type: 'website',

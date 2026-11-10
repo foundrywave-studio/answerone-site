@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     canonical: "https://answerone.net/privacy-policy",
   },
   openGraph: {
+    url: "https://answerone.net/privacy-policy",
     title: "Privacy Policy | AnswerOne",
     description: "Read AnswerOne's privacy policy covering how we collect, use, and protect your information.",
     type: "website",

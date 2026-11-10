@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     canonical: 'https://answerone.net/resources',
   },
   openGraph: {
+    url: 'https://answerone.net/resources',
     title: 'Resources | AnswerOne',
     description: 'Guides and articles on choosing, evaluating, and getting the most out of a live telephone answering service.',
     type: 'website',

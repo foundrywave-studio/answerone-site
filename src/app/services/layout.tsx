@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     canonical: "https://answerone.net/services",
   },
   openGraph: {
+    url: "https://answerone.net/services",
     title: "Plans & Pricing | AnswerOne 24/7 Live Answering Service",
     description: "Compare AnswerOne's 24/7 live answering service plans, from Basic to Growth, with transparent per-minute pricing.",
     type: "website",
