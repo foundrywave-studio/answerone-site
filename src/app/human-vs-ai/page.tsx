@@ -94,6 +94,27 @@ export default function HumanVsAiPage() {
     ],
   };
 
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    mainEntityOfPage: 'https://answerone.net/human-vs-ai',
+    author: {
+      '@type': 'Organization',
+      name: article.author || 'AnswerOne Team',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'AnswerOne',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://answerone.net/images/logo.webp',
+      },
+    },
+  };
+
   const ctaKeyword = article.ctaKeyword || 'answering service';
 
   return (
@@ -107,6 +128,10 @@ export default function HumanVsAiPage() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
         />
 
         <section className="bg-brand-red text-white py-12 lg:py-16 overflow-hidden">
