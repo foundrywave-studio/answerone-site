@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     canonical: "https://answerone.net/human-vs-ai",
   },
   openGraph: {
+    url: "https://answerone.net/human-vs-ai",
     title: 'Human vs AI Answering Services | AnswerOne',
     description: "Human Voice vs. AI: Discover why 67% of callers hang up on machines and how AnswerOne's live agents capture the leads that automated systems lose.",
     type: 'article',

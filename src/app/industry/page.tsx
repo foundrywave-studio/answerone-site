@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     canonical: "https://answerone.net/industry",
   },
   openGraph: {
+    url: "https://answerone.net/industry",
     title: 'Industry-Specific Answering Solutions | AnswerOne',
     description: 'Human-powered answering services tailored for healthcare, legal, home services, and small businesses. Discover your solution.',
     type: 'website',

@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     canonical: "https://answerone.net/the-answerone-way",
   },
   openGraph: {
+    url: "https://answerone.net/the-answerone-way",
     title: 'The AnswerOne Way: Human Standards & Quality Excellence',
     description: 'Discover our rigorous training, quality assurance, and disaster recovery systems that ensure operational trust.',
     type: 'website',

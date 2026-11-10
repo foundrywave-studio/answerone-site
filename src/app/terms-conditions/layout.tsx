@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     canonical: "https://answerone.net/terms-conditions",
   },
   openGraph: {
+    url: "https://answerone.net/terms-conditions",
     title: "Terms & Conditions | AnswerOne",
     description: "Read the terms and conditions for AnswerOne's professional telephone answering and virtual receptionist services.",
     type: "website",
